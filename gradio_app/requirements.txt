@@ -1,10 +1,11 @@
 torch>=2.0.0
 transformers>=4.55.0
-gradio>=5.0.0,<7.0.0
+gradio>=6.0.0,<7.0.0
 huggingface_hub>=0.24.0,<1.0.0
 pandas>=2.0.0
-numpy>=1.24.0
-matplotlib>=3.7.0
+pyarrow>=14.0.0
+numpy>=2.0.0
+plotly>=6.0.0
 pyfaidx>=0.7.0
 py2bit>=0.3.0
 requests>=2.31.0

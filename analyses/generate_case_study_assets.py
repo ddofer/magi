@@ -120,7 +120,8 @@ def load_magi_modules() -> Dict[str, Any]:
         "interpretation": load_module(
             "magi_gradio_interpretation", GRADIO_APP_DIR / "interpretation.py"
         ),
-        "tracks": load_module("magi_gradio_tracks", GRADIO_APP_DIR / "tracks.py"),
+        # Matplotlib versions of the app's two plots.
+        "tracks": load_module("magi_panels_mpl", REPO_ROOT / "paper_figures" / "app_panels_mpl.py"),
     }
 
 
@@ -561,7 +562,7 @@ def run_case(
         max_rows=max(20, top_k),
         min_rows_by_type={"BED": 5},
     )
-    fingerprint_fig = analysis_module.make_fingerprint_plot(
+    fingerprint_fig = tracks_module.make_fingerprint_plot(
         ranked_for_outputs,
         top_k=top_k,
         figsize=(11, 6.5),
@@ -588,7 +589,7 @@ def run_case(
     fingerprint_paths = save_figure(
         fingerprint_fig, case_dir / "fingerprint", figure_dpi
     )
-    analysis_module.plt.close(fingerprint_fig)
+    tracks_module.plt.close(fingerprint_fig)
     region_tracks_paths = None
     if region_tracks_fig is not None:
         region_tracks_paths = save_figure(
@@ -596,7 +597,7 @@ def run_case(
             case_dir / "region_tracks",
             figure_dpi,
         )
-        analysis_module.plt.close(region_tracks_fig)
+        tracks_module.plt.close(region_tracks_fig)
 
     ranked_df = pd.DataFrame(ranked_for_outputs)
     provenance = build_case_provenance(case)

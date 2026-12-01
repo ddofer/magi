@@ -2,15 +2,84 @@
 """
 Rule-based signal interpretation for the MAGI Gradio app.
 
-This module is intentionally self-contained. It converts already-available
-single-variant outputs into a short interpretation panel without depending on
-notebook code or outer-folder runtime imports.
+Applies the paper's v1 mechanism rules to app outputs. The older ranked-track
+summary is used by the case-study asset generator.
 """
 
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
+
+
+def _load_paper_rules():
+    app_dir = Path(__file__).resolve().parent
+    path = app_dir.parent / "clinvar_pipeline/vendor/nt_mechanism_assignment.py"
+    if not path.is_file():
+        # The Space ships the canonical file alongside the app.
+        path = app_dir / path.name
+    spec = spec_from_file_location("magi_paper_rules", path)
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_PAPER_RULES = _load_paper_rules()
+
+
+def assign_app_mechanisms(df: pd.DataFrame) -> pd.DataFrame:
+    """Append v1 calls without changing the raw inference features in the export."""
+    rows = df.reset_index(drop=True)
+    ref_len, alt_len = rows["ref"].str.len(), rows["alt"].str.len()
+    snv = (ref_len == 1) & (alt_len == 1)
+    length_changed = ref_len != alt_len
+    fetch_errors = rows.get("fetch_error", pd.Series("", index=rows.index))
+    failed = fetch_errors.fillna("").ne("")
+
+    assignments = []
+    for kind, mask in (("snp", snv), ("indel", ~snv)):
+        rules = _PAPER_RULES.get_hypothesis_logic(kind)
+        features = sorted({
+            condition["feature"]
+            for rule in rules.values()
+            for condition in rule["primary"] + rule["secondary"]
+        } & set(rows.columns))
+        # The pipeline z-scores this input by cohort. The app has only raw values.
+        features = [name for name in features if name != "MLM_logprob_delta"]
+        inputs = rows.loc[mask, features].replace([np.inf, -np.inf], np.nan)
+        inputs = inputs.where(~failed.loc[mask], np.nan, axis=0)
+        if kind == "indel":
+            # Equal-length multi-base substitutions use shared annotation rules.
+            sequence_features = [name for name in features if not name.startswith("D_BED_")]
+            inputs.loc[~length_changed.loc[mask], sequence_features] = np.nan
+        assigned = _PAPER_RULES.assign_mechanisms_vectorized(inputs, rules)
+        assignments.append(assigned.filter(regex=r"^NT_"))
+    calls = pd.concat(assignments).sort_index().set_axis(df.index)
+    return pd.concat([df.drop(columns=calls.columns, errors="ignore"), calls], axis=1)
+
+
+def _mechanism_label(name: str) -> str:
+    words = [word if word in {"ORF", "UTR", "CTCF"} else word.lower() for word in name.split("_")]
+    return " ".join(words)
+
+
+def render_app_mechanism(row: pd.Series) -> str:
+    if not row["NT_Scored"]:
+        return "### MAGI mechanism (v1)\n\nNo scorable rule inputs."
+    if not row["NT_Mechanism_Count"]:
+        return "### MAGI mechanism (v1)\n\nNo rule matched."
+
+    primary = _mechanism_label(row["NT_Mechanism"])
+    trigger = row["NT_Trigger"]
+    matches = row["NT_All_Mechanisms"].split("; ")[1:]
+    lines = ["### MAGI mechanism (v1)", f"**Top match** · {primary}", f"**Trigger** · `{trigger}`"]
+    if matches:
+        other_names = ", ".join(_mechanism_label(match.split("(")[0]) for match in matches[:3])
+        label = "Other matches include" if len(matches) > 3 else "Other matches"
+        lines.append(f"**{label}** · {other_names}")
+    return "\n\n".join(lines)
 
 
 STRONG_DELTA = 0.20

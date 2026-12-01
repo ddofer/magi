@@ -17,16 +17,19 @@ Usage:
     fig = make_fingerprint_plot(ranked, top_k=15)
 """
 
+import re
+import warnings
+from io import StringIO
 from pathlib import Path
 from typing import List, Tuple, Optional, Dict, Any
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import matplotlib
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
-# Use non-interactive backend for server deployment
-matplotlib.use("Agg")
+# Same colours as tracks.py (_CLR_GAIN, _CLR_LOSS).
+INCREASE_COLOR, DECREASE_COLOR = "#d73027", "#2166ac"
 
 
 BASE_DIR = Path(__file__).parent
@@ -62,6 +65,16 @@ def identify_delta_columns(df: pd.DataFrame) -> Tuple[List[str], List[str]]:
     return delta_bed_cols, delta_bw_cols
 
 
+def _top_k_mean(values: pd.DataFrame, k: int) -> np.ndarray:
+    """Per row, the mean of the k largest |values|, skipping missing ones (NaN if none)."""
+    if values.shape[1] == 0:
+        return np.full(len(values), np.nan)
+    top = -np.sort(-np.abs(values.to_numpy(dtype=float)), axis=1)[:, :k]  # NaN sorts last
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)  # all-NaN rows
+        return np.nanmean(top, axis=1)
+
+
 def compute_impact_scores(
     df: pd.DataFrame,
     bed_k: int = 3,
@@ -86,33 +99,8 @@ def compute_impact_scores(
     df = df.copy()
     bed_cols, bw_cols = identify_delta_columns(df)
 
-    # BED impact — use argpartition for O(n) top-K selection instead of O(n log n) sort
-    if bed_cols:
-        bed_matrix = np.abs(df[bed_cols].to_numpy())
-        k_bed = min(bed_k, bed_matrix.shape[1])
-        if k_bed > 0:
-            # argpartition gives us indices that partition the array at position k
-            # We want the k largest elements, so we partition at (n - k) to get them on the right
-            indices = np.argpartition(bed_matrix, kth=-k_bed, axis=1)[:, -k_bed:]
-            top_abs_bed = np.take_along_axis(bed_matrix, indices, axis=1)
-            df["Impact_Score_BED"] = top_abs_bed.mean(axis=1)
-        else:
-            df["Impact_Score_BED"] = np.nan
-    else:
-        df["Impact_Score_BED"] = np.nan
-
-    # BigWig impact — use argpartition for O(n) top-K selection
-    if bw_cols:
-        bw_matrix = np.abs(df[bw_cols].to_numpy())
-        k_bw = min(bw_k, bw_matrix.shape[1])
-        if k_bw > 0:
-            indices = np.argpartition(bw_matrix, kth=-k_bw, axis=1)[:, -k_bw:]
-            top_abs_bw = np.take_along_axis(bw_matrix, indices, axis=1)
-            df["Impact_Score_BW"] = top_abs_bw.mean(axis=1)
-        else:
-            df["Impact_Score_BW"] = np.nan
-    else:
-        df["Impact_Score_BW"] = np.nan
+    df["Impact_Score_BED"] = _top_k_mean(df[bed_cols], bed_k)
+    df["Impact_Score_BW"] = _top_k_mean(df[bw_cols], bw_k)
 
     baseline = magi_baseline if magi_baseline is not None else load_magi_baseline()
     if baseline:
@@ -259,9 +247,8 @@ def extract_top_summary_signals(
     """Extract compact top BED, BigWig, and MLM signals for the summary card."""
     summary = {"bed": [], "bigwig": [], "mlm": []}
 
-    for item in ranked:
-        if abs(float(item.get("delta", 0.0))) < min_abs_threshold:
-            continue
+    strong = [item for item in ranked if abs(float(item.get("delta", 0.0))) >= min_abs_threshold]
+    for item in collapse_same_label(strong):
         payload = {
             "label": item.get("display_name", item.get("track_id", "")),
             "track_id": item.get("track_id", ""),
@@ -341,7 +328,7 @@ def _resolve_bw_name(
             ]
             if parts:
                 name = " | ".join(parts)
-                return name[:max_len] if len(name) > max_len else name
+                return name if len(name) <= max_len else name[: max_len - 1].rstrip(" |,") + "…"
 
     if metadata_df is not None:
         rows = metadata_df[metadata_df["file_id"] == track_id]
@@ -358,7 +345,7 @@ def _resolve_bw_name(
             ]
             if parts:
                 name = " | ".join(parts)
-                return name[:max_len] if len(name) > max_len else name
+                return name if len(name) <= max_len else name[: max_len - 1].rstrip(" |,") + "…"
 
     return track_id[:40]
 
@@ -497,11 +484,12 @@ def build_top_track_table(
         rows.append(
             {
                 "Track": item["display_name"],
+                "ID": item["track_id"] if item["track_type"] == "BigWig" else "",
                 "Type": item["track_type"],
                 "REF": f"{ref_v:.4f}" if not np.isnan(ref_v) else "N/A",
                 "ALT": f"{alt_v:.4f}" if not np.isnan(alt_v) else "N/A",
                 "Δ": f"{item['delta']:+.4f}",
-                "Direction": "Gain" if item["delta"] > 0 else "Loss",
+                "Direction": "Increase" if item["delta"] > 0 else "Decrease",
             }
         )
     return pd.DataFrame(rows)
@@ -510,96 +498,111 @@ def build_top_track_table(
 # ============================================================================
 # VISUALIZATION
 # ============================================================================
-def make_fingerprint_plot(
-    ranked: List[Dict],
-    top_k: int = 15,
-    figsize: Tuple[float, float] = (10, 6),
-) -> plt.Figure:
+def collapse_same_label(items: List[Dict]) -> List[Dict]:
+    """One entry per display name: the first (largest) one, labelled with how many tracks share the name.
+
+    Many BigWig experiments share a tissue and assay (e.g. 22 heart DNase-seq tracks).
     """
-    Horizontal bar chart of top disrupted features.
+    counts: Dict[str, int] = {}
+    for item in items:
+        counts[item["display_name"]] = counts.get(item["display_name"], 0) + 1
+    kept, seen = [], set()
+    for item in items:
+        name = item["display_name"]
+        if name in seen:
+            continue
+        seen.add(name)
+        kept.append({**item, "display_name": f"{name} ({counts[name]} tracks)" if counts[name] > 1 else name})
+    return kept
 
-    Args:
-        ranked: Pre-ranked list from rank_top_disrupted_tracks().
-        top_k: Number of features to show (capped by len(ranked)).
-        figsize: Figure size.
-    """
-    items = ranked[:top_k]
 
-    if not items:
-        fig, ax = plt.subplots(figsize=figsize)
-        ax.text(
-            0.5, 0.5, "No feature data available", ha="center", va="center", fontsize=14
-        )
-        ax.set_xlim(0, 1)
-        ax.set_ylim(0, 1)
-        ax.axis("off")
-        return fig
-
-    names = [it["display_name"] for it in items]
-    vals = [it["delta"] for it in items]
-    colors = ["#d73027" if v > 0 else "#4575b4" for v in vals]
-
-    fig, ax = plt.subplots(figsize=figsize)
-    y_pos = np.arange(len(names))
-    ax.barh(y_pos, vals, color=colors, alpha=0.8, edgecolor="black", linewidth=0.5)
-    ax.axvline(0, color="black", linewidth=1.5, linestyle="-", alpha=0.7)
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels(names, fontsize=9)
-    ax.set_xlabel("Δ Probability (Alt − Ref)", fontsize=11, fontweight="bold")
-    ax.set_title(
-        "Top Disrupted Genomic Features", fontsize=13, fontweight="bold", pad=15
-    )
-    ax.grid(True, axis="x", alpha=0.3, linestyle="--")
-    ax.set_axisbelow(True)
-
-    from matplotlib.patches import Patch
-
-    legend_elements = [
-        Patch(facecolor="#d73027", alpha=0.8, label="Gain of Function"),
-        Patch(facecolor="#4575b4", alpha=0.8, label="Loss of Function"),
+def make_fingerprint_plot(ranked: List[Dict], top_k: int = 8) -> go.Figure:
+    """Largest increases and largest decreases (top_k each, from rank_top_disrupted_tracks) as two bar panels."""
+    groups = [
+        (title, collapse_same_label([item for item in ranked if (item["delta"] > 0) == up])[:top_k], color)
+        for title, up, color in (("Largest increases (ALT > REF)", True, INCREASE_COLOR),
+                                 ("Largest decreases (ALT < REF)", False, DECREASE_COLOR))
     ]
-    ax.legend(handles=legend_elements, loc="lower right", frameon=True, fontsize=9)
+    groups = [g for g in groups if g[1]]
+    if not groups:
+        fig = go.Figure()
+        fig.add_annotation(text="No feature data available", showarrow=False, font_size=14)
+        fig.update_xaxes(visible=False)
+        fig.update_yaxes(visible=False)
+        return fig.update_layout(template="plotly_white", height=200)
 
-    plt.tight_layout()
-    return fig
+    fig = make_subplots(rows=len(groups), cols=1, subplot_titles=[title for title, _, _ in groups],
+                        row_heights=[len(items) for _, items, _ in groups], vertical_spacing=0.12)
+    for r, (_, items, color) in enumerate(groups, start=1):
+        rows = list(range(len(items)))  # by index, so two tracks with the same label stay separate bars
+        fig.add_trace(go.Bar(
+            orientation="h", marker_color=color, showlegend=False,
+            y=rows, x=[item["delta"] for item in items],
+            hovertext=[item["display_name"] for item in items],
+            customdata=[[item["track_type"], item.get("ref_val", np.nan), item.get("alt_val", np.nan)] for item in items],
+            hovertemplate="<b>%{hovertext}</b> (%{customdata[0]})<br>REF %{customdata[1]:.3f} → ALT %{customdata[2]:.3f}"
+                          "<br>Δ %{x:+.3f}<extra></extra>",
+        ), row=r, col=1)
+        fig.update_yaxes(tickvals=rows, ticktext=[item["display_name"] for item in items],
+                         autorange="reversed", automargin=True, row=r, col=1)
+        fig.update_xaxes(zeroline=True, zerolinecolor="#444", zerolinewidth=1, row=r, col=1)
+    fig.update_xaxes(title_text="Δ NT track score (ALT − REF)", row=len(groups), col=1)
+    fig.update_annotations(x=0, xanchor="left", font_size=13)  # panel titles, left-aligned
+    n_bars = sum(len(items) for _, items, _ in groups)
+    return fig.update_layout(template="plotly_white", barcornerradius=3, bargap=0.25,
+                             height=70 + 26 * n_bars + 50 * len(groups), margin=dict(l=10, r=10, t=40, b=40))
+
+
+def read_variants(file, text) -> pd.DataFrame:
+    """Read chrom, pos, ref, alt from an uploaded CSV/TSV/VCF or pasted lines.
+
+    A header row is optional; without one the first four columns are
+    chrom, pos, ref, alt. VCF headers (#CHROM POS ID REF ALT) work as is.
+    """
+    if file is not None:
+        text = Path(file).read_text(encoding="utf-8-sig")  # drops the BOM Excel adds
+    lines = [line for line in (text or "").splitlines() if line.strip() and not line.startswith("##")]
+    if not lines:
+        raise ValueError("No variants given: upload a file or paste variants.")
+    sep = "\t" if "\t" in lines[0] else ("," if "," in lines[0] else r"\s+")
+    aliases = {"chr": "chrom", "chromosome": "chrom", "position": "pos"}
+    first = [t.strip() for t in re.split(sep, lines[0].lstrip("#").strip().lower())]
+    has_header = "pos" in [aliases.get(t, t) for t in first]
+    df = pd.read_csv(StringIO("\n".join(lines)), sep=sep, engine="python", dtype=str, skipinitialspace=True,
+                     header=0 if has_header else None)
+    if has_header:
+        names = (str(c).lstrip("#").strip().lower() for c in df.columns)
+        df.columns = [aliases.get(c, c) for c in names]
+    else:
+        if df.shape[1] < 4:
+            raise ValueError("Each line needs chrom, pos, ref and alt.")
+        df = df.iloc[:, :4].set_axis(["chrom", "pos", "ref", "alt"], axis=1)
+    missing = {"chrom", "pos", "ref", "alt"} - set(df.columns)
+    if missing:
+        raise ValueError(f"Missing columns: {', '.join(sorted(missing))}")
+    if df.empty:
+        raise ValueError("No variants given: upload a file or paste variants.")
+    # One row per ALT allele for multi-allelic VCF lines.
+    return df[["chrom", "pos", "ref", "alt"]].assign(alt=df["alt"].str.split(",")).explode("alt", ignore_index=True)
+
+
+# Full-results column -> batch summary heading, in display order.
+SUMMARY_COLUMNS = {
+    "gene_name": "Gene", "region_class": "Region", "clinvar_class": "ClinVar class", "omia_phenotype": "OMIA",
+    "indel_size": "Length change", "NT_Mechanism": "Mechanism", "NT_Trigger": "Trigger",
+    "Global_z_sum_log": "MAGI score", "Impact_Score_BED": "BED impact", "Impact_Score_BW": "BigWig impact",
+    "LLR": "LLR", "MLM_KL_mean": "KL mean", "fetch_error": "Note",
+}
 
 
 def format_summary_table(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Extract clinically relevant columns for display.
-
-    Args:
-        df: Full results DataFrame
-
-    Returns:
-        DataFrame with selected columns for display
-    """
-    display_cols = ["chrom", "pos", "ref", "alt"]
-
-    # Add annotation if available
-    if "gene_name" in df.columns:
-        display_cols.append("gene_name")
-    if "region_class" in df.columns:
-        display_cols.append("region_class")
-
-    # Add impact scores
-    if "Impact_Score_BED" in df.columns:
-        display_cols.append("Impact_Score_BED")
-    if "Impact_Score_BW" in df.columns:
-        display_cols.append("Impact_Score_BW")
-    if "Global_z_sum_log" in df.columns:
-        display_cols.append("Global_z_sum_log")
-
-    # Add MLM features
-    for col in ["LLR", "MLM_KL_mean", "MLM_KL_max"]:
-        if col in df.columns:
-            display_cols.append(col)
-
-    # Add indel size if present
-    if "indel_size" in df.columns:
-        display_cols.append("indel_size")
-
-    # Filter to available columns
-    available = [c for c in display_cols if c in df.columns]
-
-    return df[available].copy()
+    """Readable per-variant summary for the batch preview and summary CSV; empty columns dropped."""
+    out = pd.DataFrame({"Variant": df["chrom"].astype(str) + ":" + df["pos"].astype(str) + " "
+                        + df["ref"].astype(str) + ">" + df["alt"].astype(str)})
+    for col, name in SUMMARY_COLUMNS.items():
+        if col in df.columns and df[col].notna().any():
+            out[name] = df[col]
+    if "NT_Scored" in df.columns:
+        # Rows without usable inputs (e.g. REF mismatch) get no mechanism, not UNCERTAIN_SIGNIFICANCE.
+        out.loc[~df["NT_Scored"].astype(bool), out.columns.intersection(["Mechanism", "Trigger"])] = ""
+    return out.round({"MAGI score": 1, "BED impact": 3, "BigWig impact": 3, "LLR": 3, "KL mean": 3})

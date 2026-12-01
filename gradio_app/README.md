@@ -5,6 +5,7 @@ colorFrom: purple
 colorTo: blue
 sdk: gradio
 sdk_version: 6.13.0
+python_version: "3.13"
 app_file: app.py
 pinned: false
 license: mit
@@ -21,16 +22,17 @@ MAGI was developed by Dan Ofer, Stav Zok, and Michal Linial. The NTv3 model was 
 
 ## Features
 
-- **Single Variant Analysis**: Manual input of SNPs and indels with a compact summary
-- **Batch Processing**: Upload CSV files with up to 10 variants
+- **Single Variant Analysis**: Manual input of substitutions and indels with a compact summary
+- **Batch Processing**: Paste variants or upload a CSV, TSV or VCF file
+- **Saved results**: The examples, the MAGI paper's 54,040 ClinVar variants (with their ClinVar class) and 589 OMIA variants in dog, cat and chicken return instantly
 - **Multi-species support**: Human plus supported animals and plants via Ensembl sequence retrieval
-- **Gene Annotation**: Automatic annotation using MANE Select RefSeq transcripts
+- **Gene Annotation**: Automatic annotation using MANE Select RefSeq transcripts across changed reference bases, or both sides of an insertion
 - **Ranked Signal Review**:
   - BED outputs from the NTv3 configuration
   - Filtered BigWig context tracks
   - Sequence-model metrics such as LLR, KL divergence, and embedding distances
-- **Region Track View**: Zoomable probability tracks for the top disrupted BED and BigWig outputs
-- **Rule-Based Signal Interpretation**: Short deterministic summary of the strongest ranked signals
+- **Region Track View**: Interactive (zoom, hover) track scores for the top disrupted BED and BigWig outputs
+- **Rule-Based Signal Interpretation**: Primary MAGI v1 rule match and trigger
 - **Impact Scoring**: Quantitative metrics for variant prioritization, including MAGI `Global_z_sum_log`
 
 ## Usage
@@ -51,9 +53,9 @@ MAGI was developed by Dan Ofer, Stav Zok, and Michal Linial. The NTv3 model was 
 - Alt: `T`  
 - (TP53 pathogenic missense variant)
 
-### Batch Upload
+### Batch
 
-Upload a CSV file with these columns:
+Paste variants or upload a CSV, TSV or VCF file. Up to 10 new variants per run go through the model. The examples, saved ClinVar and OMIA variants, and recently scored variants return without it, up to 1,000 lines per run. Each line gives chromosome, 1-based position, REF and ALT, separated by commas, tabs or spaces. A header row is optional; VCF files work as they are, and multi-allelic ALTs become one row each.
 
 ```csv
 chrom,pos,ref,alt
@@ -62,7 +64,7 @@ chr7,117559590,ATCT,A
 chr13,32340300,GT,G
 ```
 
-**Limit:** 10 variants per batch
+The run returns a summary CSV and a full CSV with track-level results (saved rows keep their 50 largest BigWig changes).
 
 ## Output Interpretation
 
@@ -71,14 +73,12 @@ chr13,32340300,GT,G
 - **MAGI `Global_z_sum_log`**: Burden score computed as `Σ log(1 + |z_j|)` across z-scored BED and BigWig delta tracks using bundled baseline statistics
 
   - Higher values indicate broader or stronger deviation from the baseline set
-  - This is a ranking score, not a calibrated pathogenicity probability
+  - It measures the size of the predicted molecular change, for ranking variants
+  - Non-human species are scored against the same human baseline
 
 - **Impact_Score_BED**: Mean of top-3 largest absolute BED element deltas
 
-  - This score is also used for the simple high/moderate/low summary tier shown in the single-variant card
-  - Tier thresholds: `HIGH > 0.10`, `MODERATE > 0.05`, otherwise `LOW`
-
-- **LLR (Log-Likelihood Ratio)**: For SNPs only, log(P(ALT)/P(REF))
+- **LLR (Log-Likelihood Ratio)**: For SNVs only, log(P(ALT)/P(REF))
 
   - Positive: Alternate allele more likely
   - Negative: Reference allele more likely
@@ -89,30 +89,11 @@ chr13,32340300,GT,G
 
 ### Rule-Based Signal Interpretation
 
-The single-variant view includes a short interpretation block that:
-
-- summarizes the most disrupted BED and BigWig signals in plain language
-- highlights whether the strongest evidence is coding-related, splice-related, promoter-related, or context-dependent
-- adds sequence-model context from LLR and KL divergence
-
-This panel is deterministic and uses the same ranked signals already displayed in the table and plots. It is a heuristic summary, not a calibrated pathogenicity assessment.
-
-The summary card also surfaces the top raw BED, BigWig, and MLM signals first, using a minimum absolute magnitude threshold of 0.03.
+The app shows the top MAGI v1 rule match, its trigger, and up to three additional matches. The CSV includes all matches and the triggering conditions. The app omits the indel rules' log-probability condition because it uses a standardized feature. Indel results include the signed length change and its absolute value modulo three. Coding overlap alone does not establish a transcript-specific frameshift.
 
 **MAGI baseline note:** the app bundles baseline statistics under `data/magi_baseline_stats.csv`, so `Global_z_sum_log` is computed locally.
 
 ### Functional Annotations
-
-**Region classes:**
-
-- `CODING`
-- `CODING, SPLICE`
-- `SPLICE`
-- `UTR_5` / `UTR_3`
-- `PROMOTER`
-- `INTRONIC`
-- `GENIC_OTHER`
-- `OTHER`
 
 **BigWig tracks:**
 
@@ -122,8 +103,8 @@ The summary card also surfaces the top raw BED, BigWig, and MLM signals first, u
 
 **Direction:**
 
-- **Gain of Function (GOF)**: Δ > 0 → predicted signal increased
-- **Loss of Function (LOF)**: Δ < 0 → predicted signal decreased
+- **Increase**: Δ > 0, the predicted signal is higher for ALT
+- **Decrease**: Δ < 0, the predicted signal is lower for ALT
 
 ### Region Classification
 
@@ -149,35 +130,42 @@ Variants are automatically classified into:
 
 - **Human:** full app support, including BigWig context tracks and MANE transcript annotation
 - **Non-human animals and plants:** BED outputs and sequence-model metrics via Ensembl / Ensembl Plants sequence retrieval
-- **Important:** MAGI baseline z-scores are derived from human variants, so `Global_z_sum_log` is less directly comparable for non-human species
+- **MAGI score:** every species; non-human species use the human baseline and BED tracks only
 
 ## Runtime Behavior
 
-- A Hugging Face token may be required to access the gated NTv3 model weights.
-- No external LLM calls are made.
-- The only secret is the `HF_TOKEN` Space secret for the gated model weights.
-- Ordinary external network access can still occur when downloading model assets from Hugging Face or when falling back to the UCSC sequence API.
+- The gated NTv3 weights need the `HF_TOKEN` Space secret.
+- No external LLM calls are made. Model assets come from Hugging Face. Human sequence comes from the local reference, with UCSC and then Ensembl as fallbacks; non-human sequence comes from Ensembl.
 
 ## Limitations
 
-1. Predictions are computational and require experimental validation
-2. The app uses a **16 kb** local sequence window (`CONTEXT_LEN = 16384`) and does not model long-range chromatin effects. The window is shorter than the paper's 64 kb for CPU speed; SNP scores match closely, but **indel `Global_z_sum_log` (MAGI) scores are not directly comparable** to the bundled 64 kb-derived baseline. Set `NTV3_CONTEXT_LEN=65536` to use the paper's window.
-3. No phasing information is used
-4. Human uses GRCh38/hg38; non-human coordinates must match the selected species assembly available through Ensembl
-5. Batch processing limited to 10 variants
-6. BigWig context tracks and MANE transcript annotation are currently human-only in this app
-7. Region Track View zoom is limited by the available NTv3 track-profile span for the current prediction
+1. The app uses a 16 kb sequence window.
+2. No phasing information is used.
+3. Human uses GRCh38/hg38; non-human coordinates must match the species' current Ensembl assembly (saved OMIA results use their own, shown on the result).
+4. Batch runs send at most 10 variants through the model.
+5. BigWig context tracks and MANE transcript annotation are human-only.
 
 ## Citation
 
-If you use MAGI in your research, cite the MAGI manuscript. If you rely on the underlying foundation model, also cite NTv3.
+Dan Ofer, Stav Zok, Michal Linial. MAGI: Mechanistic Consequences of Genetic Variants via Genomic Foundation Models. *bioRxiv* 2026.05.31.729117; doi: [10.64898/2026.05.31.729117](https://doi.org/10.64898/2026.05.31.729117)
+
+```bibtex
+@article{ofer2026magi,
+  title   = {MAGI: Mechanistic Consequences of Genetic Variants via Genomic Foundation Models},
+  author  = {Ofer, Dan and Zok, Stav and Linial, Michal},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.05.31.729117},
+  url     = {https://www.biorxiv.org/content/10.64898/2026.05.31.729117v1}
+}
+```
+
+Please also cite the NTv3 model ([InstaDeepAI on Hugging Face](https://huggingface.co/InstaDeepAI)).
+
 ## Links
 
-- 📄 **Paper:** *MAGI: Mechanistic Consequences of Genetic Variants via Genomic Foundation Models* (Ofer, Zok & Linial — preprint forthcoming)
-- 💻 **GitHub:** https://github.com/ddofer/magi<!-- 
-## License
-
-MIT License - see LICENSE file for details -->
+- **Paper:** [bioRxiv 2026.05.31.729117](https://www.biorxiv.org/content/10.64898/2026.05.31.729117v1)
+- **Code:** https://github.com/ddofer/magi
 
 ## Acknowledgments
 
@@ -185,6 +173,3 @@ MIT License - see LICENSE file for details -->
 - ENCODE, GTEx, FANTOM5 consortia for functional genomics data
 - NCBI RefSeq and Ensembl for transcript annotations
 
----
-
-*Developed for research. Feedback and contributions welcome!*

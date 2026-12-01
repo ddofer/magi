@@ -137,13 +137,13 @@ def load_module(name: str, path: Path):
 
 def load_magi_modules():
     inference = load_module("magi_inference", GRADIO_APP_DIR / "inference.py")
-    # tracks.py does `from inference import _LAST_TRACK_PROFILES`
+    # The renderers do `from inference import _LAST_TRACK_PROFILES`
     sys.modules["inference"] = inference
     return {
         "inference": inference,
         "analysis": load_module("magi_analysis", GRADIO_APP_DIR / "analysis.py"),
         "annotation": load_module("magi_annotation", GRADIO_APP_DIR / "annotation.py"),
-        "tracks": load_module("magi_tracks", GRADIO_APP_DIR / "tracks.py"),
+        "tracks": load_module("magi_panels_mpl", MAGI_ROOT / "paper_figures" / "app_panels_mpl.py"),
         "assets": load_module(
             "magi_assets", ANALYSES_DIR / "generate_case_study_assets.py"
         ),
@@ -190,7 +190,7 @@ def retarget_for_print(fig, width_in: float, height_in: float,
             pass
 
     for ax in axes:
-        # tracks.py sets the per-track label with loc="left"
+        # app_panels_mpl.py sets the per-track label with loc="left"
         ax.set_title(ax.get_title(loc="left"), fontsize=label_pt,
                      fontweight="bold", loc="left", pad=1.5)
         ax.set_ylabel("P", fontsize=tick_pt, labelpad=1)
@@ -211,7 +211,7 @@ def retarget_for_print(fig, width_in: float, height_in: float,
     # 90 mm panel and collides with the title.
     for lg in list(fig.legends):
         lg.remove()
-    _CLR_REF, _CLR_GAIN = "#555555", "#d73027"   # must match tracks.py
+    _CLR_REF, _CLR_GAIN = "#555555", "#d73027"   # must match app_panels_mpl.py
     _CLR_LOSS, _CLR_VARIANT = "#2166ac", "#333333"
     handles = [
         mlines.Line2D([0], [0], color=_CLR_REF, lw=0.8, alpha=0.7,
@@ -445,7 +445,7 @@ def main() -> int:
             tracks_mod, ranked_for_outputs, FAITHFUL_FIGSIZE_X, FAITHFUL_ROW_HEIGHT
         )
         paths = save_all(fig, subdir / f"{stem}_region_tracks_faithful", args.dpi)
-        analysis.plt.close(fig)
+        tracks_mod.plt.close(fig)
         print("  faithful ->", paths["pdf"].name)
 
         # ---- 2/3. Print-sized re-renders ------------------------------------
@@ -458,7 +458,7 @@ def main() -> int:
             )
             retarget_for_print(fig, w_in, h_in, lab_pt, tick_pt, title_pt, nxt)
             paths = save_all(fig, subdir / f"{stem}_region_tracks_{label}", args.dpi)
-            analysis.plt.close(fig)
+            tracks_mod.plt.close(fig)
             print(f"  {label} ({w_in*25.4:.0f}x{h_in*25.4:.0f} mm) ->", paths["pdf"].name)
 
         manifest_rows.append(

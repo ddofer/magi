@@ -24,7 +24,7 @@ def check_dependencies():
         ("gradio", "Gradio"),
         ("pandas", "Pandas"),
         ("numpy", "NumPy"),
-        ("matplotlib", "Matplotlib"),
+        ("plotly", "Plotly"),
         ("pyfaidx", "pyfaidx"),
     ]
 

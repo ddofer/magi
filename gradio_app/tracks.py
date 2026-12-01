@@ -2,34 +2,24 @@
 """
 Track Visualization Module
 ===========================
-Generates region-level fill-between plots from cached NTv3 track profiles.
-
-Shows the continuous predicted probability of each genomic feature across the
-analysis window, highlighting the variant position and the most impacted tracks.
-Unified track selection is driven by the ranked list from analysis.py to
-ensure consistency with the fingerprint bar chart.
-
-Usage:
-    from tracks import generate_region_tracks_plot
-    fig = generate_region_tracks_plot(ranked_tracks=ranked, visible_radius_bp=1000)
+Interactive (Plotly) REF vs ALT views of the top ranked tracks around a variant,
+from cached NTv3 track profiles. Tracks follow the ranking in analysis.py, so
+they match the bar chart.
 """
 
 from typing import Optional, Dict, List
 
 import numpy as np
-import matplotlib
-import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
-matplotlib.use("Agg")
-
-# LOF/GOF palette — consistent with fingerprint bar chart
-_CLR_REF = "#555555"  # neutral gray for reference
-_CLR_GAIN = "#d73027"  # red — gain of function (ALT > REF)
-_CLR_LOSS = "#2166ac"  # blue — loss of function (ALT < REF)
-_CLR_VARIANT = "#333333"  # dark gray for variant position line
-_BED_BG = "#f7f7f7"  # subtle background for BED group
-_BW_BG = "#fffef5"  # subtle warm tint for BigWig group
+# Increase/decrease palette; analysis.py uses the same colours for the bar chart
+_CLR_REF = "#777777"  # REF line
+_CLR_ALT = "#222222"  # ALT line
+_CLR_VARIANT = "#333333"  # variant position line
+_FILL_GAIN = "rgba(215, 48, 39, 0.30)"  # #d73027: signal increase (ALT > REF)
+_FILL_LOSS = "rgba(33, 102, 172, 0.30)"  # #2166ac: signal decrease (ALT < REF)
+PLOT_SPAN_BP = 1024  # signal sent to the browser: +/- 1 kb around the variant
 
 
 def _profiles_or_last(profiles):
@@ -39,13 +29,19 @@ def _profiles_or_last(profiles):
     return profiles
 
 
+def plotted_tracks(ranked_tracks: List[Dict], max_tracks: int = 50) -> List[Dict]:
+    """Tracks kept for the region view: the top max_tracks, plus every BED track (21, small)."""
+    top = ranked_tracks[:max_tracks]
+    return top + [t for t in ranked_tracks[max_tracks:] if t["track_type"] == "BED"]
+
+
 def slim_profiles(profiles: Dict, ranked_tracks: List[Dict], max_tracks: int = 50) -> Dict:
-    """Copy of *profiles* holding only the ranked tracks' columns (~MBs instead of ~360 MB)."""
+    """Copy of *profiles* holding only the plotted tracks' columns (~MBs instead of ~360 MB)."""
     slim = dict(profiles)
     for kind, key in (("BED", "bed"), ("BigWig", "bw")):
         names = profiles[f"{key}_names" if key == "bed" else "bigwig_names"]
         ref, alt = profiles.get(f"{key}_ref"), profiles.get(f"{key}_alt")
-        wanted = [t["track_id"] for t in ranked_tracks[:max_tracks] if t["track_type"] == kind]
+        wanted = [t["track_id"] for t in plotted_tracks(ranked_tracks, max_tracks) if t["track_type"] == kind]
         idx = [names.index(t) for t in wanted if t in names]
         slim["bed_names" if key == "bed" else "bigwig_names"] = [names[i] for i in idx]
         if ref is not None:
@@ -86,265 +82,96 @@ def get_track_view_bounds(profiles: Optional[Dict] = None) -> Dict[str, Optional
     }
 
 
+def _align_alt(alt: np.ndarray, track_start: int, vcenter: int, ref_len: int, alt_len: int) -> np.ndarray:
+    """ALT values on reference coordinates.
+
+    Downstream of an indel the ALT sequence is shifted by the length change, so
+    slot i there holds the ALT value of slot i - (ref_len - alt_len). Deleted
+    or inserted letters get NaN.
+    """
+    shift = ref_len - alt_len
+    if shift == 0:
+        return alt
+    t = np.arange(len(alt)) + track_start  # reference position of each slot, in tokens
+    out = np.full(len(alt), np.nan, dtype=np.float32)
+    shared = t < vcenter + min(ref_len, alt_len)
+    out[shared] = alt[shared]
+    downstream = np.flatnonzero(t >= vcenter + ref_len)
+    src = downstream - shift
+    ok = (src >= 0) & (src < len(alt))
+    out[downstream[ok]] = alt[src[ok]]
+    return out
+
+
 def generate_region_tracks_plot(
     ranked_tracks: Optional[List[Dict]] = None,
-    visible_radius_bp: int = 1000,
+    visible_radius_bp: int = 128,
     max_ranked_tracks: int = 10,
-    figsize_x: float = 14.0,
-    row_height: float = 1.6,
     profiles: Optional[Dict] = None,
-) -> Optional[plt.Figure]:
-    """
-    Fill-between region view of the ranked tracks from the variant's track profiles.
+) -> Optional[go.Figure]:
+    """Interactive REF vs ALT view of the top ranked tracks around the variant.
 
-    Args:
-        ranked_tracks: From analysis.rank_top_disrupted_tracks; dicts with
-            {track_id, track_type, display_name, delta}. Same tracks as the fingerprint.
-        visible_radius_bp: Half-width of visible window centred on variant (bp).
-        max_ranked_tracks: Maximum number of ranked tracks to render.
-        figsize_x: Figure width in inches.
-        row_height: Height per subplot row.
-        profiles: Track profiles from inference (default: the last variant run in this process).
+    Opens at +/- visible_radius_bp; the browser zooms and pans out to +/- PLOT_SPAN_BP.
+    profiles defaults to the last variant run in this process.
     """
     profiles = _profiles_or_last(profiles)
     if not profiles or not ranked_tracks:
         return None
+    pos, vcenter = int(profiles["pos"]), int(profiles["variant_center"])
 
-    chrom = profiles["chrom"]
-    pos = profiles["pos"]
-    ref = profiles["ref"]
-    alt = profiles["alt"]
-    vcenter = profiles["variant_center"]
-    bed_names = profiles["bed_names"]
-    bigwig_names = profiles["bigwig_names"]
-
-    # ── Build per-track rendering list ──────────────────────────────────
-    all_tracks: List[dict] = []
-
+    rows = []
     for item in ranked_tracks[: max(1, int(max_ranked_tracks))]:
-        tid = item["track_id"]
-        ttype = item["track_type"]
-
-        if ttype == "BED":
-            if profiles.get("bed_ref") is None:
-                continue
-            bed_ref = profiles["bed_ref"]
-            bed_alt = profiles["bed_alt"]
-            track_len = profiles["bed_track_len"]
-            track_start = profiles["bed_track_start"]
-            try:
-                idx = bed_names.index(tid)
-            except ValueError:
-                continue
-            bed_pos = vcenter - track_start
-            delta_at = (
-                float(bed_alt[bed_pos, idx] - bed_ref[bed_pos, idx])
-                if 0 <= bed_pos < track_len
-                else 0.0
-            )
-            all_tracks.append(
-                {
-                    "name": item["display_name"],
-                    "ref": bed_ref[:, idx],
-                    "alt": bed_alt[:, idx],
-                    "type": "BED",
-                    "track_start": track_start,
-                    "delta_at_variant": delta_at,
-                }
-            )
-
-        elif ttype == "BigWig":
-            if profiles.get("bw_ref") is None:
-                continue
-            bw_ref = profiles["bw_ref"]
-            bw_alt = profiles["bw_alt"]
-            track_len = profiles["bw_track_len"]
-            track_start = profiles["bw_track_start"]
-            try:
-                global_idx = bigwig_names.index(tid)
-            except ValueError:
-                continue
-            bw_pos = vcenter - track_start
-            delta_at = (
-                float(bw_alt[bw_pos, global_idx] - bw_ref[bw_pos, global_idx])
-                if 0 <= bw_pos < track_len
-                else 0.0
-            )
-            all_tracks.append(
-                {
-                    "name": item["display_name"],
-                    "ref": bw_ref[:, global_idx],
-                    "alt": bw_alt[:, global_idx],
-                    "type": "BigWig",
-                    "track_start": track_start,
-                    "delta_at_variant": delta_at,
-                }
-            )
-    if not all_tracks:
+        key = "bed" if item["track_type"] == "BED" else "bw"
+        names = profiles["bed_names" if key == "bed" else "bigwig_names"]
+        if profiles.get(f"{key}_ref") is None or item["track_id"] not in names:
+            continue
+        j = names.index(item["track_id"])
+        start = int(profiles[f"{key}_track_start"])
+        x = np.arange(start, start + int(profiles[f"{key}_track_len"])) + pos - vcenter
+        near = np.abs(x - pos) <= PLOT_SPAN_BP
+        alt = _align_alt(np.asarray(profiles[f"{key}_alt"][:, j], dtype=np.float32), start, vcenter,
+                         len(profiles["ref"]), len(profiles["alt"]))
+        ref = np.asarray(profiles[f"{key}_ref"][near, j], dtype=np.float32)
+        rows.append((item, int(x[near][0]), ref, alt[near]))
+    if not rows:
         return None
+    rows.sort(key=lambda row: row[0]["track_type"] != "BED")  # BED tracks first
 
-    # ── Separate BED and BigWig groups for visual banding ───────────────
-    bed_group = [t for t in all_tracks if t["type"] == "BED"]
-    bw_group = [t for t in all_tracks if t["type"] == "BigWig"]
-    ordered = bed_group + bw_group
-    n_tracks = len(ordered)
+    titles = [f"{item['display_name']} · Δ {item['delta']:+.3f}" for item, *_ in rows]
+    fig = make_subplots(rows=len(rows), cols=1, shared_xaxes=True, subplot_titles=titles,
+                        vertical_spacing=min(0.05, 0.35 / len(rows)))
+    for r, (_, x0, ref, alt) in enumerate(rows, start=1):
+        first = r == 1
+        x = dict(x0=x0, dx=1)  # positions are consecutive: send the start, not every x
+        # Shade ALT above REF red and below REF blue: each fill runs to the REF trace before it.
+        for trace in (
+            go.Scatter(**x, y=ref, name="REF", legendgroup="ref", showlegend=first,
+                       line=dict(color=_CLR_REF, width=1, dash="dash"), hovertemplate="REF %{y:.3f}<extra></extra>"),
+            go.Scatter(**x, y=np.maximum(alt, ref), name="Increase (ALT > REF)", legendgroup="up", showlegend=first,
+                       fill="tonexty", fillcolor=_FILL_GAIN, line=dict(width=0), hoverinfo="skip"),
+            go.Scatter(**x, y=ref, legendgroup="down", showlegend=False, line=dict(width=0), hoverinfo="skip"),
+            go.Scatter(**x, y=np.minimum(alt, ref), name="Decrease (ALT < REF)", legendgroup="down", showlegend=first,
+                       fill="tonexty", fillcolor=_FILL_LOSS, line=dict(width=0), hoverinfo="skip"),
+            go.Scatter(**x, y=alt, name="ALT", legendgroup="alt", showlegend=first,
+                       line=dict(color=_CLR_ALT, width=1.2), hovertemplate="ALT %{y:.3f}<extra></extra>"),
+        ):
+            fig.add_trace(trace, row=r, col=1)
 
-    fig, axes = plt.subplots(
-        n_tracks,
-        1,
-        figsize=(figsize_x, row_height * n_tracks + 1.0),
-        sharex=True,
-        squeeze=False,
+    fig.update_annotations(x=0, xanchor="left", font_size=12)  # subplot titles, left-aligned
+    fig.add_vline(x=pos, line=dict(color=_CLR_VARIANT, width=1, dash="dot"), row="all", col=1)
+    fig.update_yaxes(range=[0, 1.05], tickvals=[0, 0.5, 1], showgrid=False, fixedrange=True)
+    fig.update_xaxes(range=[pos - visible_radius_bp, pos + visible_radius_bp], tickformat=",d", showgrid=False)
+    fig.update_xaxes(title_text=f"Position on {profiles['chrom']} (drag to zoom, double-click to reset)",
+                     row=len(rows), col=1)
+    fig.update_layout(
+        title=dict(text=f"{profiles['chrom']}:{pos:,} {profiles['ref']}>{profiles['alt']} · NT track score (0–1)",
+                   x=0, font_size=14),
+        template="plotly_white",
+        height=110 + 120 * len(rows),
+        margin=dict(l=40, r=10, t=90, b=50),
+        # Legend clicks off: hiding REF would detach the shading from it.
+        legend=dict(orientation="h", x=1, xanchor="right", y=1, yanchor="bottom", font_size=11,
+                    itemclick=False, itemdoubleclick=False),
+        hovermode="x unified",
     )
-    axes = axes.flatten()
-
-    genomic_origin = pos - vcenter  # genomic coord at token 0
-    n_bed = len(bed_group)
-    requested_radius_bp = max(int(visible_radius_bp), 8)
-    view_bounds = get_track_view_bounds(profiles)
-    max_radius_bp = view_bounds.get("max_radius")
-    effective_radius_bp = (
-        min(requested_radius_bp, max_radius_bp)
-        if max_radius_bp is not None
-        else requested_radius_bp
-    )
-    xleft = pos - effective_radius_bp
-    xright = pos + effective_radius_bp
-
-    for ax_idx, track_info in enumerate(ordered):
-        ax = axes[ax_idx]
-        ts = track_info["track_start"]
-        arr_len = len(track_info["ref"])
-        x_genomic = np.arange(ts, ts + arr_len) + genomic_origin
-
-        window_mask = (x_genomic >= xleft) & (x_genomic <= xright)
-        if not np.any(window_mask):
-            nearest_idx = int(np.argmin(np.abs(x_genomic - pos)))
-            lo = max(0, nearest_idx - 1)
-            hi = min(arr_len, nearest_idx + 2)
-            window_mask = np.zeros(arr_len, dtype=bool)
-            window_mask[lo:hi] = True
-
-        x_window = x_genomic[window_mask]
-        ref_y = track_info["ref"][window_mask]
-        alt_y = track_info["alt"][window_mask]
-
-        # Subtle group background
-        bg = _BED_BG if ax_idx < n_bed else _BW_BG
-        ax.set_facecolor(bg)
-
-        # ALT coloured by delta sign at variant (draw first, behind REF)
-        delta = track_info["delta_at_variant"]
-        alt_clr = _CLR_GAIN if delta > 0 else _CLR_LOSS
-        ax.plot(x_window, alt_y, color=alt_clr, linewidth=1.0, alpha=0.85, label="ALT")
-
-        # Directional delta fill: red where gain, blue where loss
-        ax.fill_between(
-            x_window,
-            ref_y,
-            alt_y,
-            where=(alt_y > ref_y),
-            color=_CLR_GAIN,
-            alpha=0.22,
-            interpolate=True,
-        )
-        ax.fill_between(
-            x_window,
-            ref_y,
-            alt_y,
-            where=(alt_y <= ref_y),
-            color=_CLR_LOSS,
-            alpha=0.22,
-            interpolate=True,
-        )
-
-        # REF as gray dashed line — drawn on top so it stays visible
-        ax.plot(x_window, ref_y, color=_CLR_REF, linewidth=1.1, alpha=0.7,
-                linestyle="--", dashes=(4, 2), label="REF")
-
-        # Variant position marker
-        ax.axvline(pos, color=_CLR_VARIANT, linewidth=1.2, linestyle="--", alpha=0.7)
-
-        # Track label
-        direction = "↑ Gain" if delta > 0 else "↓ Loss"
-        label_txt = f"{track_info['name']}  (Δ = {delta:+.4f}  {direction})"
-        ax.set_title(label_txt, fontsize=8.5, fontweight="bold", loc="left", pad=3)
-        ax.set_ylabel("P", fontsize=7, labelpad=1)
-        ax.tick_params(axis="both", labelsize=6.5)
-        ax.set_ylim(bottom=0)
-
-        # Minimal Tufte-style axes — only left spine + bottom on last
-        ax.spines["top"].set_visible(False)
-        ax.spines["right"].set_visible(False)
-        if ax_idx < n_tracks - 1:
-            ax.spines["bottom"].set_visible(False)
-            ax.tick_params(axis="x", length=0)
-
-    # Group separator line between BED and BigWig
-    if n_bed > 0 and len(bw_group) > 0:
-        # Use the axis position of the first BigWig row to draw a thin separator
-        sep_ax = axes[n_bed]
-        sep_ax.annotate(
-            "",
-            xy=(0, 1),
-            xycoords="axes fraction",
-            xytext=(1, 1),
-            textcoords="axes fraction",
-            arrowprops=dict(arrowstyle="-", color="#aaaaaa", lw=0.8),
-        )
-
-    # X-axis
-    axes[-1].set_xlabel(f"Genomic position ({chrom})", fontsize=9)
-    axes[-1].ticklabel_format(axis="x", style="plain", useOffset=False)
-    axes[-1].set_xlim(xleft, xright)
-    tick_positions = np.linspace(xleft, xright, num=5)
-    tick_positions = np.unique(np.rint(tick_positions).astype(int))
-    axes[-1].set_xticks(tick_positions)
-    axes[-1].set_xticklabels([f"{tick:,}" for tick in tick_positions], fontsize=6.5)
-
-    # Suptitle
-    fig.suptitle(
-        f"Region Track View — {chrom}:{pos:,} {ref}>{alt}",
-        fontsize=11,
-        fontweight="bold",
-        y=1.0,
-    )
-
-    # Legend
-    legend_elements = [
-        plt.Line2D([0], [0], color=_CLR_REF, linewidth=1.2, alpha=0.7,
-                   linestyle="--", dashes=(4, 2), label="REF"),
-        Patch(facecolor=_CLR_GAIN, alpha=0.3, label="Gain (ALT > REF)"),
-        Patch(facecolor=_CLR_LOSS, alpha=0.3, label="Loss (ALT < REF)"),
-        plt.Line2D(
-            [0], [0], color=_CLR_VARIANT, linewidth=1.2, linestyle="--", label="Variant"
-        ),
-    ]
-    fig.legend(
-        handles=legend_elements,
-        loc="upper right",
-        fontsize=7,
-        frameon=True,
-        ncol=4,
-        bbox_to_anchor=(0.99, 0.99),
-    )
-
-    window_note = (
-        f"Visible window: {chrom}:{xleft:,}-{xright:,} "
-        f"(radius {effective_radius_bp:,} bp)"
-    )
-    if effective_radius_bp != requested_radius_bp:
-        window_note += (
-            f" | requested {requested_radius_bp:,} bp, limited by available track signal"
-        )
-    fig.text(0.5, 0.016, window_note, ha="center", fontsize=7.5, color="#555555")
-
-    # Footnote: P = predicted probability
-    fig.text(
-        0.01, 0.002,
-        "P = predicted probability of genomic feature",
-        fontsize=7, color="#777777", style="italic",
-    )
-
-    plt.tight_layout(rect=(0, 0.03, 1, 0.96))
     return fig

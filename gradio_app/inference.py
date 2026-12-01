@@ -18,7 +18,8 @@ Usage:
 import os
 from pathlib import Path
 from typing import Optional, Tuple, List, Any, Dict, cast
-from functools import lru_cache
+from functools import wraps
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
@@ -54,6 +55,7 @@ METADATA_FILE = DATA_DIR / "functional_tracks_metadata_human.csv"
 UCSC_SEQUENCE_URL = "https://api.genome.ucsc.edu/getData/sequence"
 ENSEMBL_SEQUENCE_URL = "https://rest.ensembl.org/sequence/region"
 ENSEMBL_PLANTS_SEQUENCE_URL = "https://rest.plants.ensembl.org/sequence/region"
+ENSEMBL_ASSEMBLY_URL = "https://rest.ensembl.org/info/assembly"
 FORCE_UCSC = os.environ.get("NTV3_FORCE_UCSC", "0") == "1"
 
 SUPPORTED_UI_SPECIES: Dict[str, str] = {
@@ -136,11 +138,12 @@ _LAST_TRACK_PROFILES: Dict[str, Any] = {}
 # HELPER FUNCTIONS
 # ============================================================================
 def _normalize_ucsc_chrom(chrom: str) -> str:
-    """Normalize chromosome string for UCSC API (expects chr-prefixed names)."""
-    chrom = str(chrom).strip()
-    if not chrom:
-        return chrom
-    return chrom if chrom.startswith("chr") else f"chr{chrom}"
+    """hg38/UCSC chromosome name: chr-prefixed, chrM for mitochondria ('17', 'Chr17', 'MT' work)."""
+    bare = _normalize_ensembl_chrom(chrom)
+    if not bare:
+        return bare
+    bare = bare.upper() if bare.isalpha() else bare  # 'x' -> 'X'
+    return "chrM" if bare == "MT" else f"chr{bare}"
 
 
 def _normalize_ensembl_chrom(chrom: str) -> str:
@@ -153,7 +156,25 @@ def _normalize_ensembl_chrom(chrom: str) -> str:
     return clean
 
 
-@lru_cache(maxsize=2048)
+def _cache_hits(fetch, maxsize=2048):
+    """Like lru_cache, but a failed fetch (None) is not cached, so a retry fetches again."""
+    hits = {}
+
+    @wraps(fetch)
+    def cached(*args):
+        if args not in hits:
+            seq = fetch(*args)
+            if seq is None:
+                return None
+            if len(hits) >= maxsize:
+                hits.pop(next(iter(hits)))
+            hits[args] = seq
+        return hits[args]
+
+    return cached
+
+
+@_cache_hits
 def _fetch_ucsc_window(chrom: str, start: int, end: int) -> Optional[str]:
     """Fetch sequence window from UCSC API with in-session caching."""
     try:
@@ -180,7 +201,25 @@ def _fetch_ucsc_window(chrom: str, start: int, end: int) -> Optional[str]:
         return None
 
 
-@lru_cache(maxsize=2048)
+@_cache_hits
+def fetch_karyotype(species: str) -> Optional[List[str]]:
+    """Chromosome names of the species' current Ensembl assembly; None if unreachable or scaffold-only."""
+    try:
+        response = requests.get(
+            f"{ENSEMBL_ASSEMBLY_URL}/{SPECIES_TO_ENSEMBL[species]}",
+            headers={"Content-Type": "application/json"},
+            timeout=10,
+        )
+        response.raise_for_status()
+        names = response.json().get("karyotype") or []
+        # Numbers in numeric order, then named ones (X, Y, MT, ...).
+        return sorted(names, key=lambda c: (not c.isdigit(), int(c) if c.isdigit() else 0, c)) or None
+    except Exception as exc:
+        print(f"⚠️  No chromosome list for {species}: {type(exc).__name__}: {exc}")
+        return None
+
+
+@_cache_hits
 def _fetch_ensembl_window(
     species: str, chrom: str, start: int, end: int
 ) -> Optional[str]:
@@ -566,17 +605,17 @@ def compute_mlm_features(
 # ============================================================================
 # MODEL LOADING AND CACHING
 # ============================================================================
-def _single_species_bigwig(head):
-    """Run only the batch's species head: the stock MultiSpeciesHead runs all 24 and merges them.
-
-    Same values for the batch's species (only width changes: no zero padding to 7362 columns).
-    """
+def _single_species_bigwig(head, human_head_index):
+    """Run only the human head for single-species inputs. The app reports human BigWigs only."""
     stock = head.forward
 
     def forward(x, head_idx, output_track=False):
         ids = torch.as_tensor(head_idx).unique()
         if ids.numel() == 1:
-            return head.species_heads[int(ids)](x)
+            index = int(ids.item())
+            if index == human_head_index:
+                return head.species_heads[index](x)
+            return None
         return stock(x, head_idx, output_track)
 
     head.forward = forward
@@ -600,6 +639,10 @@ def load_model_and_resources(device: str = "cuda"):
 
     print(f"🧠 Loading NTv3 model '{MODEL_NAME}' on {device}...")
     torch.set_float32_matmul_precision("high")  # TF32 matmuls on GPU; fp32 accumulate, heads stay fp32
+    if device == "cpu":
+        # oneDNN's conv1d is slow for NTv3's conv towers: off, a 2-CPU variant takes 33 s instead of 48 s.
+        # Scores match to ~1e-6.
+        torch.backends.mkldnn.enabled = False
 
     try:
         model = (
@@ -609,8 +652,6 @@ def load_model_and_resources(device: str = "cuda"):
             .to(device)
             .eval()
         )
-        if getattr(model.core, "bigwig_head", None) is not None:
-            _single_species_bigwig(model.core.bigwig_head)
         tokenizer = AutoTokenizer.from_pretrained(
             MODEL_NAME, trust_remote_code=True, token=hf_token
         )
@@ -621,6 +662,11 @@ def load_model_and_resources(device: str = "cuda"):
         raise RuntimeError(error_msg) from e
 
     species_to_token_id = dict(getattr(model.config, "species_to_token_id", {}) or {})
+    human_id = species_to_token_id.get("human")
+    bigwig_head = getattr(model.core, "bigwig_head", None)
+    if bigwig_head is not None and human_id is not None:
+        human_head_index = human_id - model.config.num_species_special_tokens
+        _single_species_bigwig(bigwig_head, human_head_index if USE_BIGWIGS else None)
 
     # Extract BED/BigWig names
     bed_names = []
@@ -653,13 +699,14 @@ def load_model_and_resources(device: str = "cuda"):
             try:
                 from huggingface_hub import hf_hub_download
                 print(f"📥 Fetching hg38.2bit from dataset {twobit_repo}...")
+                start = perf_counter()
                 twobit_path = hf_hub_download(
                     repo_id=twobit_repo,
                     filename="hg38.2bit",
                     repo_type="dataset",
                     token=os.environ.get("HF_TOKEN"),
                 )
-                print(f"✅ hg38.2bit cached at {twobit_path}")
+                print(f"✅ hg38.2bit available after {perf_counter() - start:.2f}s")
             except Exception as e:
                 print(f"⚠️  Could not fetch hg38.2bit from {twobit_repo}: {e}")
 
@@ -719,6 +766,7 @@ def predict_variants(
     device: str = "cuda",
     species: str = "human",
     cache_profiles: bool = True,
+    profile_limit: Optional[int] = None,
 ) -> pd.DataFrame:
     """
     Run NTv3 inference on variants DataFrame.
@@ -726,6 +774,7 @@ def predict_variants(
     Args:
         df: DataFrame with columns ['chrom', 'pos', 'ref', 'alt']
         device: 'cuda' or 'cpu'
+        profile_limit: keep at most this many BigWig profiles by absolute delta
 
     Returns:
         DataFrame with original columns plus:
@@ -856,15 +905,13 @@ def predict_variants(
         bed_r = getattr(out_r, "bed_tracks_logits", None)
         bed_a = getattr(out_a, "bed_tracks_logits", None)
         if USE_BED and bed_r is not None and bed_a is not None:
-            bed_r_probs = to_track_probabilities(bed_r[0])
-            bed_a_probs = to_track_probabilities(bed_a[0])
-            track_len = int(bed_r_probs.shape[0])
+            track_len = int(bed_r.shape[1])
             track_start = max(0, (in_len - track_len) // 2)
             bed_pos = vcenter - track_start
             if 0 <= bed_pos < track_len:
                 be = min(bed_pos + variant_span, track_len)
-                br = bed_r_probs[bed_pos:be].mean(0).float().cpu().numpy()
-                ba = bed_a_probs[bed_pos:be].mean(0).float().cpu().numpy()
+                br = to_track_probabilities(bed_r[0, bed_pos:be]).mean(0).float().cpu().numpy()
+                ba = to_track_probabilities(bed_a[0, bed_pos:be]).mean(0).float().cpu().numpy()
                 for j, nm in enumerate(bed_names):
                     res[f"REF_BED_{nm}"] = float(br[j])
                     res[f"D_BED_{nm}"] = float(ba[j] - br[j])
@@ -881,15 +928,13 @@ def predict_variants(
         bw_r = getattr(out_r, "bigwig_tracks_logits", None)
         bw_a = getattr(out_a, "bigwig_tracks_logits", None)
         if species == "human" and USE_BIGWIGS and bw_r is not None and bw_a is not None:
-            bw_r_probs = to_track_probabilities(bw_r[0])
-            bw_a_probs = to_track_probabilities(bw_a[0])
-            track_len = int(bw_r_probs.shape[0])
+            track_len = int(bw_r.shape[1])
             track_start = max(0, (in_len - track_len) // 2)
             bw_pos = vcenter - track_start
             if 0 <= bw_pos < track_len:
                 bwe = min(bw_pos + variant_span, track_len)
-                bwr = bw_r_probs[bw_pos:bwe].mean(0).float().cpu().numpy()
-                bwa = bw_a_probs[bw_pos:bwe].mean(0).float().cpu().numpy()
+                bwr = to_track_probabilities(bw_r[0, bw_pos:bwe]).mean(0).float().cpu().numpy()
+                bwa = to_track_probabilities(bw_a[0, bw_pos:bwe]).mean(0).float().cpu().numpy()
                 for gi in active_bw_indices:
                     res[f"REF_BW_{active_bigwig_names[gi]}"] = float(bwr[gi])
                     res[f"D_BW_{active_bigwig_names[gi]}"] = float(bwa[gi] - bwr[gi])
@@ -920,8 +965,17 @@ def predict_variants(
             )
         )
 
-        # === Cache full track profiles for plotting (single-variant mode only) ===
+        # === Cache track profiles for plotting (single-variant mode only) ===
         if cache_profiles:
+            profile_indices = None
+            if profile_limit is not None:
+                candidates = [
+                    (abs(delta), gi)
+                    for gi in active_bw_indices
+                    if np.isfinite(delta := res.get(f"D_BW_{active_bigwig_names[gi]}", np.nan))
+                ]
+                candidates.sort(key=lambda item: item[0], reverse=True)
+                profile_indices = [gi for _, gi in candidates[:profile_limit]]
             _cache_track_profiles(
                 row,
                 vcenter,
@@ -933,7 +987,8 @@ def predict_variants(
                 bed_a,
                 bw_r,
                 bw_a,
-        )
+                profile_indices,
+            )
 
         results.append(res)
 
@@ -951,8 +1006,9 @@ def _cache_track_profiles(
     bed_a_logits,
     bw_r_logits,
     bw_a_logits,
+    profile_indices=None,
 ):
-    """Cache the most recent variant's full track-length logit profiles for plotting."""
+    """Cache full-length profiles for the most recent variant."""
     global _LAST_TRACK_PROFILES
 
     profiles: Dict[str, Any] = {
@@ -979,9 +1035,16 @@ def _cache_track_profiles(
         profiles["bed_ref"] = profiles["bed_alt"] = None
 
     # BigWig profiles: convert to probabilities and store as numpy (L, T)
-    if bw_r_logits is not None and bw_a_logits is not None:
-        bw_ref_probs = to_track_probabilities(bw_r_logits[0]).float().cpu().numpy()
-        bw_alt_probs = to_track_probabilities(bw_a_logits[0]).float().cpu().numpy()
+    if bw_r_logits is not None and bw_a_logits is not None and profile_indices != []:
+        ref_logits = bw_r_logits[0]
+        alt_logits = bw_a_logits[0]
+        if profile_indices is not None:
+            ref_logits = ref_logits[:, profile_indices]
+            alt_logits = alt_logits[:, profile_indices]
+            profiles["bigwig_names"] = [bigwig_names[i] for i in profile_indices]
+            profiles["selected_bw_indices"] = list(range(len(profile_indices)))
+        bw_ref_probs = torch.sigmoid(ref_logits).float().cpu().numpy()
+        bw_alt_probs = torch.sigmoid(alt_logits).float().cpu().numpy()
         profiles["bw_ref"] = bw_ref_probs
         profiles["bw_alt"] = bw_alt_probs
         profiles["bw_track_len"] = bw_ref_probs.shape[0]

@@ -8,15 +8,16 @@ Current runtime configuration:
 
 - Model: `InstaDeepAI/NTv3_650M_post`
 - Sequence window: `16384` bp (16 kb) by default; set `NTV3_CONTEXT_LEN=65536` to match the paper's baseline
-- Batch limit: `10` variants
+- Batch limit: `10` variants through the model, `1,000` lines including saved results
 - Reference genome (human): local `data/hg38.2bit`, else the `GrimSqueaker/hg38-2bit` HF dataset, else local `data/hg38.fa`, else UCSC / Ensembl REST
 
 ## Hugging Face Spaces
 
 1. Create a new Space at [Hugging Face Spaces](https://huggingface.co/spaces).
-2. Select the `Gradio` SDK and `zero-a10g` hardware.
-3. Upload the contents of this directory.
-   - **Important:** `data/hg38.fa` is ~3.1 GB. Do **not** commit it to the Space repo without Git LFS — instead rely on the UCSC API fallback (the app does this automatically when the file is absent).
+2. Select the `Gradio` SDK. The MAGI Space uses CPU Basic.
+3. Upload the app files from this directory and put `clinvar_pipeline/vendor/nt_mechanism_assignment.py` at the Space root alongside `interpretation.py`.
+   - On CPU Basic, include `pre-requirements.txt` so the build installs the CPU-only PyTorch wheel.
+   - The app downloads `hg38.2bit` from the Hugging Face reference dataset. In `data/`, the Space needs `MANE_processed.parquet`, `Promoter_processed.parquet`, `functional_tracks_metadata_human.csv` and `magi_baseline_stats.csv` (without it there is no MAGI score), plus `saved_results.parquet` and `example_results.pkl.gz` for the saved results.
    - `data/MANE_processed.parquet` (~24 MB) is committed and is all the app needs; the ~235 MB CSV is optional and gitignored (if present, it is converted to parquet on first run).
 4. Set the `HF_TOKEN` Space secret so the app can access the gated `NTv3_650M_post` model weights.
 5. Start the Space.
@@ -24,7 +25,7 @@ Current runtime configuration:
 Notes:
 
 - The app downloads model weights from Hugging Face on first launch and caches them.
-- If `data/hg38.fa` is not present, sequence retrieval falls back to the UCSC API automatically — no extra configuration is needed.
+- Startup logs report the human reference source. A successful two-bit load reports `local-2bit`.
 
 ## Local Installation
 
@@ -120,18 +121,18 @@ Example:
 - Ref: `C`
 - Alt: `T`
 
-### Batch CSV input
+### Batch input
 
-Required columns:
+Paste variants or upload a CSV, TSV or VCF file. Up to 10 new variants per run go through the model. The examples, saved ClinVar and OMIA variants, and recently scored variants return without it, up to 1,000 lines per run. Each line gives chromosome, 1-based position, REF and ALT, separated by commas, tabs or spaces. A header row is optional; VCF files work as they are, and multi-allelic ALTs become one row each.
 
 ```csv
 chrom,pos,ref,alt
 chr17,7675088,C,T
 chr7,117559590,ATCT,A
-chr13,32340300,G,A
+chr13,32340300,GT,G
 ```
 
-Batch runs are limited to 10 variants.
+The run returns a summary CSV and a full CSV. Variants scored by the model have every track; saved results keep their 50 largest BigWig changes.
 
 ## Output Overview
 
@@ -146,9 +147,9 @@ The single-variant view includes:
 
 Important notes:
 
-- `Global_z_sum_log` is a MAGI ranking score, not a pathogenicity probability.
-- The simple high/moderate/low tier shown in the summary card is currently based on `Impact_Score_BED`.
-- The interpretation panel is heuristic and deterministic. It summarizes existing outputs; it does not add a new predictive model.
+- `Global_z_sum_log` (MAGI score) measures the size of the predicted molecular change, for ranking variants.
+- The score uses a human 64 kb baseline. The app reports the analysis window with each score.
+- The interpretation panel reports the primary v1 rule match and its trigger. The CSV includes all matches and the net indel length modulo three.
 
 ## Troubleshooting
 
@@ -172,8 +173,8 @@ Important notes:
 
 ### Batch upload rejected
 
-- Ensure the CSV contains `chrom`, `pos`, `ref`, and `alt`
-- Ensure the file has no more than 10 rows
+- Give `chrom`, `pos`, `ref` and `alt` as the first four columns, or name them in a header row (VCF headers work)
+- Give no more than 10 new variants, and no more than 1,000 lines
 
 ### Coordinates look wrong
 
@@ -190,6 +191,13 @@ Source-of-truth files for runtime behavior:
 - `annotation.py`: region classes and annotation flags
 - `analysis.py`: ranking and MAGI score computation
 - `interpretation.py`: rule-based summary text
+
+## Saved results
+
+The app serves two saved sets without running the model:
+
+- `data/example_results.pkl.gz`: the built-in examples at the app's window, with their region tracks. Rebuild with `python precompute_examples.py` (CPU, a few minutes) after changing the model, window or examples.
+- `data/saved_results.parquet`: earlier runs: the MAGI paper's 54,040 ClinVar SNVs and indels, and 589 OMIA variants in dog (CanFam3.1), cat and chicken (GRCg6a). BED and sequence-model outputs, the MAGI score and each variant's 50 largest BigWig changes; no region track view. Rebuild with `python build_saved_results.py <ClinVar SNV deltas> <ClinVar indel deltas> <OMIA dog, cat and chicken deltas>`; these run outputs are not part of the repository.
 
 ## References
 
