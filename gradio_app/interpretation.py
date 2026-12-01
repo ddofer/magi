@@ -112,6 +112,20 @@ def _mechanism_label(name: str) -> str:
     return " ".join(_LABEL_WORDS.get(word, word.lower()) for word in name.split("_"))
 
 
+# Triggers of the rules that read the alleles or the PTC table, in words.
+_TRIGGER_TEXT = {
+    "FS_frameshift": "length change not a multiple of 3",
+    "FS_inframe": "length change a multiple of 3",
+    "NMD_predicted": "premature stop predicted to trigger NMD",
+    "NMD_escape": "premature stop predicted to escape NMD",
+}
+
+
+def _trigger(text: str) -> str:
+    words = _TRIGGER_TEXT.get(text.split("=")[0])
+    return words or f"`{text}`"
+
+
 _CONTEXT = {"in_predicted_ORF": "inside the predicted ORF", "outside_predicted_ORF": "outside the predicted ORF"}
 
 
@@ -120,7 +134,7 @@ def render_app_mechanism(row: pd.Series) -> str:
     if not row["NT_Scored"]:
         return f"{heading}\n\nNo scorable rule inputs."
     if row["NT_Mechanism_Count"]:
-        lines = [heading, f"**Top match** · {_mechanism_label(row['NT_Mechanism'])}", f"**Trigger** · `{row['NT_Trigger']}`"]
+        lines = [heading, f"**Top match** · {_mechanism_label(row['NT_Mechanism'])}", f"**Trigger** · {_trigger(row['NT_Trigger'])}"]
         matches = row["NT_All_Mechanisms"].split("; ")[1:]
         if matches:
             other_names = ", ".join(_mechanism_label(match.split("(")[0]) for match in matches[:3])

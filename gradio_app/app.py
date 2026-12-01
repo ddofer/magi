@@ -86,6 +86,7 @@ from interpretation import _mechanism_label, assign_app_mechanisms, render_app_m
 warnings.filterwarnings("ignore")
 
 CUSTOM_CSS = """
+.variant-header, .variant-header * { color: white !important; }
 .variant-header {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
@@ -223,7 +224,7 @@ def _prepare_results(df, species):
 
 
 def predict_single_variant_ui(species, chrom, pos, ref, alt):
-    """UI wrapper: the engine's outputs, a reset track filter, and the plot state."""
+    """UI wrapper: the engine's outputs, a reset track filter, the plot state, and the region view's visibility."""
     start = perf_counter()
     *outputs, plot_state = predict_single_variant(species, chrom, pos, ref, alt)
     filter_update = gr.update(value="All")
@@ -232,7 +233,8 @@ def predict_single_variant_ui(species, chrom, pos, ref, alt):
         types = sorted({r["track_type"] for r in plot_state["ranked"]})
         filter_update = gr.update(value="All", choices=["All", *types])
         print(f"MAGI response ready in {perf_counter() - start:.2f}s")
-    return (*outputs, filter_update, plot_state)
+    # Saved results have no track profiles; hide the empty region view.
+    return (*outputs, filter_update, plot_state, gr.update(visible=outputs[4] is not None))
 
 
 def _update_region_filter(plot_state, track_filter="All"):
@@ -1074,7 +1076,7 @@ def build_interface():
 
                 ranked_state = gr.State(value=None)
 
-                with gr.Accordion("Region track view", open=True):
+                with gr.Accordion("Region track view", open=True) as region_box:
                     gr.Markdown(
                         "*REF (dashed) and ALT (solid) for the top tracks. Red shading: ALT higher; "
                         "blue: ALT lower. Drag to zoom; double-click to reset, and again to show ±1 kb. Hover for values; "
@@ -1127,6 +1129,7 @@ def build_interface():
                         mlm_output,
                         track_filter_dd,
                         ranked_state,
+                        region_box,
                     ],
                 )
                 predict_btn.click(**single_io, concurrency_id="inference", concurrency_limit=1)

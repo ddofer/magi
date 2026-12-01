@@ -124,7 +124,10 @@ class AppRuleLayerTest(unittest.TestCase):
         out = app_interpretation.assign_app_mechanisms(raw)
         self.assertEqual(out["NT_Mechanism"].iat[0], "FRAMESHIFT")
         self.assertNotEqual(out["NT_v1_Mechanism"].iat[0], "FRAMESHIFT")
-        self.assertIn("frameshift", app_interpretation.render_app_mechanism(out.iloc[0]))
+        text = app_interpretation.render_app_mechanism(out.iloc[0])
+        self.assertIn("frameshift", text)
+        self.assertIn("length change not a multiple of 3", text)
+        self.assertNotIn("FS_frameshift", text)
 
     def test_a_clinvar_frameshift_in_the_bundled_ptc_table_gets_its_nmd_call(self):
         # FAM161A c.1354_1355del: premature stop 5 nt downstream, predicted to trigger NMD.

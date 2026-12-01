@@ -257,6 +257,12 @@ class ScoredThisSessionTest(unittest.TestCase):
         self.assertIsNotNone(files, preview.to_dict("records"))
         return pd.read_csv(files[1])
 
+    def test_the_region_view_is_hidden_when_there_is_no_track_profile(self):
+        with redirect_stdout(StringIO()):
+            out = self.app.predict_single_variant_ui("human", "chr1", 9001, "A", "G")
+        self.assertIsNone(out[4])  # region plot
+        self.assertFalse(out[-1]["visible"])
+
     def test_the_track_table_is_plain_escaped_html(self):
         html = self.app._html_table(pd.DataFrame({"Track": ["<b>brain</b> | RNA-seq"], "Δ": ["+0.1000"]}))
         self.assertIn("<th>Track</th>", html)
