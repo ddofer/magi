@@ -59,3 +59,8 @@ batch_eval/
 
 # Figure sidecars are regenerable
 output/figures/*.csv
+
+# The rule tables are small and belong to the supplement
+!output/mechanisms/
+!output/mechanisms/rule_table.csv
+!output/mechanisms/rule_table_paper.csv

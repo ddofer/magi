@@ -24,7 +24,6 @@ data/genomes/
 
 # Large precomputed delta parquets (regenerable from inference)
 clinvar_input.parquet
-clinvar_indel.parquet
 clinvar_new_deltas.parquet
 clinvar_indel_deltas.parquet
 
@@ -116,6 +115,7 @@ temp/
 # Gradio runtime outputs
 outputs/
 results/
+!data/results/
 *.csv.bak
 *.csv~
 last_variant_result.csv
