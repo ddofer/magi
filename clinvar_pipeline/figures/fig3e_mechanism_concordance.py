@@ -19,36 +19,26 @@ from nt_mechanism_assignment import run_assignment
 
 
 def _attach_mechanisms(llm_df: pd.DataFrame, mech_csv: str) -> pd.DataFrame:
-    mech = pd.read_csv(mech_csv, index_col=0)
-    if "#VariationID" not in mech.columns:
-        mech = mech.reset_index()
+    mech = pd.read_csv(mech_csv, usecols=lambda c: c in {"#VariationID", "NT_Mechanism"})
     lookup = mech.set_index("#VariationID")["NT_Mechanism"]
     out = llm_df.copy()
     out["NT_Mechanism"] = out["#VariationID"].map(lookup).fillna("UNCERTAIN_SIGNIFICANCE")
     return out
 
 
-def run(*, assign: bool = False) -> None:
+def run(*, assign: bool = False, ruleset: str = "v1") -> None:
+    """Rule set v1 writes fig3e.png (as published); v2 writes fig3e_v2.png."""
     ensure_dirs()
-    if assign or not Path(PATHS["snp_mechanisms_csv"]).exists():
-        run_assignment(PATHS["snp_annotated_signaled"], PATHS["snp_mechanisms_csv"], "snp")
-        run_assignment(PATHS["indel_annotated_signaled"], PATHS["indel_mechanisms_csv"], "indel")
+    sfx = "" if ruleset == "v1" else f"_{ruleset}"
+    snp_csv, indel_csv = PATHS[f"snp_mechanisms_csv{sfx}"], PATHS[f"indel_mechanisms_csv{sfx}"]
+    fig_snp, fig_indel = PATHS[f"fig3e{sfx}"], PATHS[f"fig3e_indel{sfx}"]
+    if assign or not Path(snp_csv).exists():
+        run_assignment(PATHS["snp_annotated_signaled"], snp_csv, "snp", ruleset=ruleset)
+        run_assignment(PATHS["indel_annotated_signaled"], indel_csv, "indel", ruleset=ruleset)
 
-    snp_res = _attach_mechanisms(_read_llm_results("snp"), PATHS["snp_mechanisms_csv"])
-    indel_res = _attach_mechanisms(_read_llm_results("indel"), PATHS["indel_mechanisms_csv"])
+    snp_res = _attach_mechanisms(_read_llm_results("snp"), snp_csv)
+    indel_res = _attach_mechanisms(_read_llm_results("indel"), indel_csv)
 
-    plot_concordance_by_mechanism(
-        snp_res,
-        "snp",
-        Path(PATHS["fig3e"]),
-        Path(PATHS["fig3e"]).with_suffix(""),
-        min_samples=20,
-    )
-    plot_concordance_by_mechanism(
-        indel_res,
-        "indel",
-        Path(PATHS["fig3e_indel"]),
-        Path(PATHS["fig3e_indel"]).with_suffix(""),
-        min_samples=20,
-    )
-    print(f"  Fig3e → {PATHS['fig3e']} (+ indel: {PATHS['fig3e_indel']})")
+    plot_concordance_by_mechanism(snp_res, "snp", Path(fig_snp), Path(fig_snp).with_suffix(""), min_samples=20)
+    plot_concordance_by_mechanism(indel_res, "indel", Path(fig_indel), Path(fig_indel).with_suffix(""), min_samples=20)
+    print(f"  Fig3e ({ruleset}) → {fig_snp} (+ indel: {fig_indel})")

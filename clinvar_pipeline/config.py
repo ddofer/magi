@@ -81,8 +81,11 @@ PATHS = {
     "snp_deltas_impact": _out("impact/snp_deltas_impact.parquet"),
     "indel_deltas_impact": _out("impact/indel_deltas_impact.parquet"),
     # derived mechanism tables (computed from signaled parquets, not copied from parent)
+    # unsuffixed = rule set v1 (as published); *_v2 = rule set v2
     "snp_mechanisms_csv": _out("mechanisms/snps_assigned_mechanisms.csv"),
     "indel_mechanisms_csv": _out("mechanisms/indels_assigned_mechanisms.csv"),
+    "snp_mechanisms_csv_v2": _out("mechanisms/snps_assigned_mechanisms_v2.csv"),
+    "indel_mechanisms_csv_v2": _out("mechanisms/indels_assigned_mechanisms_v2.csv"),
     # figure outputs (flat names under output/figures/)
     "figures_root": _out("figures"),
     "fig1c": _out("figures/fig1c.png"),
@@ -94,6 +97,8 @@ PATHS = {
     "fig3d": _out("figures/fig3d.png"),
     "fig3e": _out("figures/fig3e.png"),
     "fig3e_indel": _out("figures/fig3e_indel.png"),
+    "fig3e_v2": _out("figures/fig3e_v2.png"),
+    "fig3e_indel_v2": _out("figures/fig3e_indel_v2.png"),
     "figs1": _out("figures/figs1.png"),
     # OMIA animal variants (notebook: notebooks/analysis_v2 animals.ipynb)
     "animals_snp_deltas": _data("parquet/deltas_animals_snp.parquet"),

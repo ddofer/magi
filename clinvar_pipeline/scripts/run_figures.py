@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
-def _runners(selected: list[str], *, assign_mechanisms: bool = False) -> dict[str, callable]:
+def _runners(selected: list[str], *, assign_mechanisms: bool = False, ruleset: str = "v1") -> dict[str, callable]:
     runners: dict[str, callable] = {}
 
     if "1" in selected:
@@ -36,7 +36,7 @@ def _runners(selected: list[str], *, assign_mechanisms: bool = False) -> dict[st
     if "3e" in selected:
         from figures import fig3e_mechanism_concordance
 
-        runners["3e"] = lambda: fig3e_mechanism_concordance.run(assign=assign_mechanisms)
+        runners["3e"] = lambda: fig3e_mechanism_concordance.run(assign=assign_mechanisms, ruleset=ruleset)
     if "s1" in selected:
         from figures import figs1_animals_concordance
 
@@ -53,13 +53,15 @@ def main() -> None:
         default="all",
     )
     parser.add_argument("--assign-mechanisms", action="store_true", help="Re-run NT mechanism assignment for fig3e")
+    parser.add_argument("--ruleset", choices=["v1", "v2"], default="v1",
+                        help="mechanism rule set for fig3e (v1 -> fig3e.png as published, v2 -> fig3e_v2.png)")
     args = parser.parse_args()
 
     if args.fig == "all":
         todo = ["1", "2a", "2", "3abc", "3d", "3e", "s1"]
     else:
         todo = [args.fig]
-    runners = _runners(todo, assign_mechanisms=args.assign_mechanisms)
+    runners = _runners(todo, assign_mechanisms=args.assign_mechanisms, ruleset=args.ruleset)
     print("══ Generating figures ══")
     failed: list[str] = []
     for key in todo:

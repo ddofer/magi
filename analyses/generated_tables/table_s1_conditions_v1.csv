@@ -1,0 +1,140 @@
+ruleset,variant_type,mechanism,priority,rule_order,role,feature,direction,threshold,ref_min,source,feature_scale,description
+v1,snp,SPLICE_SITE_DESTROYED,0,0,primary,D_BED_splice_donor,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of canonical splice donor or acceptor site
+v1,snp,SPLICE_SITE_DESTROYED,0,0,primary,D_BED_splice_acceptor,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of canonical splice donor or acceptor site
+v1,snp,START_LOSS,0,1,primary,D_BED_start_codon,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of translation initiation codon
+v1,snp,STOP_CODON_DISRUPTION,0,2,primary,D_BED_stop_codon,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of stop codon causing read-through
+v1,snp,CRYPTIC_SPLICE_GAIN,1,3,primary,D_BED_splice_donor,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Creation of new cryptic splice site
+v1,snp,CRYPTIC_SPLICE_GAIN,1,3,primary,D_BED_splice_acceptor,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Creation of new cryptic splice site
+v1,snp,SPLICE_INDUCED_EXONIZATION,1,4,primary,D_BED_exon,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intronic sequence included as coding exon via splice disruption
+v1,snp,SPLICE_INDUCED_EXONIZATION,1,4,secondary,D_BED_intron,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intronic sequence included as coding exon via splice disruption
+v1,snp,SPLICE_INDUCED_INTRON_RETENTION,1,5,primary,D_BED_intron,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intron retention due to splice site weakening
+v1,snp,SPLICE_INDUCED_INTRON_RETENTION,1,5,secondary,D_BED_splice_donor,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intron retention due to splice site weakening
+v1,snp,EXON_SKIPPING_INDUCED,1,6,primary,D_BED_skipped_exon,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Induction of exon skipping
+v1,snp,EXON_SKIPPING_INDUCED,1,6,secondary,D_BED_always_on_exon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Induction of exon skipping
+v1,snp,CONSTITUTIVE_EXON_LOSS,1,7,primary,D_BED_always_on_exon,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of constitutively included exon
+v1,snp,EXON_LOSS,1,8,primary,D_BED_exon,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of exon identity
+v1,snp,CODING_LOSS,1,9,primary,D_BED_exon,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of coding exon identity with ORF disruption
+v1,snp,CODING_LOSS,1,9,secondary,D_BED_ORF,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of coding exon identity with ORF disruption
+v1,snp,ORF_DISRUPTION,1,10,primary,D_BED_ORF,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of open reading frame
+v1,snp,CRYPTIC_EXON_INCLUSION,1,11,primary,D_BED_skipped_exon,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Inclusion of cryptic/normally-skipped exon into transcript
+v1,snp,CRYPTIC_EXON_INCLUSION,1,11,secondary,D_BED_exon,positive,0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Inclusion of cryptic/normally-skipped exon into transcript
+v1,snp,START_LOSS_WITH_UTR_EXTENSION,2,12,primary,D_BED_start_codon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with consequent 5'UTR extension
+v1,snp,START_LOSS_WITH_UTR_EXTENSION,2,12,secondary,D_BED_5UTR+,positive,0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with consequent 5'UTR extension
+v1,snp,START_LOSS_WITH_ORF_DISRUPTION,2,13,primary,D_BED_start_codon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with downstream ORF disruption
+v1,snp,START_LOSS_WITH_ORF_DISRUPTION,2,13,secondary,D_BED_ORF,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with downstream ORF disruption
+v1,snp,PROMOTER_DESTRUCTION,2,14,primary,D_BED_promoter_Tissue_specific,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of promoter element
+v1,snp,PROMOTER_DESTRUCTION,2,14,primary,D_BED_promoter_Tissue_invariant,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of promoter element
+v1,snp,ENHANCER_DESTRUCTION,2,15,primary,D_BED_enhancer_Tissue_specific,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of enhancer element
+v1,snp,ENHANCER_DESTRUCTION,2,15,primary,D_BED_enhancer_Tissue_invariant,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of enhancer element
+v1,snp,REGULATORY_GAIN,2,16,primary,D_BED_enhancer_Tissue_specific,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,snp,REGULATORY_GAIN,2,16,primary,D_BED_promoter_Tissue_specific,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,snp,REGULATORY_GAIN,2,16,primary,D_BED_enhancer_Tissue_invariant,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,snp,REGULATORY_GAIN,2,16,primary,D_BED_promoter_Tissue_invariant,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,snp,UTR5_DISRUPTION,2,17,primary,D_BED_5UTR+,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 5' UTR structure or regulation
+v1,snp,UTR5_DISRUPTION,2,17,primary,D_BED_5UTR-,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 5' UTR structure or regulation
+v1,snp,UTR3_DISRUPTION,2,18,primary,D_BED_3UTR+,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 3' UTR structure or regulation
+v1,snp,UTR3_DISRUPTION,2,18,primary,D_BED_3UTR-,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 3' UTR structure or regulation
+v1,snp,POLYA_SIGNAL_LOSS,2,19,primary,D_BED_polyA_signal,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of polyadenylation signal
+v1,snp,CTCF_BOUNDARY_DISRUPTION,2,20,primary,D_BED_CTCF-bound,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of CTCF binding / chromatin boundary element
+v1,snp,CRYPTIC_ORF_GAIN,3,21,primary,D_BED_ORF,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Creation of cryptic open reading frame
+v1,snp,CRYPTIC_ORF_GAIN_WITH_INTRON_LOSS,3,22,primary,D_BED_ORF,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",ORF gain with intron loss — likely splice-induced exonization
+v1,snp,CRYPTIC_ORF_GAIN_WITH_INTRON_LOSS,3,22,secondary,D_BED_intron,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",ORF gain with intron loss — likely splice-induced exonization
+v1,snp,ABERRANT_EXON_INCLUSION,3,23,primary,D_BED_always_on_exon,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Aberrant inclusion of intronic sequence as constitutive exon
+v1,snp,ABERRANT_EXON_INCLUSION,3,23,secondary,D_BED_intron,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Aberrant inclusion of intronic sequence as constitutive exon
+v1,snp,INTRON_RETENTION,3,24,primary,D_BED_intron,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Retention of intron in mature transcript
+v1,snp,INTRON_RETENTION,3,24,secondary,D_BED_exon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Retention of intron in mature transcript
+v1,snp,RECIPROCAL_EXON_GAIN_INTRON_LOSS,3,25,primary,D_BED_exon,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon gain with reciprocal intron loss (exonization)
+v1,snp,RECIPROCAL_EXON_GAIN_INTRON_LOSS,3,25,secondary,D_BED_intron,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon gain with reciprocal intron loss (exonization)
+v1,snp,RECIPROCAL_EXON_LOSS_INTRON_GAIN,3,26,primary,D_BED_exon,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon loss with reciprocal intron gain (intronization)
+v1,snp,RECIPROCAL_EXON_LOSS_INTRON_GAIN,3,26,secondary,D_BED_intron,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon loss with reciprocal intron gain (intronization)
+v1,snp,GENE_ARCHITECTURE_DISRUPTION,3,27,primary,D_BED_protein_coding_gene,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of overall gene architecture
+v1,snp,LNCRNA_DISRUPTION,3,28,primary,D_BED_lncRNA,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of lncRNA
+v1,snp,SPLICE_CHANGE,4,29,primary,D_BED_splice_donor,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in splice site signal
+v1,snp,SPLICE_CHANGE,4,29,primary,D_BED_splice_acceptor,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in splice site signal
+v1,snp,REGULATORY_CHANGE,4,30,primary,D_BED_enhancer_Tissue_specific,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,snp,REGULATORY_CHANGE,4,30,primary,D_BED_promoter_Tissue_specific,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,snp,REGULATORY_CHANGE,4,30,primary,D_BED_enhancer_Tissue_invariant,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,snp,REGULATORY_CHANGE,4,30,primary,D_BED_promoter_Tissue_invariant,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,snp,EXON_CHANGE,4,31,primary,D_BED_exon,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in exon identity
+v1,snp,EXON_CHANGE,4,31,primary,D_BED_always_on_exon,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in exon identity
+v1,snp,EXON_CHANGE,4,31,primary,D_BED_skipped_exon,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in exon identity
+v1,snp,ORF_CHANGE,4,32,primary,D_BED_ORF,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in ORF
+v1,snp,INTRON_CHANGE,4,33,primary,D_BED_intron,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in intron signal
+v1,snp,UTR_CHANGE,4,34,primary,D_BED_5UTR+,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,snp,UTR_CHANGE,4,34,primary,D_BED_5UTR-,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,snp,UTR_CHANGE,4,34,primary,D_BED_3UTR+,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,snp,UTR_CHANGE,4,34,primary,D_BED_3UTR-,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,snp,GENE_CHANGE,4,35,primary,D_BED_protein_coding_gene,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in gene-level signal
+v1,snp,GENE_CHANGE,4,35,primary,D_BED_lncRNA,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in gene-level signal
+v1,snp,SEQUENCE_CONSTRAINED,5,36,primary,LLR,negative,-1.0,,model,not sigmoid; natural-log ratio ln P(ALT)/P(REF) from the MLM softmax at the variant base (unmasked),Position under sequence constraint — MLM confident in REF and strongly prefers it over ALT
+v1,snp,SEQUENCE_CONSTRAINED,5,36,secondary,MLM_Prior,positive,0.3,,model,"not sigmoid; MLM softmax probability of the REF base, [0, 1]",Position under sequence constraint — MLM confident in REF and strongly prefers it over ALT
+v1,indel,SPLICE_SITE_DESTROYED,0,0,primary,D_BED_splice_donor,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of canonical splice donor or acceptor site
+v1,indel,SPLICE_SITE_DESTROYED,0,0,primary,D_BED_splice_acceptor,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of canonical splice donor or acceptor site
+v1,indel,START_LOSS,0,1,primary,D_BED_start_codon,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of translation initiation codon
+v1,indel,STOP_CODON_DISRUPTION,0,2,primary,D_BED_stop_codon,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of stop codon causing read-through
+v1,indel,CRYPTIC_SPLICE_GAIN,1,3,primary,D_BED_splice_donor,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Creation of new cryptic splice site
+v1,indel,CRYPTIC_SPLICE_GAIN,1,3,primary,D_BED_splice_acceptor,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Creation of new cryptic splice site
+v1,indel,SPLICE_INDUCED_EXONIZATION,1,4,primary,D_BED_exon,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intronic sequence included as coding exon via splice disruption
+v1,indel,SPLICE_INDUCED_EXONIZATION,1,4,secondary,D_BED_intron,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intronic sequence included as coding exon via splice disruption
+v1,indel,SPLICE_INDUCED_INTRON_RETENTION,1,5,primary,D_BED_intron,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intron retention due to splice site weakening
+v1,indel,SPLICE_INDUCED_INTRON_RETENTION,1,5,secondary,D_BED_splice_donor,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Intron retention due to splice site weakening
+v1,indel,EXON_SKIPPING_INDUCED,1,6,primary,D_BED_skipped_exon,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Induction of exon skipping
+v1,indel,EXON_SKIPPING_INDUCED,1,6,secondary,D_BED_always_on_exon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Induction of exon skipping
+v1,indel,CONSTITUTIVE_EXON_LOSS,1,7,primary,D_BED_always_on_exon,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of constitutively included exon
+v1,indel,EXON_LOSS,1,8,primary,D_BED_exon,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of exon identity
+v1,indel,CODING_LOSS,1,9,primary,D_BED_exon,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of coding exon identity with ORF disruption
+v1,indel,CODING_LOSS,1,9,secondary,D_BED_ORF,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of coding exon identity with ORF disruption
+v1,indel,ORF_DISRUPTION,1,10,primary,D_BED_ORF,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of open reading frame
+v1,indel,CRYPTIC_EXON_INCLUSION,1,11,primary,D_BED_skipped_exon,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Inclusion of cryptic/normally-skipped exon into transcript
+v1,indel,CRYPTIC_EXON_INCLUSION,1,11,secondary,D_BED_exon,positive,0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Inclusion of cryptic/normally-skipped exon into transcript
+v1,indel,START_LOSS_WITH_UTR_EXTENSION,2,12,primary,D_BED_start_codon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with consequent 5'UTR extension
+v1,indel,START_LOSS_WITH_UTR_EXTENSION,2,12,secondary,D_BED_5UTR+,positive,0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with consequent 5'UTR extension
+v1,indel,START_LOSS_WITH_ORF_DISRUPTION,2,13,primary,D_BED_start_codon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with downstream ORF disruption
+v1,indel,START_LOSS_WITH_ORF_DISRUPTION,2,13,secondary,D_BED_ORF,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Start codon loss with downstream ORF disruption
+v1,indel,PROMOTER_DESTRUCTION,2,14,primary,D_BED_promoter_Tissue_specific,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of promoter element
+v1,indel,PROMOTER_DESTRUCTION,2,14,primary,D_BED_promoter_Tissue_invariant,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of promoter element
+v1,indel,ENHANCER_DESTRUCTION,2,15,primary,D_BED_enhancer_Tissue_specific,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of enhancer element
+v1,indel,ENHANCER_DESTRUCTION,2,15,primary,D_BED_enhancer_Tissue_invariant,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Destruction of enhancer element
+v1,indel,REGULATORY_GAIN,2,16,primary,D_BED_enhancer_Tissue_specific,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,indel,REGULATORY_GAIN,2,16,primary,D_BED_promoter_Tissue_specific,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,indel,REGULATORY_GAIN,2,16,primary,D_BED_enhancer_Tissue_invariant,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,indel,REGULATORY_GAIN,2,16,primary,D_BED_promoter_Tissue_invariant,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Gain of regulatory element (potential ectopic expression)
+v1,indel,UTR5_DISRUPTION,2,17,primary,D_BED_5UTR+,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 5' UTR structure or regulation
+v1,indel,UTR5_DISRUPTION,2,17,primary,D_BED_5UTR-,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 5' UTR structure or regulation
+v1,indel,UTR3_DISRUPTION,2,18,primary,D_BED_3UTR+,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 3' UTR structure or regulation
+v1,indel,UTR3_DISRUPTION,2,18,primary,D_BED_3UTR-,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of 3' UTR structure or regulation
+v1,indel,POLYA_SIGNAL_LOSS,2,19,primary,D_BED_polyA_signal,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Loss of polyadenylation signal
+v1,indel,CTCF_BOUNDARY_DISRUPTION,2,20,primary,D_BED_CTCF-bound,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of CTCF binding / chromatin boundary element
+v1,indel,CRYPTIC_ORF_GAIN,3,21,primary,D_BED_ORF,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Creation of cryptic open reading frame
+v1,indel,CRYPTIC_ORF_GAIN_WITH_INTRON_LOSS,3,22,primary,D_BED_ORF,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",ORF gain with intron loss — likely splice-induced exonization
+v1,indel,CRYPTIC_ORF_GAIN_WITH_INTRON_LOSS,3,22,secondary,D_BED_intron,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",ORF gain with intron loss — likely splice-induced exonization
+v1,indel,ABERRANT_EXON_INCLUSION,3,23,primary,D_BED_always_on_exon,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Aberrant inclusion of intronic sequence as constitutive exon
+v1,indel,ABERRANT_EXON_INCLUSION,3,23,secondary,D_BED_intron,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Aberrant inclusion of intronic sequence as constitutive exon
+v1,indel,INTRON_RETENTION,3,24,primary,D_BED_intron,positive,0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Retention of intron in mature transcript
+v1,indel,INTRON_RETENTION,3,24,secondary,D_BED_exon,negative,-0.1,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Retention of intron in mature transcript
+v1,indel,RECIPROCAL_EXON_GAIN_INTRON_LOSS,3,25,primary,D_BED_exon,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon gain with reciprocal intron loss (exonization)
+v1,indel,RECIPROCAL_EXON_GAIN_INTRON_LOSS,3,25,secondary,D_BED_intron,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon gain with reciprocal intron loss (exonization)
+v1,indel,RECIPROCAL_EXON_LOSS_INTRON_GAIN,3,26,primary,D_BED_exon,negative,-0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon loss with reciprocal intron gain (intronization)
+v1,indel,RECIPROCAL_EXON_LOSS_INTRON_GAIN,3,26,secondary,D_BED_intron,positive,0.15,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Exon loss with reciprocal intron gain (intronization)
+v1,indel,GENE_ARCHITECTURE_DISRUPTION,3,27,primary,D_BED_protein_coding_gene,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of overall gene architecture
+v1,indel,LNCRNA_DISRUPTION,3,28,primary,D_BED_lncRNA,negative,-0.2,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Disruption of lncRNA
+v1,indel,SPLICE_CHANGE,4,29,primary,D_BED_splice_donor,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in splice site signal
+v1,indel,SPLICE_CHANGE,4,29,primary,D_BED_splice_acceptor,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in splice site signal
+v1,indel,REGULATORY_CHANGE,4,30,primary,D_BED_enhancer_Tissue_specific,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,indel,REGULATORY_CHANGE,4,30,primary,D_BED_promoter_Tissue_specific,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,indel,REGULATORY_CHANGE,4,30,primary,D_BED_enhancer_Tissue_invariant,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,indel,REGULATORY_CHANGE,4,30,primary,D_BED_promoter_Tissue_invariant,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in regulatory element
+v1,indel,EXON_CHANGE,4,31,primary,D_BED_exon,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in exon identity
+v1,indel,EXON_CHANGE,4,31,primary,D_BED_always_on_exon,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in exon identity
+v1,indel,EXON_CHANGE,4,31,primary,D_BED_skipped_exon,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in exon identity
+v1,indel,ORF_CHANGE,4,32,primary,D_BED_ORF,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in ORF
+v1,indel,INTRON_CHANGE,4,33,primary,D_BED_intron,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in intron signal
+v1,indel,UTR_CHANGE,4,34,primary,D_BED_5UTR+,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,indel,UTR_CHANGE,4,34,primary,D_BED_5UTR-,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,indel,UTR_CHANGE,4,34,primary,D_BED_3UTR+,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,indel,UTR_CHANGE,4,34,primary,D_BED_3UTR-,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in UTR signal
+v1,indel,GENE_CHANGE,4,35,primary,D_BED_protein_coding_gene,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in gene-level signal
+v1,indel,GENE_CHANGE,4,35,primary,D_BED_lncRNA,any,0.08,,model,"sigmoid-probability delta in [-1, 1]: sigmoid(class-1 logit) ALT minus REF",Detectable change in gene-level signal
+v1,indel,SEQUENCE_CONSTRAINED,5,36,primary,MLM_logprob_delta,negative,-1.0,,model,"not sigmoid; mean ln P(ALT seq) - ln P(REF seq) over the indel span, nats",Sequence under constraint — MLM probability or distributional disruption detected
+v1,indel,SEQUENCE_CONSTRAINED,5,36,primary,MLM_KL_max,positive,2.0,,model,"not sigmoid; max KL(alt || ref) over the indel span, nats, >= 0",Sequence under constraint — MLM probability or distributional disruption detected
+v1,indel,EMBEDDING_DISRUPTED,5,37,primary,EMB_cosine_dist,positive,0.15,,model,"not sigmoid; 1 - cosine similarity of mean final-layer embeddings, [0, 2]",Embedding-space disruption — MLM internal representation substantially altered by variant

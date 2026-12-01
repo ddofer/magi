@@ -2,10 +2,12 @@
 """
 Rule-based signal interpretation for the MAGI Gradio app.
 
-Applies the paper's v1 mechanism rules to app outputs. The older ranked-track
-summary is used by the case-study asset generator.
+Applies MAGI's mechanism rules to app outputs: rule set v2 gives the call, and the
+v1 rules' call (the paper's Table S1) is kept in NT_v1_* columns. The older
+ranked-track summary is used by the case-study asset generator.
 """
 
+from functools import lru_cache
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -13,12 +15,14 @@ from typing import Dict, List, Tuple
 import numpy as np
 import pandas as pd
 
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
 
 def _load_paper_rules():
     app_dir = Path(__file__).resolve().parent
     path = app_dir.parent / "clinvar_pipeline/vendor/nt_mechanism_assignment.py"
     if not path.is_file():
-        # The Space ships the canonical file alongside the app.
+        # The Space ships the canonical files (with nt_rules_v2.py) alongside the app.
         path = app_dir / path.name
     spec = spec_from_file_location("magi_paper_rules", path)
     module = module_from_spec(spec)
@@ -27,58 +31,111 @@ def _load_paper_rules():
 
 
 _PAPER_RULES = _load_paper_rules()
+# The pipeline z-scores these against its cohort before the rules use them; the app has raw values.
+_COHORT_SCALED = {"MLM_logprob_ref", "MLM_logprob_alt", "MLM_logprob_delta"}
+# The model's own outputs; v2's derived inputs read 0, not missing, when these are absent.
+_MODEL_OUTPUTS = ("D_BED_", "REF_BED_", "MLM_", "EMB_")
+_V1_COLUMNS = {"NT_Mechanism": "NT_v1_Mechanism", "NT_Trigger": "NT_v1_Trigger",
+               "NT_All_Mechanisms": "NT_v1_All_Mechanisms"}
 
 
-def assign_app_mechanisms(df: pd.DataFrame) -> pd.DataFrame:
-    """Append v1 calls without changing the raw inference features in the export."""
+@lru_cache(maxsize=None)
+def _track_metadata():
+    """BigWig track metadata: v2's DNase-accessibility and GTEx expression features."""
+    return pd.read_csv(DATA_DIR / "functional_tracks_metadata_human.csv", encoding="utf-8-sig")
+
+
+@lru_cache(maxsize=None)
+def _ptc_table():
+    """Premature-stop table for ClinVar frameshifts (FRAMESHIFT_NMD / _ESCAPE); None if absent."""
+    path = DATA_DIR / "frameshift_ptc.parquet"
+    return pd.read_parquet(path) if path.is_file() else None
+
+
+def _calls(rows, kind, ruleset, failed, same_length, human):
+    """One rule set's NT_* columns for rows of one kind ("snp" or "indel")."""
+    if ruleset == "v2":
+        rows = rows.copy()
+        # Saved results keep only their 50 largest BigWig changes, too few for the DNase and RNA features.
+        saved = rows.get("result_source", pd.Series(None, index=rows.index)).eq("saved")
+        if saved.any():
+            rows.loc[saved, rows.columns[rows.columns.str.startswith(("D_BW_", "REF_BW_"))]] = np.nan
+        rows = _PAPER_RULES.add_derived_features(
+            rows, kind, track_metadata=_track_metadata(),
+            # The PTC table holds human (GRCh38) ClinVar frameshifts.
+            ptc_table=_ptc_table() if human and {"chrom", "pos"} <= set(rows.columns) else None,
+        )
+    rules = _PAPER_RULES.get_hypothesis_logic(kind, ruleset=ruleset)
+    conditions = [c for rule in rules.values() for c in rule["primary"] + rule.get("secondary", [])]
+    # Presence guards (ref_min) read the REF score of the same element.
+    references = {c.get("ref_feature") or _PAPER_RULES._ref_feature(c["feature"]) for c in conditions if "ref_min" in c}
+    features = sorted(({c["feature"] for c in conditions} | references) & set(rows.columns) - _COHORT_SCALED)
+    inputs = rows[features].replace([np.inf, -np.inf], np.nan)
+    inputs = inputs.where(~failed, np.nan, axis=0)
+    if kind == "indel":
+        # Equal-length multi-base substitutions use the shared annotation rules only.
+        sequence = [name for name in features if name.startswith(("MLM_", "EMB_"))]
+        inputs.loc[same_length, sequence] = np.nan
+    calls = _PAPER_RULES.assign_mechanisms_vectorized(inputs, rules).filter(regex=r"^NT_")
+    model = [name for name in features if name.startswith(_MODEL_OUTPUTS)]
+    calls["NT_Scored"] = inputs[model].notna().any(axis=1)
+    if ruleset == "v2":
+        calls["NT_Context"] = _PAPER_RULES.coding_context(rows).where(~failed, "")
+        calls["NT_Tags"] = _PAPER_RULES.rna_tags(rows).where(~failed, "")
+    return calls
+
+
+def assign_app_mechanisms(df: pd.DataFrame, human: bool = True) -> pd.DataFrame:
+    """Append v2 calls (NT_*) and the v1 call (NT_v1_*) without changing the raw features."""
     rows = df.reset_index(drop=True)
     ref_len, alt_len = rows["ref"].str.len(), rows["alt"].str.len()
     snv = (ref_len == 1) & (alt_len == 1)
-    length_changed = ref_len != alt_len
-    fetch_errors = rows.get("fetch_error", pd.Series("", index=rows.index))
-    failed = fetch_errors.fillna("").ne("")
-
-    assignments = []
-    for kind, mask in (("snp", snv), ("indel", ~snv)):
-        rules = _PAPER_RULES.get_hypothesis_logic(kind)
-        features = sorted({
-            condition["feature"]
-            for rule in rules.values()
-            for condition in rule["primary"] + rule["secondary"]
-        } & set(rows.columns))
-        # The pipeline z-scores this input by cohort. The app has only raw values.
-        features = [name for name in features if name != "MLM_logprob_delta"]
-        inputs = rows.loc[mask, features].replace([np.inf, -np.inf], np.nan)
-        inputs = inputs.where(~failed.loc[mask], np.nan, axis=0)
-        if kind == "indel":
-            # Equal-length multi-base substitutions use shared annotation rules.
-            sequence_features = [name for name in features if not name.startswith("D_BED_")]
-            inputs.loc[~length_changed.loc[mask], sequence_features] = np.nan
-        assigned = _PAPER_RULES.assign_mechanisms_vectorized(inputs, rules)
-        assignments.append(assigned.filter(regex=r"^NT_"))
-    calls = pd.concat(assignments).sort_index().set_axis(df.index)
+    failed = rows.get("fetch_error", pd.Series("", index=rows.index)).fillna("").ne("")
+    same_length = ref_len == alt_len
+    out = {}
+    for ruleset in ("v2", "v1"):
+        parts = [
+            _calls(rows.loc[mask], kind, ruleset, failed[mask], same_length[mask], human)
+            for kind, mask in (("snp", snv), ("indel", ~snv)) if mask.any()
+        ]
+        out[ruleset] = pd.concat(parts).sort_index()
+    v1 = out["v1"][list(_V1_COLUMNS)].rename(columns=_V1_COLUMNS)
+    calls = pd.concat([out["v2"], v1], axis=1).set_axis(df.index)
     return pd.concat([df.drop(columns=calls.columns, errors="ignore"), calls], axis=1)
 
 
+_LABEL_WORDS = {"ORF": "ORF", "UTR": "UTR", "UTR5": "5\u2032 UTR", "UTR3": "3\u2032 UTR", "CTCF": "CTCF",
+                "NMD": "NMD", "POLYA": "polyA", "DNA": "DNA"}
+
+
 def _mechanism_label(name: str) -> str:
-    words = [word if word in {"ORF", "UTR", "CTCF"} else word.lower() for word in name.split("_")]
-    return " ".join(words)
+    return " ".join(_LABEL_WORDS.get(word, word.lower()) for word in name.split("_"))
+
+
+_CONTEXT = {"in_predicted_ORF": "inside the predicted ORF", "outside_predicted_ORF": "outside the predicted ORF"}
 
 
 def render_app_mechanism(row: pd.Series) -> str:
+    heading = "### MAGI mechanism"
     if not row["NT_Scored"]:
-        return "### MAGI mechanism (v1)\n\nNo scorable rule inputs."
-    if not row["NT_Mechanism_Count"]:
-        return "### MAGI mechanism (v1)\n\nNo rule matched."
-
-    primary = _mechanism_label(row["NT_Mechanism"])
-    trigger = row["NT_Trigger"]
-    matches = row["NT_All_Mechanisms"].split("; ")[1:]
-    lines = ["### MAGI mechanism (v1)", f"**Top match** · {primary}", f"**Trigger** · `{trigger}`"]
-    if matches:
-        other_names = ", ".join(_mechanism_label(match.split("(")[0]) for match in matches[:3])
-        label = "Other matches include" if len(matches) > 3 else "Other matches"
-        lines.append(f"**{label}** · {other_names}")
+        return f"{heading}\n\nNo scorable rule inputs."
+    if row["NT_Mechanism_Count"]:
+        lines = [heading, f"**Top match** · {_mechanism_label(row['NT_Mechanism'])}", f"**Trigger** · `{row['NT_Trigger']}`"]
+        matches = row["NT_All_Mechanisms"].split("; ")[1:]
+        if matches:
+            other_names = ", ".join(_mechanism_label(match.split("(")[0]) for match in matches[:3])
+            label = "Other matches include" if len(matches) > 3 else "Other matches"
+            lines.append(f"**{label}** · {other_names}")
+    else:
+        lines = [heading, "No rule matched."]
+    context = _CONTEXT.get(row.get("NT_Context") or "")
+    if context:
+        lines.append(f"**Position** · {context}")
+    tags = row.get("NT_Tags")
+    if isinstance(tags, str) and tags:
+        lines.append(f"**RNA tags** · `{tags}`")
+    v1 = row.get("NT_v1_Mechanism")
+    lines.append(f"*Rules v2. v1 rules: {_mechanism_label(v1)}.*" if isinstance(v1, str) and v1 else "*Rules v2.*")
     return "\n\n".join(lines)
 
 

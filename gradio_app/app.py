@@ -219,7 +219,7 @@ def _prepare_results(df, species):
     window = saved.get("analysis_window_bp", pd.Series(np.nan, index=df.index))
     df["analysis_window_bp"] = window.fillna(CONTEXT_LEN).astype(int)
     df["indel_length_mod3"] = df["indel_size"].abs() % 3
-    return assign_app_mechanisms(df)
+    return assign_app_mechanisms(df, human=_is_human_species(species))
 
 
 def predict_single_variant_ui(species, chrom, pos, ref, alt):
@@ -300,6 +300,13 @@ EXAMPLE_VARIANTS = [
     ("human", "chr17", 7675088, "C", "T"),       # TP53 R175H
     ("human", "chr11", 5227002, "T", "A"),       # HBB E6V (sickle cell)
     ("human", "chr17", 43092418, "T", "C"),      # BRCA1 rs16941 (benign)
+    ("human", "chr10", 80274599, "C", "T"),      # MAT1A p.Gly336Arg (paper Fig. 5d)
+    ("human", "chr17", 31229232, "C", "G"),      # NF1 exonic SNV creating a splice donor
+    ("human", "chr11", 31802703, "C", "G"),      # PAX6 cryptic exon (aniridia)
+    ("human", "chr7", 94401620, "G", "A"),       # COL1A2 exonic donor loss (osteogenesis imperfecta)
+    ("human", "chr5", 70946126, "A", "G"),       # SMN1 cryptic donor; SMN2 is a near-identical copy
+    ("human", "chr16", 2092954, "C", "T"),       # PKD1 donor loss; PKD1 has six pseudogenes
+    ("human", "chr2", 232543029, "CCT", "C"),    # CHRNG frameshift (Escobar syndrome)
 ]
 # Examples list in the UI: the human ones plus saved OMIA animal variants, with short labels.
 UI_EXAMPLES = [
@@ -308,6 +315,13 @@ UI_EXAMPLES = [
     ("TP53 R175H · cancer hotspot", EXAMPLE_VARIANTS[2]),
     ("HBB E6V · sickle cell", EXAMPLE_VARIANTS[3]),
     ("BRCA1 rs16941 · common, benign", EXAMPLE_VARIANTS[4]),
+    ("MAT1A G336R · exon loss (paper case)", EXAMPLE_VARIANTS[5]),
+    ("NF1 · cryptic splice donor", EXAMPLE_VARIANTS[6]),
+    ("PAX6 · cryptic exon, aniridia", EXAMPLE_VARIANTS[7]),
+    ("COL1A2 · splice loss, knock-on exon loss", EXAMPLE_VARIANTS[8]),
+    ("SMN1 · cryptic donor, SMN2 copy", EXAMPLE_VARIANTS[9]),
+    ("PKD1 · splice loss, pseudogene-rich gene", EXAMPLE_VARIANTS[10]),
+    ("CHRNG · frameshift NMD, muscle RNA", EXAMPLE_VARIANTS[11]),
     ("Dog ABCA4 · Stargardt disease", ("canis_lupus_familiaris", "6", 55146556, "C", "CC")),
     ("Cat ABCA12 · ichthyosis", ("felis_catus", "C1", 199458884, "TG", "T")),
 ]
@@ -1046,6 +1060,7 @@ def build_interface():
                         alt_input,
                     ],
                     label="Examples",
+                    examples_per_page=len(UI_EXAMPLES),
                 )
 
                 gr.Markdown("---")
@@ -1196,7 +1211,7 @@ def build_interface():
                 - Δ is ALT − REF in the NT track score (0–1): positive means higher with the alternate allele.
 
                 ### Mechanism
-                MAGI v1 rules name the first matching mechanism and the signal that triggered it. The full CSV lists all matches (`NT_All_Mechanisms`).
+                MAGI's rules (rule set v2) name the first matching mechanism, the signal that triggered it, and whether the variant sits inside the predicted ORF. Frameshifts are called from the alleles; ClinVar frameshifts also get their NMD prediction. Human variants can get RNA-coverage tags, such as RNA loss in one tissue. The full CSV lists all matches (`NT_All_Mechanisms`) and the call of the v1 rules (`NT_v1_Mechanism`).
 
                 ### Saved results
                 The examples, the MAGI paper's 54,040 ClinVar variants, and 589 OMIA variants in dog (CanFam3.1 coordinates), cat and chicken (GRCg6a coordinates) return saved results at once. Other variants run the model, about 40 seconds each on this server.

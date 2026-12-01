@@ -15,9 +15,9 @@ Current runtime configuration:
 
 1. Create a new Space at [Hugging Face Spaces](https://huggingface.co/spaces).
 2. Select the `Gradio` SDK. The MAGI Space uses CPU Basic.
-3. Upload the app files from this directory and put `clinvar_pipeline/vendor/nt_mechanism_assignment.py` at the Space root alongside `interpretation.py`.
+3. Upload the app files from this directory and put `clinvar_pipeline/vendor/nt_mechanism_assignment.py` and `nt_rules_v2.py` at the Space root alongside `interpretation.py`.
    - On CPU Basic, include `pre-requirements.txt` so the build installs the CPU-only PyTorch wheel.
-   - The app downloads `hg38.2bit` from the Hugging Face reference dataset. In `data/`, the Space needs `MANE_processed.parquet`, `Promoter_processed.parquet`, `functional_tracks_metadata_human.csv` and `magi_baseline_stats.csv` (without it there is no MAGI score), plus `saved_results.parquet` and `example_results.pkl.gz` for the saved results.
+   - The app downloads `hg38.2bit` from the Hugging Face reference dataset. In `data/`, the Space needs `MANE_processed.parquet`, `Promoter_processed.parquet`, `functional_tracks_metadata_human.csv` and `magi_baseline_stats.csv` (without it there is no MAGI score), plus `saved_results.parquet` and `example_results.pkl.gz` for the saved results and `frameshift_ptc.parquet` for the NMD calls.
    - `data/MANE_processed.parquet` (~24 MB) is committed and is all the app needs; the ~235 MB CSV is optional and gitignored (if present, it is converted to parquet on first run).
 4. Set the `HF_TOKEN` Space secret so the app can access the gated `NTv3_650M_post` model weights.
 5. Start the Space.
@@ -149,7 +149,7 @@ Important notes:
 
 - `Global_z_sum_log` (MAGI score) measures the size of the predicted molecular change, for ranking variants.
 - The score uses a human 64 kb baseline. The app reports the analysis window with each score.
-- The interpretation panel reports the primary v1 rule match and its trigger. The CSV includes all matches and the net indel length modulo three.
+- The interpretation panel reports the rule set v2 match, its trigger and context. The CSV includes all matches, the v1 rules' call (`NT_v1_Mechanism`) and the net indel length modulo three.
 
 ## Troubleshooting
 
@@ -198,6 +198,7 @@ The app serves two saved sets without running the model:
 
 - `data/example_results.pkl.gz`: the built-in examples at the app's window, with their region tracks. Rebuild with `python precompute_examples.py` (CPU, a few minutes) after changing the model, window or examples.
 - `data/saved_results.parquet`: earlier runs: the MAGI paper's 54,040 ClinVar SNVs and indels, and 589 OMIA variants in dog (CanFam3.1), cat and chicken (GRCg6a). BED and sequence-model outputs, the MAGI score and each variant's 50 largest BigWig changes; no region track view. Rebuild with `python build_saved_results.py <ClinVar SNV deltas> <ClinVar indel deltas> <OMIA dog, cat and chicken deltas>`; these run outputs are not part of the repository.
+- `data/frameshift_ptc.parquet`: NMD predictions for the ClinVar frameshifts (chrom, pos, ref, alt, nmd_predicted), from `analyses/figures/ptc_distance/frameshift_ptc_distances.csv` (`analyses/ptc_distance_vs_signal.py`).
 
 ## References
 

@@ -32,7 +32,7 @@ MAGI was developed by Dan Ofer, Stav Zok, and Michal Linial. The NTv3 model was 
   - Filtered BigWig context tracks
   - Sequence-model metrics such as LLR, KL divergence, and embedding distances
 - **Region Track View**: Interactive (zoom, hover) track scores for the top disrupted BED and BigWig outputs
-- **Rule-Based Signal Interpretation**: Primary MAGI v1 rule match and trigger
+- **Rule-Based Signal Interpretation**: MAGI rule match (rule set v2), its trigger and context
 - **Impact Scoring**: Quantitative metrics for variant prioritization, including MAGI `Global_z_sum_log`
 
 ## Usage
@@ -89,7 +89,7 @@ The run returns a summary CSV and a full CSV with track-level results (saved row
 
 ### Rule-Based Signal Interpretation
 
-The app shows the top MAGI v1 rule match, its trigger, and up to three additional matches. The CSV includes all matches and the triggering conditions. The app omits the indel rules' log-probability condition because it uses a standardized feature. Indel results include the signed length change and its absolute value modulo three. Coding overlap alone does not establish a transcript-specific frameshift.
+The app applies MAGI rule set v2 (`clinvar_pipeline/vendor/nt_rules_v2.py`). It shows the top match, its trigger, up to three additional matches, whether the variant sits inside the predicted ORF, and, for human variants, RNA-coverage tags from the GTEx tracks. Frameshifts inside the predicted ORF are called from the allele lengths; ClinVar frameshifts in `data/frameshift_ptc.parquet` also get their NMD prediction (FRAMESHIFT_NMD or FRAMESHIFT_NMD_ESCAPE). Saved ClinVar and OMIA results keep only their 50 largest BigWig changes, so they skip the DNase and RNA-tag features. The CSV includes all matches and the call of the v1 rules (`NT_v1_Mechanism`), without the cohort-scaled log-probability condition of the paper's indel rules. Indel results include the signed length change and its absolute value modulo three.
 
 **MAGI baseline note:** the app bundles baseline statistics under `data/magi_baseline_stats.csv`, so `Global_z_sum_log` is computed locally.
 

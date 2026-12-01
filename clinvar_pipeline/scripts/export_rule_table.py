@@ -36,6 +36,16 @@ NAMES = {  # feature labels; other annotation elements are written as "Δ <eleme
     "D_BED_enhancer_Tissue_invariant": "Δ tissue-invariant enhancer",
     "D_BED_polyA_signal": "Δ polyadenylation signal",
     "D_BED_CTCF-bound": "Δ CTCF-bound site",
+    "REF_BED_ORF": "Reference ORF probability",
+    "FS_frameshift": "Frameshift (|length change| mod 3 ≠ 0)",
+    "FS_inframe": "In-frame length change (multiple of 3)",
+    "NMD_predicted": "PTC triggers NMD (50-nt rule, MANE)",
+    "NMD_escape": "PTC escapes NMD (50-nt rule, MANE)",
+    "PTC_in_table": "In the PTC table (NMD status known)",
+    "SPLICE_max_abs_delta": "Splice-site change (largest |Δ| of donor, acceptor)",
+    "SPLICE_min_delta": "Splice-site loss (lower Δ of donor, acceptor)",
+    "LFC_max_abs_DNase": "DNase accessibility log2 fold change (largest |change| across tracks)",
+    "REG_dominant_sign": "Direction of the largest regulatory-element change (-1 loss, +1 gain)",
 }
 COLUMNS = {
     "check": "Check order", "tier": "Tier", "mechanism": "Mechanism (NT_Mechanism)",
@@ -49,9 +59,14 @@ def _condition(row) -> str:
     f = row.feature
     name = NAMES.get(f) or "Δ " + f.removeprefix("D_BED_").replace("_", " ")
     if row.direction == "any":
-        return f"|{name}| ≥ {abs(row.threshold):g}"
-    op = "≤" if row.direction == "negative" else "≥"
-    return f"{name} {op} {row.threshold:g}".replace(" -", " −")  # typographic minus
+        text = f"|{name}| ≥ {abs(row.threshold):g}"
+    else:
+        op = "≤" if row.direction == "negative" else "≥"
+        text = f"{name} {op} {row.threshold:g}".replace(" -", " −")  # typographic minus
+    ref_min = getattr(row, "ref_min", None)
+    if ref_min is not None and pd.notna(ref_min):  # presence guard (rule set v2)
+        text += f" (element present at Ref: ≥ {ref_min:g})"
+    return text
 
 
 def paper_table(table: pd.DataFrame) -> pd.DataFrame:
@@ -73,9 +88,10 @@ def paper_table(table: pd.DataFrame) -> pd.DataFrame:
     return rules[list(COLUMNS)].rename(columns=COLUMNS).fillna("")
 
 
-def write_rule_table(out=RULE_TABLE) -> None:
-    table = pd.concat([rule_table("snp"), rule_table("indel")], ignore_index=True)
-    out = Path(out)
+def write_rule_table(out=None, ruleset: str = "v1") -> None:
+    """Rule set v1 writes rule_table.csv (as published); v2 writes rule_table_v2.csv."""
+    table = pd.concat([rule_table("snp", ruleset), rule_table("indel", ruleset)], ignore_index=True)
+    out = Path(out) if out else (RULE_TABLE if ruleset == "v1" else RULE_TABLE.with_name(f"rule_table_{ruleset}.csv"))
     out.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(out, index=False)
     paper = paper_table(table)
@@ -90,8 +106,10 @@ def write_rule_table(out=RULE_TABLE) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", default=str(RULE_TABLE))
-    write_rule_table(parser.parse_args().out)
+    parser.add_argument("--out", default=None, help="default: rule_table.csv (v1) or rule_table_<ruleset>.csv")
+    parser.add_argument("--ruleset", choices=["v1", "v2"], default="v1")
+    args = parser.parse_args()
+    write_rule_table(args.out, args.ruleset)
 
 
 if __name__ == "__main__":

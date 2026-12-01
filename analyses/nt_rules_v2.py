@@ -1,0 +1,1 @@
+../clinvar_pipeline/vendor/nt_rules_v2.py
