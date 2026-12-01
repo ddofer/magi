@@ -257,6 +257,12 @@ class ScoredThisSessionTest(unittest.TestCase):
         self.assertIsNotNone(files, preview.to_dict("records"))
         return pd.read_csv(files[1])
 
+    def test_the_track_table_is_plain_escaped_html(self):
+        html = self.app._html_table(pd.DataFrame({"Track": ["<b>brain</b> | RNA-seq"], "Δ": ["+0.1000"]}))
+        self.assertIn("<th>Track</th>", html)
+        self.assertIn("&lt;b&gt;brain&lt;/b&gt; | RNA-seq", html)
+        self.assertNotIn("<b>", html)
+
     def test_a_scored_variant_is_not_run_again_in_another_batch(self):
         first = self.batch(1001)
         second = self.batch(1001, 1002)

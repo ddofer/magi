@@ -93,6 +93,10 @@ CUSTOM_CSS = """
     border-radius: 10px;
     margin-bottom: 2rem;
 }
+.magi-table { max-height: 600px; overflow: auto; }
+.magi-table table { border-collapse: collapse; width: 100%; font-size: 0.9em; }
+.magi-table th, .magi-table td { padding: 4px 10px; text-align: left; border-bottom: 1px solid var(--border-color-primary); }
+.magi-table th { position: sticky; top: 0; background: var(--background-fill-secondary); }
 .metric-card {
     background: #f8f9fa;
     padding: 1rem;
@@ -128,6 +132,11 @@ CHROMOSOME_CHOICES = {
 def _chromosome_choices(species):
     """Dropdown choices: the fixed lists above, else the species' Ensembl chromosomes (cached)."""
     return CHROMOSOME_CHOICES.get(species) or _inference.fetch_karyotype(species) or []
+
+
+def _html_table(df):
+    """A plain scrolling table. Gradio's DataFrame froze the page in the browser."""
+    return f'<div class="magi-table">{df.to_html(index=False, border=0, escape=True)}</div>'
 
 
 def _pick_species(species):
@@ -541,7 +550,7 @@ def predict_single_variant(
     Predict functional impact for a single variant.
 
     Returns:
-        Tuple of (summary_md, interpretation_md, top_table_df,
+        Tuple of (summary_md, interpretation_md, top_table_html,
                 ranked_tracks=ranked,
                 max_ranked_tracks=15,
                   bed_table_df, mlm_md, ranked_tracks)
@@ -803,7 +812,7 @@ How the NT model's predictions at the variant change from REF to ALT:
         result = (
             summary_md,
             interpretation_md,
-            top_table_df,
+            _html_table(top_table_df),
             fingerprint_fig,
             region_tracks_fig,
             result_csv_path,
@@ -1064,11 +1073,8 @@ def build_interface():
                     region_tracks_output = gr.Plot(show_label=False)
 
                 fingerprint_output = gr.Plot(show_label=False)
-                top_table_output = gr.DataFrame(
-                    label="Top ranked tracks (BED + BigWig, ordered by |Δ|)",
-                    wrap=True,
-                    max_height=600,
-                )
+                gr.Markdown("**Top ranked tracks** (BED + BigWig, ordered by |Δ|)")
+                top_table_output = gr.HTML()
 
                 with gr.Accordion("Download", open=False):
                     download_single_output = gr.File(label="Download CSV")
