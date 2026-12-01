@@ -47,6 +47,7 @@ _MANE_CACHE = {
     "mane_by_chrom": None,
     "promoter_by_chrom": None,
     "mane_parent_idx": None,
+    "region_boundaries": None,
 }
 
 
@@ -130,6 +131,76 @@ def preprocess(mane_raw: pd.DataFrame, promoter_raw: pd.DataFrame) -> Tuple[Dict
         mane_parent_idx[chrom] = parent_groups
 
     return mane_by_chrom, promoter_by_chrom, mane_parent_idx
+
+
+
+def build_region_boundaries(mane_by_chrom, promoter_by_chrom):
+    """Index every position where the point annotator's answer can change."""
+    boundaries = {}
+    for chrom in mane_by_chrom.keys() | promoter_by_chrom.keys():
+        values = []
+        mane = mane_by_chrom.get(chrom)
+        if mane is not None and not mane.empty:
+            values.extend([mane.Start.to_numpy(), mane.End.to_numpy() + 1])
+            exon = mane[mane.Feature == 'exon']
+            values.extend([exon.Start.to_numpy() - 2, exon.Start.to_numpy(),
+                           exon.End.to_numpy() + 1, exon.End.to_numpy() + 3])
+            cds = mane[mane.Feature == 'CDS'].groupby('Parent').agg(
+                first=('Start', 'min'), last=('End', 'max'))
+            values.extend([cds['first'].to_numpy() + 3, cds['last'].to_numpy() - 2])
+        promoter = promoter_by_chrom.get(chrom)
+        if promoter is not None and not promoter.empty:
+            values.extend([promoter.Promoter_Start.to_numpy(),
+                           promoter.Promoter_End.to_numpy() + 1])
+        boundaries[chrom] = np.unique(np.concatenate(values))
+    return boundaries
+
+
+def annotation_positions(pos, ref, alt, boundaries):
+    """Representative 1-based bases changed by literal alleles; insertions flank a breakpoint.
+
+    Coordinate-only callers and no-ops retain anchor context. Unchanged common
+    prefixes/suffixes are excluded from deletions and replacements.
+    """
+    pos = int(pos)
+    if pos < 1:
+        raise ValueError('Variant position must be 1-based and positive')
+    if ref is None and alt is None:
+        return [pos]
+    if not isinstance(ref, str) or not isinstance(alt, str):
+        raise ValueError('Both ref and alt must be literal DNA alleles')
+    ref, alt = ref.upper(), alt.upper()
+    if not ref or not alt or set(ref + alt) - set('ACGTN'):
+        raise ValueError('Both ref and alt must be nonempty literal DNA alleles')
+    if ref == alt or len(ref) == len(alt) == 1:
+        return [pos]
+    prefix = 0
+    while prefix < min(len(ref), len(alt)) and ref[prefix] == alt[prefix]:
+        prefix += 1
+    suffix = 0
+    while (suffix < min(len(ref), len(alt)) - prefix
+           and ref[len(ref) - suffix - 1] == alt[len(alt) - suffix - 1]):
+        suffix += 1
+    start, end = pos + prefix, pos + len(ref) - suffix - 1
+    if start > end:
+        return sorted({max(1, start - 1), start})
+    lo, hi = np.searchsorted(boundaries, [start, end], side='right')
+    return [start, *list(boundaries[lo:hi])]
+
+
+def annotate_alleles(chrom, pos, ref, alt, lookups, boundaries, point_annotator):
+    """Union the existing point annotations over the changed reference context."""
+    points = annotation_positions(pos, ref, alt, boundaries.get(str(chrom), ()))
+    result, transcripts, promoter_transcripts = point_annotator(chrom, points[0], *lookups)
+    for point in points[1:]:
+        flags, tids, ptids = point_annotator(chrom, point, *lookups)
+        for flag, value in flags.items():
+            result[flag] |= value
+        transcripts.update(tids)
+        promoter_transcripts.update(ptids)
+    if any(value for name, value in result.items() if name != 'other'):
+        result['other'] = 0
+    return result, transcripts, promoter_transcripts
 
 
 def annotate_variant(
@@ -343,6 +414,7 @@ def load_mane_data():
         "mane_by_chrom": mane_by_chrom,
         "promoter_by_chrom": promoter_by_chrom,
         "mane_parent_idx": mane_parent_idx,
+        "region_boundaries": build_region_boundaries(mane_by_chrom, promoter_by_chrom),
     })
 
     print(f"✅ MANE data loaded: {len(mane_by_chrom)} chromosomes indexed")
@@ -353,7 +425,8 @@ def annotate_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     Add MANE annotations to a variants DataFrame.
     
     Args:
-        df: DataFrame with 'chrom' and 'pos' columns
+        df: DataFrame with chrom/pos and optional paired ref/alt columns.
+            Literal alleles annotate changed spans; insertions annotate both flanks.
     
     Returns:
         DataFrame with added annotation columns:
@@ -378,15 +451,23 @@ def annotate_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     chroms = df['chrom'].values
     positions = df['pos'].astype(np.int64).values
+    if ('ref' in df) != ('alt' in df):
+        raise ValueError('Supply both ref and alt, or neither for point annotation')
+    refs = df['ref'].values if 'ref' in df else [None] * len(df)
+    alts = df['alt'].values if 'alt' in df else [None] * len(df)
+    lookups = (mane_by_chrom, promoter_by_chrom, mane_parent_idx)
+    boundaries = _MANE_CACHE['region_boundaries']
+    if boundaries is None:
+        boundaries = build_region_boundaries(mane_by_chrom, promoter_by_chrom)
+        _MANE_CACHE['region_boundaries'] = boundaries
 
     all_results = []
     all_tsets = []
     all_ptsets = []
 
     for i in range(len(df)):
-        res, tset, ptset = annotate_variant(
-            chroms[i], positions[i],
-            mane_by_chrom, promoter_by_chrom, mane_parent_idx
+        res, tset, ptset = annotate_alleles(
+            chroms[i], positions[i], refs[i], alts[i], lookups, boundaries, annotate_variant
         )
         all_results.append(res)
         all_tsets.append(tset)
@@ -416,12 +497,15 @@ def annotate_dataframe(df: pd.DataFrame) -> pd.DataFrame:
         mane_df = mane_by_chrom.get(chrom_str)
         gene_name = ""
         if mane_df is not None:
-            mask = (mane_df['Start'].values <= pos) & (mane_df['End'].values >= pos)
+            points = annotation_positions(pos, refs[i], alts[i], boundaries.get(chrom_str, ()))
+            mask = np.zeros(len(mane_df), dtype=bool)
+            for point in points:
+                mask |= (mane_df['Start'].values <= point) & (mane_df['End'].values >= point)
             overlaps = mane_df[mask]
             if not overlaps.empty and 'gene' in overlaps.columns:
                 genes = overlaps['gene'].dropna().unique()
                 if len(genes) > 0:
-                    gene_name = genes[0]
+                    gene_name = ', '.join(sorted(map(str, genes)))
         gene_names.append(gene_name)
     
     df['gene_name'] = gene_names

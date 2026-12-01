@@ -14,6 +14,8 @@ The pipeline processes labelled SNP and indel variants through a staged parquet 
 
 Core logic lives in the `clinvar/` Python package; orchestration scripts are under `scripts/`.
 
+Region annotation uses the changed reference span after trimming shared allele prefixes and suffixes. Insertions use both adjacent bases. Coordinate-only inputs and identical alleles retain anchor context. This applies when preparing new annotations; existing outputs are not migrated.
+
 ## Requirements
 
 - Python 3.10+

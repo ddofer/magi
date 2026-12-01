@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import sys
+
 import numpy as np
 import pandas as pd
 
 from clinvar.constants import ANNOTATION_COLUMNS, RNA_TYPES
+
+# The shared helper ships inside the standalone Gradio app as well.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from gradio_app.annotation import annotate_alleles, build_region_boundaries
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -260,7 +267,8 @@ def annotate_variant(chrom, pos, mane_by_chrom, promoter_by_chrom, mane_parent_i
 # ---------------------------------------------------------------------------
 def annotate_clinvar(ClinVar, MANE_raw, Promoter_raw, use_parallel=False, n_workers=None):
     """
-    Annotate all ClinVar variants.
+    Annotate changed reference spans (or insertion flanks) when ref/alt are present.
+    Coordinate-only inputs retain point annotation. Existing files are not read or updated.
 
     For datasets < 100k variants, single-process with pre-indexed lookups
     is usually faster than multiprocessing (avoids serialization overhead).
@@ -274,6 +282,16 @@ def annotate_clinvar(ClinVar, MANE_raw, Promoter_raw, use_parallel=False, n_work
 
     chroms = ClinVar['chrom'].values
     positions = ClinVar['pos'].astype(np.int64).values
+    if ('ref' in ClinVar) != ('alt' in ClinVar):
+        raise ValueError('Supply both ref and alt, or neither for point annotation')
+    refs = ClinVar['ref'].values if 'ref' in ClinVar else [None] * len(ClinVar)
+    alts = ClinVar['alt'].values if 'alt' in ClinVar else [None] * len(ClinVar)
+    lookups = (mane_by_chrom, promoter_by_chrom, mane_parent_idx)
+    boundaries = build_region_boundaries(mane_by_chrom, promoter_by_chrom)
+
+    def annotate_row(i):
+        return annotate_alleles(chroms[i], positions[i], refs[i], alts[i],
+                                lookups, boundaries, annotate_variant)
 
     all_results = []
     all_tsets = []
@@ -287,15 +305,9 @@ def annotate_clinvar(ClinVar, MANE_raw, Promoter_raw, use_parallel=False, n_work
             import os
             n_workers = os.cpu_count()
 
-        def _worker(i):
-            return annotate_variant(
-                chroms[i], positions[i],
-                mane_by_chrom, promoter_by_chrom, mane_parent_idx
-            )
-
         with ThreadPoolExecutor(max_workers=n_workers) as executor:
             futures = list(tqdm(
-                executor.map(_worker, range(len(chroms))),
+                executor.map(annotate_row, range(len(chroms))),
                 total=len(chroms),
                 desc="Annotating variants"
             ))
@@ -305,10 +317,7 @@ def annotate_clinvar(ClinVar, MANE_raw, Promoter_raw, use_parallel=False, n_work
                 all_ptsets.append(ptset)
     else:
         for i in tqdm(range(len(chroms)), desc="Annotating variants"):
-            res, tset, ptset = annotate_variant(
-                chroms[i], positions[i],
-                mane_by_chrom, promoter_by_chrom, mane_parent_idx
-            )
+            res, tset, ptset = annotate_row(i)
             all_results.append(res)
             all_tsets.append(tset)
             all_ptsets.append(ptset)

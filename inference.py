@@ -24,7 +24,9 @@ Outputs
   - WIN_<element>_gain/loss(_pos): largest Alt-Ref rise (>= 0) / drop (<= 0) in the softmax
     probability of splice donor, splice acceptor, start and stop codon within WIN_LETTERS of the
     variant, and its offset in reference letters (NaN when there is no rise / drop)
-  - Metadata: indel_size plus any extra input columns (+ window_offset with SHARE_WINDOWS)
+  - Metadata: indel_size and indel_length_mod3 = abs(indel_size) % 3, plus extra input columns
+    (+ window_offset with SHARE_WINDOWS). The remainder is allele-length metadata,
+    not a transcript-specific frameshift call.
   - Variants whose sequence cannot be fetched keep their row, with NaN features
 
 Method notes
@@ -810,7 +812,9 @@ def run_inference(
         out.append(res)
     if failed:
         print(f"⚠️  {failed} variants: no sequence (or outside a shared window); their features are NaN")
-    res = pd.concat(out, ignore_index=True)
+    res = pd.concat(out, ignore_index=True).drop(columns="indel_length_mod3", errors="ignore")
+    # Length metadata is recoverable from old chunks without another model pass.
+    res.insert(res.columns.get_loc("indel_size") + 1, "indel_length_mod3", res["indel_size"].abs() % 3)
     del out
     return res.sort_values("_row").drop(columns="_row").reset_index(drop=True)
 
