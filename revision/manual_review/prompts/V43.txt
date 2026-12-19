@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Case and Pedigree Information: BILATERAL CASES:1, UNILATERAL CASES:0, TOTAL CASES:1, PEDIGREES:1. ACMG Codes Applied:PVS1, PM2 | The patientâ€™s germline DNA is heterozygous (see comments below) for a frame shift deletion of a single nucleotide, T, at coding position 1706. This is predicted to change a Leucine to a Tyrosine at codon 569, which results in a shift in the reading frame and a premature stop codon 42 amino acids downstream. | This alteration is expected to result in loss of function by premature protein truncation or nonsense-mediatedâ€¯mRNAâ€¯decay.â€¯As such, this alteration is interpreted as a disease-causing mutation.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** skipped_exon=-0.095(ref=0.429); always_on_exon=0.093(ref=0.449); ORF=0.076(ref=0.642); 5UTR+=-0.071(ref=0.616); intron=-0.060(ref=0.474); splice_acceptor=-0.036(ref=0.236); 3UTR+=-0.028(ref=0.155); splice_donor=-0.022(ref=0.181); stop_codon=0.019(ref=0.060); 5UTR-=-0.016(ref=0.086)
+**Top gains (positive delta):** always_on_exon=0.093(ref=0.449); ORF=0.076(ref=0.642); stop_codon=0.019(ref=0.060)
+**Top losses (negative delta):** skipped_exon=-0.095(ref=0.429); 5UTR+=-0.071(ref=0.616); intron=-0.060(ref=0.474); splice_acceptor=-0.036(ref=0.236); 3UTR+=-0.028(ref=0.155); splice_donor=-0.022(ref=0.181); 5UTR-=-0.016(ref=0.086); 3UTR-=-0.015(ref=0.061); enhancer_Tissue_invariant=-0.013(ref=0.149)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** medial temporal gyrus - adult,|tissue|CAGE|none=0.069(ref=0.664); temporal lobe, fetal, , tech_|tissue|CAGE|none=0.059(ref=0.612); olfactory region, adult|tissue|CAGE|none=0.057(ref=0.609); medial frontal gyrus, adult,|tissue|CAGE|none=0.056(ref=0.597); occipital lobe, adult,|tissue|CAGE|none=0.055(ref=0.636); putamen, adult,|tissue|CAGE|none=0.055(ref=0.626); hippocampus, adult,|tissue|CAGE|none=0.055(ref=0.576); locus coeruleus, adult,|tissue|CAGE|none=0.054(ref=0.636); occipital cortex, adult,|tissue|CAGE|none=0.053(ref=0.571); H1|cell line|Histone ChIP-seq|H3K36me3=0.051(ref=0.786)
+**Top gains:** medial temporal gyrus - adult,|tissue|CAGE|none=0.069(ref=0.664); temporal lobe, fetal, , tech_|tissue|CAGE|none=0.059(ref=0.612); olfactory region, adult|tissue|CAGE|none=0.057(ref=0.609); medial frontal gyrus, adult,|tissue|CAGE|none=0.056(ref=0.597); occipital lobe, adult,|tissue|CAGE|none=0.055(ref=0.636); putamen, adult,|tissue|CAGE|none=0.055(ref=0.626); hippocampus, adult,|tissue|CAGE|none=0.055(ref=0.576); locus coeruleus, adult,|tissue|CAGE|none=0.054(ref=0.636); occipital cortex, adult,|tissue|CAGE|none=0.053(ref=0.571); H1|cell line|Histone ChIP-seq|H3K36me3=0.051(ref=0.786)
+**Top losses:** HUES48|cell line|Histone ChIP-seq|H3K27ac=-0.044(ref=0.911); HAP-1|cell line|DNase-seq|none=-0.036(ref=0.816); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=-0.034(ref=0.742); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=-0.034(ref=0.682); H1|cell line|Histone ChIP-seq|H3K4me1=-0.034(ref=0.875); neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=-0.034(ref=0.829); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=-0.032(ref=0.658); UCSF-4|cell line|Histone ChIP-seq|H3K4me1=-0.031(ref=0.856); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=-0.031(ref=0.843); H1|cell line|Histone ChIP-seq|H3K4me1=-0.028(ref=0.666)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.3; LogProb_Ref=-0.9; EMB_cos=0.001; KL_max=0.022; KL_mean=0.012
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.3002
+- Embedding cosine distance: 0.0010
+- Embedding L2 distance: -0.6485
+- KL divergence (max): 0.0218
+- KL divergence (mean): 0.0125
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

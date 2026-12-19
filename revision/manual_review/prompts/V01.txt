@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: The c.8058delT pathogenic mutation, located in coding exon 17 of the BRCA2 gene, results from a deletion of one nucleotide at nucleotide position 8058, causing a translational frameshift with a predicted alternate stop codon (p.V2687Ffs*7). This alteration is expected to result in loss of function by premature protein truncation or nonsense-mediated mRNA decay. As such, this alteration is interpreted as a disease-causing mutation. | This sequence change creates a premature translational stop signal (p.Val2687Phefs*7) in the BRCA2 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in BRCA2 are known to be pathogenic (PMID: 20104584). This variant is not present in population databases (gnomAD no frequency). This premature translational stop signal has been observed in individual(s) with clinical features of BRCA2-related conditions (PMID: 15800311). ClinVar contains an entry for this variant (Variation ID: 52490). For these reasons, this variant has been classified as Pathogenic. | Variant allele predicted to encode a truncated non-functional protein.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.254(ref=0.912); 5UTR+=0.208(ref=0.156); intron=0.153(ref=0.236); always_on_exon=-0.142(ref=0.740); exon=-0.139(ref=0.826); protein_coding_gene=-0.108(ref=0.901); 3UTR+=0.089(ref=0.084); enhancer_Tissue_specific=-0.057(ref=0.126); splice_acceptor=0.056(ref=0.098); stop_codon=0.055(ref=0.096)
+**Top gains (positive delta):** 5UTR+=0.208(ref=0.156); intron=0.153(ref=0.236); 3UTR+=0.089(ref=0.084); splice_acceptor=0.056(ref=0.098); stop_codon=0.055(ref=0.096); splice_donor=0.050(ref=0.135); lncRNA=0.050(ref=0.126); start_codon=0.050(ref=0.100); 5UTR-=0.041(ref=0.018); promoter_Tissue_invariant=0.020(ref=0.076)
+**Top losses (negative delta):** ORF=-0.254(ref=0.912); always_on_exon=-0.142(ref=0.740); exon=-0.139(ref=0.826); protein_coding_gene=-0.108(ref=0.901); enhancer_Tissue_specific=-0.057(ref=0.126); CTCF-bound=-0.022(ref=0.064); skipped_exon=-0.020(ref=0.144)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.107(ref=0.954); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.102(ref=0.957); neutrophil|primary cell|Histone ChIP-seq|H3K4me1=-0.093(ref=0.929); mononuclear cell|primary cell|Histone ChIP-seq|H3K4me1=-0.077(ref=0.868); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.075(ref=0.610); H1|cell line|Histone ChIP-seq|H3K4me1=-0.073(ref=0.719); esophagus|tissue|RNA-seq|nan=-0.072(ref=0.841); iPS-15b|cell line|Histone ChIP-seq|H3K4me1=-0.071(ref=0.759); neutrophil|primary cell|Histone ChIP-seq|H3K27ac=-0.067(ref=0.834); endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=-0.067(ref=0.735)
+**Top gains:** common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.075(ref=0.610); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me1=0.062(ref=0.742); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me1=0.059(ref=0.671); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.051(ref=0.614); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.049(ref=0.629); HepG2|cell line|Histone ChIP-seq|H3K4me1=0.046(ref=0.558); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.045(ref=0.625); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.043(ref=0.619); lung|tissue|RNA-seq|nan=0.042(ref=0.618); ACC112|cell line|Histone ChIP-seq|H3K27ac=0.041(ref=0.712)
+**Top losses:** CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.107(ref=0.954); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.102(ref=0.957); neutrophil|primary cell|Histone ChIP-seq|H3K4me1=-0.093(ref=0.929); mononuclear cell|primary cell|Histone ChIP-seq|H3K4me1=-0.077(ref=0.868); H1|cell line|Histone ChIP-seq|H3K4me1=-0.073(ref=0.719); esophagus|tissue|RNA-seq|nan=-0.072(ref=0.841); iPS-15b|cell line|Histone ChIP-seq|H3K4me1=-0.071(ref=0.759); neutrophil|primary cell|Histone ChIP-seq|H3K27ac=-0.067(ref=0.834); endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=-0.067(ref=0.735); ES-I3|cell line|Histone ChIP-seq|H3K4me1=-0.067(ref=0.728)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.7; LogProb_Ref=0.2; EMB_cos=0.010; KL_max=0.088; KL_mean=0.075
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.7305
+- Embedding cosine distance: 0.0105
+- Embedding L2 distance: 0.8154
+- KL divergence (max): 0.0878
+- KL divergence (mean): 0.0754
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

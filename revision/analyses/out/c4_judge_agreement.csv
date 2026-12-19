@@ -1,0 +1,9 @@
+rater,variant_class,n,exact_agree,kappa_4class,binary_agree,kappa_binary,agree_if_gemini_CONC,agree_if_gemini_PART,agree_if_gemini_DISC,popweighted_exact_agree,popweighted_binary_agree,implied_CONC_share,implied_CONC_or_PART_share,gemini_CONC_share,gemini_CONC_or_PART_share
+claude,SNV,45,0.711,0.581,0.844,0.667,0.8,0.667,0.667,0.771,0.953,0.625,0.86,0.782,0.873
+claude,indel,30,0.767,0.65,0.933,0.857,0.7,0.6,1.0,0.846,0.951,0.179,0.382,0.186,0.431
+claude,all,75,0.733,0.608,0.88,0.743,0.76,0.64,0.8,,,,,,
+claude,benign supplement (raw),10,0.9,,1.0,,,,,,,,,,
+claude_sonnet,SNV,45,0.8,0.7,0.844,0.632,1.0,0.733,0.667,0.933,0.946,0.811,0.903,0.782,0.873
+claude_sonnet,indel,30,0.633,0.45,0.833,0.571,0.6,0.8,0.5,0.592,0.715,0.161,0.715,0.186,0.431
+claude_sonnet,all,75,0.733,0.6,0.84,0.609,0.84,0.76,0.6,,,,,,
+claude_sonnet,benign supplement (raw),10,0.9,,1.0,,,,,,,,,,

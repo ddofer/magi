@@ -1,0 +1,29 @@
+**Variant Type:** Insertion
+**Variant Size:** 4
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This sequence change creates a premature translational stop signal (p.Ser76Cysfs*2) in the IL2RG gene. It is expected to result in an absent or disrupted protein product. This variant is not present in population databases (ExAC no frequency). This variant has not been reported in the literature in individuals with IL2RG-related conditions. Loss-of-function variants in IL2RG are known to be pathogenic (PMID: 9058718, 10794430). For these reasons, this variant has been classified as Pathogenic. | The c.225_226insTGCT variant in the IL2RG gene has not been reported previously as a pathogenic variant nor as a benign variant, to our knowledge. The c.225_226insTGCT variant causes a frameshift starting with codon Serine 76, changes this amino acid to a Cysteine residue, and creates a premature Stop codon at position 2 of the new reading frame, denoted p.Ser76CysfsX2. This variant is predicted to cause loss of normal protein function either through protein truncation or nonsense-mediated mRNA decay. The c.225_226insTGCT variant is not observed in large population cohorts (Lek et al., 2016). We interpret c.225_226insTGCT as a pathogenic variant.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=0.113(ref=0.458); ORF=-0.096(ref=0.874); 5UTR-=0.085(ref=0.194); exon=-0.076(ref=0.745); stop_codon=0.062(ref=0.086); 3UTR-=0.037(ref=0.084); protein_coding_gene=-0.030(ref=0.728); always_on_exon=-0.026(ref=0.859); 3UTR+=0.025(ref=0.043); 5UTR+=0.024(ref=0.031)
+**Top gains (positive delta):** intron=0.113(ref=0.458); 5UTR-=0.085(ref=0.194); stop_codon=0.062(ref=0.086); 3UTR-=0.037(ref=0.084); 3UTR+=0.025(ref=0.043); 5UTR+=0.024(ref=0.031); skipped_exon=0.016(ref=0.146); splice_acceptor=0.014(ref=0.056)
+**Top losses (negative delta):** ORF=-0.096(ref=0.874); exon=-0.076(ref=0.745); protein_coding_gene=-0.030(ref=0.728); always_on_exon=-0.026(ref=0.859); enhancer_Tissue_invariant=-0.023(ref=0.299)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** CD133+ stem cells - adult bone marrow derived, pool1|primary cell|CAGE|none=-0.177(ref=0.920); CD34+ stem cells - adult bone marrow derived, , tech_|primary cell|CAGE|none=-0.173(ref=0.868); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=-0.166(ref=0.926); diffuse large B-cell lymphoma cell line|cell line|CAGE|none=-0.147(ref=0.958); lung, right lower lobe, adult,|tissue|CAGE|none=-0.146(ref=0.962); dura mater, adult,|tissue|CAGE|none=-0.142(ref=0.870); Burkitt's lymphoma cell line|cell line|CAGE|none=-0.138(ref=0.920); myelodysplastic syndrome cell line|cell line|CAGE|none=-0.137(ref=0.922); acute lymphoblastic leukemia (B-ALL) cell line|cell line|CAGE|none=-0.137(ref=0.948); CD19+ B Cells (pluriselect), , donation3|primary cell|CAGE|none=-0.137(ref=0.969)
+**Top gains:** Basophils,|primary cell|CAGE|none=0.107(ref=0.702); CD14+ Monocytes,|primary cell|CAGE|none=0.095(ref=0.711); CD14+ monocytes - treated with Group A streptococci,|primary cell|CAGE|none=0.092(ref=0.650); thalamus, adult, , tech_|tissue|CAGE|none=0.082(ref=0.659); medial temporal gyrus, adult, , tech_|tissue|CAGE|none=0.080(ref=0.595); CD14+ monocytes - treated with Trehalose dimycolate (TDM),|primary cell|CAGE|none=0.080(ref=0.653); naive thymus-derived CD4-positive, alpha-beta T cell|primary cell|Histone ChIP-seq|H3K4me1=0.078(ref=0.771); CD19+ B Cells,|primary cell|CAGE|none=0.076(ref=0.670); B lymphoblastoid cell line|cell line|CAGE|none=0.075(ref=0.811); CD8-positive, alpha-beta T cell|primary cell|Histone ChIP-seq|H3K4me1=0.074(ref=0.800)
+**Top losses:** CD133+ stem cells - adult bone marrow derived, pool1|primary cell|CAGE|none=-0.177(ref=0.920); CD34+ stem cells - adult bone marrow derived, , tech_|primary cell|CAGE|none=-0.173(ref=0.868); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=-0.166(ref=0.926); diffuse large B-cell lymphoma cell line|cell line|CAGE|none=-0.147(ref=0.958); lung, right lower lobe, adult,|tissue|CAGE|none=-0.146(ref=0.962); dura mater, adult,|tissue|CAGE|none=-0.142(ref=0.870); Burkitt's lymphoma cell line|cell line|CAGE|none=-0.138(ref=0.920); myelodysplastic syndrome cell line|cell line|CAGE|none=-0.137(ref=0.922); acute lymphoblastic leukemia (B-ALL) cell line|cell line|CAGE|none=-0.137(ref=0.948); CD19+ B Cells (pluriselect), , donation3|primary cell|CAGE|none=-0.137(ref=0.969)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.8; LogProb_Ref=-2.9; EMB_cos=0.005; KL_max=0.009; KL_mean=0.006
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.7602
+- Embedding cosine distance: 0.0048
+- Embedding L2 distance: -0.3556
+- KL divergence (max): 0.0088
+- KL divergence (mean): 0.0057
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

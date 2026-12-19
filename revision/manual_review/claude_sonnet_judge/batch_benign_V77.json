@@ -1,0 +1,1 @@
+[{"review_id": "V77", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar rationale is frequency-based with no specific mechanism, and BED/MLM signals are correspondingly weak with no strong disruption, matching the concordant-by-default case for minimal rationale and weak signals."}]

@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: APOB: PVS1, PM2 | This sequence change creates a premature translational stop signal (p.His2227Metfs*50) in the APOB gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in APOB are known to be pathogenic (PMID: 20032471). This variant is not present in population databases (gnomAD no frequency). This variant has not been reported in the literature in individuals affected with APOB-related conditions. ClinVar contains an entry for this variant (Variation ID: 2650709). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=0.225(ref=0.191); 5UTR-=0.162(ref=0.159); ORF=-0.151(ref=0.869); splice_donor=0.118(ref=0.072); exon=-0.112(ref=0.896); protein_coding_gene=-0.106(ref=0.826); splice_acceptor=0.104(ref=0.082); stop_codon=0.090(ref=0.078); skipped_exon=-0.087(ref=0.817); polyA_signal=0.085(ref=0.081)
+**Top gains (positive delta):** intron=0.225(ref=0.191); 5UTR-=0.162(ref=0.159); splice_donor=0.118(ref=0.072); splice_acceptor=0.104(ref=0.082); stop_codon=0.090(ref=0.078); polyA_signal=0.085(ref=0.081); start_codon=0.077(ref=0.202); 3UTR-=0.025(ref=0.124); lncRNA=0.022(ref=0.299); 3UTR+=0.019(ref=0.022)
+**Top losses (negative delta):** ORF=-0.151(ref=0.869); exon=-0.112(ref=0.896); protein_coding_gene=-0.106(ref=0.826); skipped_exon=-0.087(ref=0.817); enhancer_Tissue_specific=-0.038(ref=0.091); CTCF-bound=-0.014(ref=0.039); promoter_Tissue_specific=-0.010(ref=0.051)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** salivary_gland|tissue|RNA-seq|nan=-0.220(ref=0.881); small_intestine|tissue|RNA-seq|nan=-0.204(ref=0.866); HepG2|cell line|Histone ChIP-seq|H3K4me3=-0.190(ref=0.924); muscle|tissue|RNA-seq|nan=-0.185(ref=0.859); hepatocellular carcinoma cell line|cell line|CAGE|none=-0.183(ref=0.780); muscle|tissue|RNA-seq|nan=-0.182(ref=0.797); hepatoblastoma cell line|cell line|CAGE|none=-0.168(ref=0.858); HepG2|cell line|Histone ChIP-seq|H3K4me3=-0.162(ref=0.733); breast|tissue|RNA-seq|nan=-0.152(ref=0.766); HepG2|cell line|Histone ChIP-seq|H3K9ac=-0.151(ref=0.950)
+**Top gains:** common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.082(ref=0.753); muscle layer of duodenum|tissue|Histone ChIP-seq|H3K9me3=0.073(ref=0.725); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.069(ref=0.780); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.064(ref=0.632); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K9me3=0.051(ref=0.720); T-cell|primary cell|Histone ChIP-seq|H3K9me3=0.049(ref=0.819); myotube|in vitro differentiated cells|Histone ChIP-seq|H3K27me3=0.048(ref=0.758); lung|tissue|Histone ChIP-seq|H3K9me3=0.048(ref=0.711); coronary artery|tissue|Histone ChIP-seq|H3K4me3=0.045(ref=0.653); gastrocnemius medialis|tissue|Histone ChIP-seq|H3K27ac=0.044(ref=0.681)
+**Top losses:** salivary_gland|tissue|RNA-seq|nan=-0.220(ref=0.881); small_intestine|tissue|RNA-seq|nan=-0.204(ref=0.866); HepG2|cell line|Histone ChIP-seq|H3K4me3=-0.190(ref=0.924); muscle|tissue|RNA-seq|nan=-0.185(ref=0.859); hepatocellular carcinoma cell line|cell line|CAGE|none=-0.183(ref=0.780); muscle|tissue|RNA-seq|nan=-0.182(ref=0.797); hepatoblastoma cell line|cell line|CAGE|none=-0.168(ref=0.858); HepG2|cell line|Histone ChIP-seq|H3K4me3=-0.162(ref=0.733); breast|tissue|RNA-seq|nan=-0.152(ref=0.766); HepG2|cell line|Histone ChIP-seq|H3K9ac=-0.151(ref=0.950)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.0; LogProb_Ref=0.7; EMB_cos=0.052; KL_max=0.053; KL_mean=0.049
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.0490
+- Embedding cosine distance: 0.0524
+- Embedding L2 distance: 1.8478
+- KL divergence (max): 0.0531
+- KL divergence (mean): 0.0489
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

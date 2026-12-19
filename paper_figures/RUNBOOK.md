@@ -86,7 +86,12 @@ Expected `max |Δ difference|`: **0.0117** for Fig 5d, **0.0078** for Fig 6c. Sm
 variation is fine — NTv3 runs in bf16 and the grid spacing near Δ≈0.5 is 0.0039, so
 differences of one or two steps are the floor of reproducibility.
 
-**If you see `=> DIFFERS from published panel`, stop.** It means the track *set* changed,
+**Since the fp32 change (commit `e5f6c04`), ALOX15B prints `=> DIFFERS from published panel`.** The published panel
+came from a bf16 run. Last run (2026-12-06): `track set identical: True`, max |Δ difference| 0.0232 (colon and
+small intestine [2] pass 0.02); MAT1A still matches (0.0071). Treat it as a real difference only when
+`track set identical` is `False`.
+
+**If you see `=> DIFFERS from published panel` with `track set identical: False`, stop.** It means the track *set* changed,
 which is a real difference, not rounding. Read `fig5/mat1a_gly336arg_validation.txt` (and
 the fig6 equivalent) to see which track moved.
 
@@ -162,6 +167,7 @@ Each regenerated panel comes in three sizes with identical data:
 | `_faithful` | keeping the published proportions **and** enlarging the panel |
 | `_print90mm` | the panel stays ~90 mm wide — type set to land at ~5 pt on the page |
 | `_print180mm` | the panel gets the full 180 mm text width — type at ~7.5 pt |
+| `_print78mm` | the panel goes in a ~80 mm × 95 mm slot (manuscript Fig 7c) — type 4.5–5.5 pt, tighter row spacing |
 
 This matters because Fig 5d/6c are not merely low-resolution. The app draws them on a
 14-inch canvas with 8.5 pt labels; at their current ~2.3-inch placement that type lands at
@@ -192,4 +198,4 @@ Use `_print90mm` if the panel keeps its current footprint.
 | `0/21 significant` in step 3 | the NaN-row drop was disabled; `DROP_ALL_NAN_BED` must stay `True` |
 | CUDA OOM | `--device cpu` (slow but correct), or free GPU memory |
 | `verify_outputs.sh`: `MISSING: pdffonts` | `sudo apt-get install -y poppler-utils` |
-| fonts come out DejaVu not Arial | cosmetic only; Arial not installed. Type 42 embedding still applies, so output is still valid |
+| fonts come out DejaVu not Arial | cosmetic only; Arial not installed. Liberation Sans (same glyph widths) is used when present. Type 42 embedding still applies, so output is still valid |

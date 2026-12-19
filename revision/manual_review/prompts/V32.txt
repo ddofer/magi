@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Classified according to the IMAGENE.ME variant classification SOP based on the ACMG guidelines as Pathogenic (P): PVS1 + PM3_VeryStrong + PS4 + BA1 | The c.35delG variant in GJB2 is known to be pathogenic with many supporting publications. ACMG/AMP Criteria applied: PVS1, PM3_VeryStrong. | Based on ACMG/AMP guidelines and Hearing Loss Expert Panel specific criteria: PVS1, PM3_VS, PS4 | PVS1_Strong: introduces a premature stop codon, causing loss of function for the connexion 26 protein; PS3_Moderate: Well-established in vitro and in vivo functional studies supportive of a damaging effect on the gene and the gene product (PMID 12176036) | Variant classified as Pathogenic and reported on 12-29-2021 by Invitae. GenomeConnect assertions are reported exactly as they appear on the patient-provided report from the testing laboratory. GenomeConnect staff make no attempt to reinterpret the clinical significance of the variant. | The variant is observed in the gnomAD v4.1.0 dataset (total allele frequency: 0.705%). Predicted Consequence/Location: Frameshift: predicted to result in a loss or disruption of normal protein function through protein truncation. Multiple pathogenic variants are reported in the predicted truncated region. Functional studies provide strong evidence of the variant having a damaging effect on the gene or gene product (PMID: 12176036). The variant has been observed in multiple (>3) similarly affected unrelated individuals (PMID: 25999548, 26969326). The vari... [truncated]
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** 5UTR-=0.169(ref=0.292); ORF=-0.124(ref=0.730); intron=0.063(ref=0.382); 5UTR+=0.032(ref=0.079); 3UTR-=0.031(ref=0.149); splice_acceptor=0.024(ref=0.059); promoter_Tissue_specific=0.023(ref=0.233); stop_codon=0.020(ref=0.077); lncRNA=0.016(ref=0.146); 3UTR+=0.012(ref=0.017)
+**Top gains (positive delta):** 5UTR-=0.169(ref=0.292); intron=0.063(ref=0.382); 5UTR+=0.032(ref=0.079); 3UTR-=0.031(ref=0.149); splice_acceptor=0.024(ref=0.059); promoter_Tissue_specific=0.023(ref=0.233); stop_codon=0.020(ref=0.077); lncRNA=0.016(ref=0.146); 3UTR+=0.012(ref=0.017); always_on_exon=0.011(ref=0.072)
+**Top losses (negative delta):** ORF=-0.124(ref=0.730); exon=-0.011(ref=0.923)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** retinoblastoma cell line|cell line|CAGE|none=-0.216(ref=0.902); gastric cancer cell line|cell line|CAGE|none=-0.210(ref=0.854); testicular germ cell embryonal carcinoma cell line|cell line|CAGE|none=-0.203(ref=0.952); extraskeletal myxoid chondrosarcoma cell line|cell line|CAGE|none=-0.195(ref=0.866); synovial sarcoma cell line|cell line|CAGE|none=-0.192(ref=0.920); Krukenberg tumor cell line|cell line|CAGE|none=-0.181(ref=0.800); splenic lymphoma with villous lymphocytes cell line|cell line|CAGE|none=-0.179(ref=0.893); hereditary spherocytic anemia cell line|cell line|CAGE|none=-0.179(ref=0.778); acute lymphoblastic leukemia (B-ALL) cell line|cell line|CAGE|none=-0.177(ref=0.763); b cell line|cell line|CAGE|none=-0.175(ref=0.812)
+**Top gains:** brain|tissue|RNA-seq|nan=0.116(ref=0.637); small_intestine|tissue|RNA-seq|nan=0.091(ref=0.679); vagina|tissue|RNA-seq|nan=0.082(ref=0.748); bladder|tissue|RNA-seq|nan=0.079(ref=0.736); blood_vessel|tissue|RNA-seq|nan=0.074(ref=0.605); brain|tissue|RNA-seq|nan=0.073(ref=0.743); brain|tissue|RNA-seq|nan=0.070(ref=0.784); muscle|tissue|RNA-seq|nan=0.070(ref=0.707); muscle|tissue|RNA-seq|nan=0.069(ref=0.736); muscle|tissue|RNA-seq|nan=0.068(ref=0.705)
+**Top losses:** retinoblastoma cell line|cell line|CAGE|none=-0.216(ref=0.902); gastric cancer cell line|cell line|CAGE|none=-0.210(ref=0.854); testicular germ cell embryonal carcinoma cell line|cell line|CAGE|none=-0.203(ref=0.952); extraskeletal myxoid chondrosarcoma cell line|cell line|CAGE|none=-0.195(ref=0.866); synovial sarcoma cell line|cell line|CAGE|none=-0.192(ref=0.920); Krukenberg tumor cell line|cell line|CAGE|none=-0.181(ref=0.800); splenic lymphoma with villous lymphocytes cell line|cell line|CAGE|none=-0.179(ref=0.893); hereditary spherocytic anemia cell line|cell line|CAGE|none=-0.179(ref=0.778); acute lymphoblastic leukemia (B-ALL) cell line|cell line|CAGE|none=-0.177(ref=0.763); b cell line|cell line|CAGE|none=-0.175(ref=0.812)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.1; LogProb_Ref=0.8; EMB_cos=0.006; KL_max=0.009; KL_mean=0.008
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.0739
+- Embedding cosine distance: 0.0061
+- Embedding L2 distance: -0.2910
+- KL divergence (max): 0.0091
+- KL divergence (mean): 0.0077
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

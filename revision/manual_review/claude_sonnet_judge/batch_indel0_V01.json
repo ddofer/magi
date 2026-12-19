@@ -1,0 +1,1 @@
+[{"review_id": "V01", "concordance": "PARTIAL", "signal_category": "WEAK", "reason": "ORF/exon BED probabilities drop modestly in the direction consistent with a frameshift/LOF, but magnitudes are small and MLM/embedding signals (low EMB_cosine, low KL divergence, positive LogProb_Delta) show minimal disruption, underrepresenting the severe truncating mechanism described."}]

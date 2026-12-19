@@ -1,0 +1,29 @@
+**Variant Type:** Indel
+**Variant Size:** 10
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** exon=-0.582(ref=0.735); ORF=-0.569(ref=0.775); skipped_exon=-0.441(ref=0.587); intron=0.273(ref=0.594); 5UTR-=-0.178(ref=0.410); always_on_exon=-0.166(ref=0.267); protein_coding_gene=-0.092(ref=0.913); CTCF-bound=0.062(ref=0.089); enhancer_Tissue_invariant=0.052(ref=0.071); 3UTR+=-0.040(ref=0.091)
+**Top gains (positive delta):** intron=0.273(ref=0.594); CTCF-bound=0.062(ref=0.089); enhancer_Tissue_invariant=0.052(ref=0.071); polyA_signal=0.024(ref=0.056); enhancer_Tissue_specific=0.023(ref=0.236)
+**Top losses (negative delta):** exon=-0.582(ref=0.735); ORF=-0.569(ref=0.775); skipped_exon=-0.441(ref=0.587); 5UTR-=-0.178(ref=0.410); always_on_exon=-0.166(ref=0.267); protein_coding_gene=-0.092(ref=0.913); 3UTR+=-0.040(ref=0.091); start_codon=-0.039(ref=0.115); splice_acceptor=-0.029(ref=0.145); promoter_Tissue_invariant=-0.028(ref=0.100)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** skin|tissue|RNA-seq|nan=-0.431(ref=0.997); testis|tissue|RNA-seq|nan=-0.404(ref=0.991); stomach|tissue|RNA-seq|nan=-0.394(ref=0.939); testis|tissue|RNA-seq|nan=-0.374(ref=0.994); colon|tissue|RNA-seq|nan=-0.356(ref=0.902); bone_marrow|tissue|RNA-seq|nan=-0.350(ref=1.000); cervix_uteri|tissue|RNA-seq|nan=-0.349(ref=0.875); bone_marrow|tissue|RNA-seq|nan=-0.348(ref=1.000); adipose,|tissue|CAGE|none=-0.327(ref=0.846); teratocarcinoma cell line|cell line|CAGE|none=-0.325(ref=0.837)
+**Top gains:** heart|tissue|DNase-seq|none=0.090(ref=0.776); heart|tissue|DNase-seq|none=0.078(ref=0.733); MM.1S|cell line|DNase-seq|none=0.076(ref=0.669); heart|tissue|DNase-seq|none=0.073(ref=0.822); heart|tissue|DNase-seq|none=0.070(ref=0.834); heart|tissue|Histone ChIP-seq|H3K4me1=0.064(ref=0.887); heart|tissue|DNase-seq|none=0.062(ref=0.713); heart|tissue|Histone ChIP-seq|H3K4me3=0.052(ref=0.828); heart|tissue|DNase-seq|none=0.052(ref=0.765); heart|tissue|DNase-seq|none=0.052(ref=0.736)
+**Top losses:** skin|tissue|RNA-seq|nan=-0.431(ref=0.997); testis|tissue|RNA-seq|nan=-0.404(ref=0.991); stomach|tissue|RNA-seq|nan=-0.394(ref=0.939); testis|tissue|RNA-seq|nan=-0.374(ref=0.994); colon|tissue|RNA-seq|nan=-0.356(ref=0.902); bone_marrow|tissue|RNA-seq|nan=-0.350(ref=1.000); cervix_uteri|tissue|RNA-seq|nan=-0.349(ref=0.875); bone_marrow|tissue|RNA-seq|nan=-0.348(ref=1.000); adipose,|tissue|CAGE|none=-0.327(ref=0.846); teratocarcinoma cell line|cell line|CAGE|none=-0.325(ref=0.837)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.4; LogProb_Ref=0.7; EMB_cos=0.067; KL_max=0.977; KL_mean=0.442
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.4337
+- Embedding cosine distance: 0.0667
+- Embedding L2 distance: 4.8642
+- KL divergence (max): 0.9768
+- KL divergence (mean): 0.4419
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

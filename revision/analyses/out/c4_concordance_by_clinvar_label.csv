@@ -1,0 +1,5 @@
+label,variant_type,CONCORDANT,DISCORDANT,PARTIAL,n
+Benign,SNV,95.3,2.7,2.0,2854
+Pathogenic,SNV,71.1,16.8,12.1,6932
+Benign,indel,98.7,0.7,0.6,536
+Pathogenic,indel,15.0,59.5,25.6,11765

@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This sequence change replaces serine, which is neutral and polar, with arginine, which is basic and polar, at codon 149 of the PMP22 protein (p.Ser149Arg). This variant is not present in population databases (gnomAD no frequency). This missense change has been observed in individual(s) with autosomal dominant Dejerine-Sottas syndrome (PMID: 10663978). In at least one individual the variant was observed to be de novo. ClinVar contains an entry for this variant (Variation ID: 234605). Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt PMP22 protein function with a positive predictive value of 95%. For these reasons, this variant has been classified as Pathogenic. | Not observed at significant frequency in large population cohorts (gnomAD); In silico analysis supports that this missense variant has a deleterious effect on protein structure/function; This variant is associated with the following publications: (PMID: 23781966, 12402282, 10663978)
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** polyA_signal=0.045(ref=0.094); 5UTR-=-0.024(ref=0.145); lncRNA=-0.023(ref=0.195); ORF=-0.020(ref=0.819); stop_codon=0.018(ref=0.128); start_codon=-0.018(ref=0.196); promoter_Tissue_specific=-0.013(ref=0.095); promoter_Tissue_invariant=-0.012(ref=0.143); 3UTR-=-0.012(ref=0.474); enhancer_Tissue_invariant=-0.011(ref=0.115)
+**Top gains (positive delta):** polyA_signal=0.045(ref=0.094); stop_codon=0.018(ref=0.128)
+**Top losses (negative delta):** 5UTR-=-0.024(ref=0.145); lncRNA=-0.023(ref=0.195); ORF=-0.020(ref=0.819); start_codon=-0.018(ref=0.196); promoter_Tissue_specific=-0.013(ref=0.095); promoter_Tissue_invariant=-0.012(ref=0.143); 3UTR-=-0.012(ref=0.474); enhancer_Tissue_invariant=-0.011(ref=0.115)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** aorta, adult, pool1|tissue|CAGE|none=-0.273(ref=0.783); globus pallidus, adult,|tissue|CAGE|none=-0.230(ref=0.752); Synoviocyte,|primary cell|CAGE|none=-0.225(ref=0.734); locus coeruleus, adult,|tissue|CAGE|none=-0.212(ref=0.727); testis, adult, pool1|tissue|CAGE|none=-0.191(ref=0.699); Olfactory epithelial cells,|primary cell|CAGE|none=-0.174(ref=0.677); thalamus, adult,|tissue|CAGE|none=-0.164(ref=0.675); breast, adult,|tissue|CAGE|none=-0.157(ref=0.660); cervix, adult, pool1|tissue|CAGE|none=-0.143(ref=0.653); occipital cortex, newborn,|tissue|CAGE|none=0.142(ref=0.761)
+**Top gains:** occipital cortex, newborn,|tissue|CAGE|none=0.142(ref=0.761); medial temporal gyrus, newborn,|tissue|CAGE|none=0.131(ref=0.780); cerebellum - adult,|tissue|CAGE|none=0.115(ref=0.717); brain, fetal, pool1|tissue|CAGE|none=0.100(ref=0.692); caudate nucleus, newborn,|tissue|CAGE|none=0.092(ref=0.836); malignant trichilemmal cyst cell line|cell line|CAGE|none=0.080(ref=0.672); hippocampus, newborn,|tissue|CAGE|none=0.079(ref=0.875); carcinoid cell line|cell line|CAGE|none=0.079(ref=0.678); pituitary gland - adult,|tissue|CAGE|none=0.073(ref=0.793); pituitary gland, adult,|tissue|CAGE|none=0.073(ref=0.877)
+**Top losses:** aorta, adult, pool1|tissue|CAGE|none=-0.273(ref=0.783); globus pallidus, adult,|tissue|CAGE|none=-0.230(ref=0.752); Synoviocyte,|primary cell|CAGE|none=-0.225(ref=0.734); locus coeruleus, adult,|tissue|CAGE|none=-0.212(ref=0.727); testis, adult, pool1|tissue|CAGE|none=-0.191(ref=0.699); Olfactory epithelial cells,|primary cell|CAGE|none=-0.174(ref=0.677); thalamus, adult,|tissue|CAGE|none=-0.164(ref=0.675); breast, adult,|tissue|CAGE|none=-0.157(ref=0.660); cervix, adult, pool1|tissue|CAGE|none=-0.143(ref=0.653); Melanocyte - dark,|primary cell|CAGE|none=-0.135(ref=0.640)
+
+### MLM Sequence Context
+LLR=-0.735; MLM_Delta=-0.102; MLM_Prior=0.196; LogProb_Delta=0.4; LogProb_Ref=-0.1
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

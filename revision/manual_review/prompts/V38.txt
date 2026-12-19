@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This variant has not been reported in the literature in individuals with COL6A2-related conditions. ClinVar contains an entry for this variant (Variation ID:¬†500904). Loss-of-function variants in COL6A2 are known to be pathogenic (PMID: 19884007, 20976770). For these reasons, this variant has been classified as Pathogenic. This variant is not present in population databases (ExAC no frequency). This sequence change creates a premature translational stop signal (p.Gly277Glufs*131) in the COL6A2 gene. It is expected to result in an absent or disrupted protein product.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** lncRNA=0.042(ref=0.306); always_on_exon=0.039(ref=0.523); intron=0.034(ref=0.355); 3UTR+=0.025(ref=0.171); 5UTR+=0.025(ref=0.211); stop_codon=0.024(ref=0.120); 3UTR-=0.018(ref=0.115); 5UTR-=0.015(ref=0.060); splice_acceptor=-0.015(ref=0.082); ORF=-0.015(ref=0.875)
+**Top gains (positive delta):** lncRNA=0.042(ref=0.306); always_on_exon=0.039(ref=0.523); intron=0.034(ref=0.355); 3UTR+=0.025(ref=0.171); 5UTR+=0.025(ref=0.211); stop_codon=0.024(ref=0.120); 3UTR-=0.018(ref=0.115); 5UTR-=0.015(ref=0.060); start_codon=0.015(ref=0.128)
+**Top losses (negative delta):** splice_acceptor=-0.015(ref=0.082); ORF=-0.015(ref=0.875); skipped_exon=-0.012(ref=0.487)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** Tracheal Epithelial Cells,|primary cell|CAGE|none=0.264(ref=0.667); oral squamous cell carcinoma cell line|cell line|CAGE|none=0.259(ref=0.598); epitheloid carcinoma cell line|cell line|CAGE|none=0.250(ref=0.617); Gingival epithelial cells,  (GEA11)|primary cell|CAGE|none=0.243(ref=0.663); serous adenocarcinoma cell line|cell line|CAGE|none=0.241(ref=0.663); tubular adenocarcinoma cell line|cell line|CAGE|none=0.238(ref=0.651); Mast cell,|primary cell|CAGE|none=0.235(ref=0.665); bronchial squamous cell carcinoma cell line|cell line|CAGE|none=0.233(ref=0.615); Prostate Epithelial Cells (polarized),|primary cell|CAGE|none=0.233(ref=0.739); endometrioid adenocarcinoma cell line|cell line|CAGE|none=0.225(ref=0.742)
+**Top gains:** Tracheal Epithelial Cells,|primary cell|CAGE|none=0.264(ref=0.667); oral squamous cell carcinoma cell line|cell line|CAGE|none=0.259(ref=0.598); epitheloid carcinoma cell line|cell line|CAGE|none=0.250(ref=0.617); Gingival epithelial cells,  (GEA11)|primary cell|CAGE|none=0.243(ref=0.663); serous adenocarcinoma cell line|cell line|CAGE|none=0.241(ref=0.663); tubular adenocarcinoma cell line|cell line|CAGE|none=0.238(ref=0.651); Mast cell,|primary cell|CAGE|none=0.235(ref=0.665); bronchial squamous cell carcinoma cell line|cell line|CAGE|none=0.233(ref=0.615); Prostate Epithelial Cells (polarized),|primary cell|CAGE|none=0.233(ref=0.739); endometrioid adenocarcinoma cell line|cell line|CAGE|none=0.225(ref=0.742)
+**Top losses:** fibroblast of skin of scalp|primary cell|DNase-seq|none=-0.041(ref=0.736); fibroblast of skin of scalp|primary cell|DNase-seq|none=-0.039(ref=0.729); NCI-H226|cell line|DNase-seq|none=-0.039(ref=0.756); umbilical cord|tissue|DNase-seq|none=-0.038(ref=0.761); mesendoderm|in vitro differentiated cells|DNase-seq|none=-0.035(ref=0.695); NAMALWA|cell line|DNase-seq|none=-0.034(ref=0.788); NAMALWA|cell line|DNase-seq|none=-0.033(ref=0.822); AG09309|cell line|Histone ChIP-seq|H3K4me3=-0.033(ref=0.817); fibroblast of skin of back|primary cell|DNase-seq|none=-0.032(ref=0.661); OCI-LY7|cell line|DNase-seq|none=-0.031(ref=0.760)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.3; LogProb_Ref=-0.0; EMB_cos=0.001; KL_max=0.014; KL_mean=0.008
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.2565
+- Embedding cosine distance: 0.0014
+- Embedding L2 distance: -0.7478
+- KL divergence (max): 0.0137
+- KL divergence (mean): 0.0085
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

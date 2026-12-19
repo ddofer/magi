@@ -1,0 +1,22 @@
+element,description,source
+protein_coding_gene,protein-coding gene body,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+lncRNA,lncRNA gene body,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+exon,exon,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+intron,intron,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+splice_donor,splice donor site,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+splice_acceptor,splice acceptor site,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+CTCF-bound,CTCF-bound site,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+polyA_signal,polyadenylation signal,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+enhancer_Tissue_specific,tissue-specific enhancer,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+enhancer_Tissue_invariant,tissue-invariant enhancer,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+promoter_Tissue_specific,tissue-specific promoter,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+promoter_Tissue_invariant,tissue-invariant promoter,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+5UTR+,5' UTR (+ strand),NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+5UTR-,5' UTR (- strand),NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+3UTR+,3' UTR (+ strand),NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+3UTR-,3' UTR (- strand),NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+skipped_exon,alternatively skipped exon,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+always_on_exon,constitutive exon,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+start_codon,start codon,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+stop_codon,stop codon,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide
+ORF,open reading frame,NTv3_650M_post annotation (BED) head; softmax probability per nucleotide

@@ -1,0 +1,13 @@
+set,n,pathogenic,benign,by_type
+high MAGI & gnomADe_AF>=0.01,880,1,879,"{('Benign', 'Deletion'): 48, ('Benign', 'Insertion'): 9, ('Benign', 'snp'): 822, ('Pathogenic', 'snp'): 1}"
+low MAGI & gnomADe_AF>=0.01,2170,1,2169,"{('Benign', 'Deletion'): 185, ('Benign', 'Insertion'): 28, ('Benign', 'snp'): 1956, ('Pathogenic', 'Deletion'): 1}"
+high MAGI & gnomADe_AF<1e-4,3049,3036,13,"{('Benign', 'Deletion'): 12, ('Benign', 'Insertion'): 1, ('Pathogenic', 'Deletion'): 1622, ('Pathogenic', 'Insertion'): 44, ('Pathogenic', 'snp'): 1370}"
+high MAGI & gnomADe_AF>=0.001,933,8,925,"{('Benign', 'Deletion'): 67, ('Benign', 'Insertion'): 13, ('Benign', 'snp'): 845, ('Pathogenic', 'Deletion'): 3, ('Pathogenic', 'snp'): 5}"
+low MAGI & gnomADe_AF>=0.001,2280,12,2268,"{('Benign', 'Deletion'): 231, ('Benign', 'Insertion'): 30, ('Benign', 'snp'): 2007, ('Pathogenic', 'Deletion'): 1, ('Pathogenic', 'snp'): 11}"
+high MAGI & gnomADe_AF<1e-4,3049,3036,13,"{('Benign', 'Deletion'): 12, ('Benign', 'Insertion'): 1, ('Pathogenic', 'Deletion'): 1622, ('Pathogenic', 'Insertion'): 44, ('Pathogenic', 'snp'): 1370}"
+high MAGI & popmax_AF>=0.01,927,4,923,"{('Benign', 'Deletion'): 66, ('Benign', 'Insertion'): 12, ('Benign', 'snp'): 845, ('Pathogenic', 'Deletion'): 1, ('Pathogenic', 'snp'): 3}"
+low MAGI & popmax_AF>=0.01,2297,6,2291,"{('Benign', 'Deletion'): 255, ('Benign', 'Insertion'): 29, ('Benign', 'snp'): 2007, ('Pathogenic', 'Deletion'): 3, ('Pathogenic', 'snp'): 3}"
+high MAGI & popmax_AF<1e-4,2611,2608,3,"{('Benign', 'Deletion'): 2, ('Benign', 'Insertion'): 1, ('Pathogenic', 'Deletion'): 1414, ('Pathogenic', 'Insertion'): 37, ('Pathogenic', 'snp'): 1157}"
+high MAGI & popmax_AF>=0.001,1001,56,945,"{('Benign', 'Deletion'): 86, ('Benign', 'Insertion'): 14, ('Benign', 'snp'): 845, ('Pathogenic', 'Deletion'): 24, ('Pathogenic', 'snp'): 32}"
+low MAGI & popmax_AF>=0.001,2413,91,2322,"{('Benign', 'Deletion'): 284, ('Benign', 'Insertion'): 31, ('Benign', 'snp'): 2007, ('Pathogenic', 'Deletion'): 18, ('Pathogenic', 'snp'): 73}"
+high MAGI & popmax_AF<1e-4,2611,2608,3,"{('Benign', 'Deletion'): 2, ('Benign', 'Insertion'): 1, ('Pathogenic', 'Deletion'): 1414, ('Pathogenic', 'Insertion'): 37, ('Pathogenic', 'snp'): 1157}"

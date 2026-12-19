@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -16
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=0.163(ref=0.224); ORF=-0.045(ref=0.874); skipped_exon=-0.045(ref=0.184); polyA_signal=0.029(ref=0.081); CTCF-bound=-0.027(ref=0.174); 3UTR+=0.027(ref=0.105); 5UTR+=0.022(ref=0.136); exon=-0.021(ref=0.845); enhancer_Tissue_specific=-0.015(ref=0.172); stop_codon=0.011(ref=0.126)
+**Top gains (positive delta):** intron=0.163(ref=0.224); polyA_signal=0.029(ref=0.081); 3UTR+=0.027(ref=0.105); 5UTR+=0.022(ref=0.136); stop_codon=0.011(ref=0.126)
+**Top losses (negative delta):** ORF=-0.045(ref=0.874); skipped_exon=-0.045(ref=0.184); CTCF-bound=-0.027(ref=0.174); exon=-0.021(ref=0.845); enhancer_Tissue_specific=-0.015(ref=0.172)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** NCI-H460|cell line|DNase-seq|none=0.114(ref=0.742); Neurons,|primary cell|CAGE|none=0.113(ref=0.540); A549|cell line|DNase-seq|none=0.111(ref=0.662); A549|cell line|Histone ChIP-seq|H3K27ac=0.102(ref=0.718); SK-N-MC|cell line|Histone ChIP-seq|H3K4me1=0.099(ref=0.773); H1|cell line|Histone ChIP-seq|H3K27ac=0.098(ref=0.790); HUES6|cell line|Histone ChIP-seq|H3K4me1=0.091(ref=0.798); Neural stem cells,|primary cell|CAGE|none=0.087(ref=0.514); skin|tissue|RNA-seq|nan=-0.086(ref=0.871); foreskin melanocyte|primary cell|DNase-seq|none=0.086(ref=0.671)
+**Top gains:** NCI-H460|cell line|DNase-seq|none=0.114(ref=0.742); Neurons,|primary cell|CAGE|none=0.113(ref=0.540); A549|cell line|DNase-seq|none=0.111(ref=0.662); A549|cell line|Histone ChIP-seq|H3K27ac=0.102(ref=0.718); SK-N-MC|cell line|Histone ChIP-seq|H3K4me1=0.099(ref=0.773); H1|cell line|Histone ChIP-seq|H3K27ac=0.098(ref=0.790); HUES6|cell line|Histone ChIP-seq|H3K4me1=0.091(ref=0.798); Neural stem cells,|primary cell|CAGE|none=0.087(ref=0.514); foreskin melanocyte|primary cell|DNase-seq|none=0.086(ref=0.671); Synoviocyte,|primary cell|CAGE|none=0.086(ref=0.518)
+**Top losses:** skin|tissue|RNA-seq|nan=-0.086(ref=0.871); H1|cell line|Histone ChIP-seq|H3K9me3=-0.069(ref=0.860); KBM-7|cell line|DNase-seq|none=-0.061(ref=0.691); large intestine|tissue|Histone ChIP-seq|H3K9me3=-0.060(ref=0.890); foreskin keratinocyte|primary cell|Histone ChIP-seq|H3K9me3=-0.054(ref=0.679); T-cell|primary cell|Histone ChIP-seq|H3K9me3=-0.052(ref=0.809); stomach|tissue|RNA-seq|nan=-0.048(ref=0.644); natural killer cell|primary cell|Histone ChIP-seq|H3K36me3=-0.046(ref=0.867); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K9me3=-0.046(ref=0.894); PC-3|cell line|Histone ChIP-seq|H3K27ac=-0.045(ref=0.697)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.3; LogProb_Ref=0.0; EMB_cos=0.047; KL_max=0.508; KL_mean=0.233
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.3400
+- Embedding cosine distance: 0.0467
+- Embedding L2 distance: 2.6867
+- KL divergence (max): 0.5077
+- KL divergence (mean): 0.2330
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

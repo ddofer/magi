@@ -1,0 +1,92 @@
+[
+  {
+    "review_id": "V37",
+    "concordance": "PARTIAL",
+    "signal_category": "MODERATE",
+    "reason": "Frameshift rationale is supported by moderate ORF/exon probability loss (~0.22-0.27) and modest EMB_l2 (1.11), but magnitudes are below what would be expected for a strong frameshift signal."
+  },
+  {
+    "review_id": "V38",
+    "concordance": "DISCORDANT",
+    "signal_category": "ABSENT",
+    "reason": "Rationale describes a severe frameshift/truncation but BED (near-zero, always_on_exon even gains), EMB (cos 0.001, L2 negative), and KL signals are all marginal."
+  },
+  {
+    "review_id": "V41",
+    "concordance": "PARTIAL",
+    "signal_category": "WEAK",
+    "reason": "PVS1/LOF classification is only weakly matched by a modest ORF probability drop (0.625->0.556) and moderate KL divergence, with no disease-relevant BW or EMB support."
+  },
+  {
+    "review_id": "V42",
+    "concordance": "CONCORDANT",
+    "signal_category": "STRONG",
+    "reason": "Frameshift rationale is supported by consistent ORF/exon loss and stop_codon gain in BED, liver-specific BW signal loss (HepG2, hepatocellular) relevant to APOB's hepatic expression, and elevated EMB_l2 (1.85)."
+  },
+  {
+    "review_id": "V43",
+    "concordance": "DISCORDANT",
+    "signal_category": "ABSENT",
+    "reason": "Rationale describes a frameshift/premature stop but BED shows ORF gain (wrong direction) and EMB/MLM signals are near zero, contradicting the expected mechanism."
+  },
+  {
+    "review_id": "V44",
+    "concordance": "CONCORDANT",
+    "signal_category": "MODERATE",
+    "reason": "BRCA2 frameshift/PTC rationale aligns with a fairly strong ORF probability drop (-0.294), stop_codon gain, and moderate EMB_l2 (1.08)."
+  },
+  {
+    "review_id": "V45",
+    "concordance": "DISCORDANT",
+    "signal_category": "ABSENT",
+    "reason": "Severe frameshift/PTC rationale is not reflected in BED (near-zero ORF/exon/stop_codon deltas), non-relevant BW tissues, or EMB/MLM signals (all negligible)."
+  },
+  {
+    "review_id": "V47",
+    "concordance": "PARTIAL",
+    "signal_category": "ABSENT",
+    "reason": "BED and BW signals are essentially flat, but elevated MLM_KL_max (0.574) provides a single, weak line of support for the predicted frameshift/truncation."
+  },
+  {
+    "review_id": "V53",
+    "concordance": "CONCORDANT",
+    "signal_category": "MODERATE",
+    "reason": "IL2RG frameshift rationale is supported by consistent ORF/exon loss and stop_codon gain plus disease-relevant loss in hematopoietic stem/immune cell BW tracks (CD133+, CD34+)."
+  },
+  {
+    "review_id": "V54",
+    "concordance": "PARTIAL",
+    "signal_category": "ABSENT",
+    "reason": "NSD1 frameshift/PTC rationale has almost no BED or tissue-relevant BW support, but moderate MLM_KL_max (0.479) offers weak, isolated corroboration."
+  },
+  {
+    "review_id": "V59",
+    "concordance": "CONCORDANT",
+    "signal_category": "STRONG",
+    "reason": "BRCA2 frameshift/PTC rationale is strongly supported by a large ORF probability drop (-0.293), exon loss, stop_codon gain, elevated EMB_l2 (1.31), and high KL divergence (0.956)."
+  },
+  {
+    "review_id": "V66",
+    "concordance": "CONCORDANT",
+    "signal_category": "MODERATE",
+    "reason": "Exon-3-skipping/splice-disruption rationale for this large deletion is corroborated by an extremely high EMB_l2 (2.29) and KL_max (3.419), with modest supporting BED shifts, and no contradicting positive LogProb_Delta."
+  },
+  {
+    "review_id": "V68",
+    "concordance": "CONCORDANT",
+    "signal_category": "STRONG",
+    "reason": "Truncated-protein rationale is strongly supported by a dramatic ORF/exon/skipped_exon collapse, widespread multi-tissue RNA-seq loss, and extreme EMB_l2 (4.86)."
+  },
+  {
+    "review_id": "V72",
+    "concordance": "PARTIAL",
+    "signal_category": "WEAK",
+    "reason": "BED/BW signals for this truncation rationale are weak, but a high EMB_l2 (2.69) and moderate KL_max (0.508) indicate localized sequence disruption justifying partial support."
+  },
+  {
+    "review_id": "V73",
+    "concordance": "PARTIAL",
+    "signal_category": "WEAK",
+    "reason": "The C-terminal frameshift/truncation rationale is partly matched by a moderate ORF loss (-0.135) and stop_codon/3'UTR shifts, but EMB and MLM_KL signals are essentially absent."
+  }
+]

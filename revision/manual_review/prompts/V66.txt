@@ -1,0 +1,29 @@
+**Variant Type:** Indel
+**Variant Size:** -5061
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Complete skipping of exon 3 (r.68_316del) in patient-derived mRNA RT-PCR splicing assay (PMID: 9537232). Molecular consequence is the same as other variants designated as pathogenic as determined by multifactorial likelihood analysis (PMID: 29707112). Specifically, pathogenic consequence of the in-frame transcript without exon 3 has been shown in another family with a deletion of this exon, by co-segregation analysis with LR >1300:1 in favour of pathogenicity (PMID: 29707112).
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.134(ref=0.280); ORF=0.069(ref=0.103); exon=0.069(ref=0.103); 5UTR+=0.045(ref=0.114); always_on_exon=0.041(ref=0.066); skipped_exon=0.041(ref=0.078); intron=-0.039(ref=0.903); enhancer_Tissue_invariant=-0.032(ref=0.101); splice_donor=0.031(ref=0.090); 3UTR+=0.029(ref=0.066)
+**Top gains (positive delta):** ORF=0.069(ref=0.103); exon=0.069(ref=0.103); 5UTR+=0.045(ref=0.114); always_on_exon=0.041(ref=0.066); skipped_exon=0.041(ref=0.078); splice_donor=0.031(ref=0.090); 3UTR+=0.029(ref=0.066); polyA_signal=0.027(ref=0.066); splice_acceptor=0.026(ref=0.074); stop_codon=0.023(ref=0.045)
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.134(ref=0.280); intron=-0.039(ref=0.903); enhancer_Tissue_invariant=-0.032(ref=0.101); CTCF-bound=-0.014(ref=0.108)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** mesodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=-0.177(ref=0.796); HepG2|cell line|Histone ChIP-seq|H3K4me1=-0.154(ref=0.782); HUES6|cell line|Histone ChIP-seq|H3K9me3=-0.144(ref=0.753); endocrine pancreas|tissue|Histone ChIP-seq|H3K4me1=-0.144(ref=0.782); endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me3=-0.141(ref=0.783); endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K9me3=-0.135(ref=0.831); PC-3|cell line|Histone ChIP-seq|H3K4me1=-0.135(ref=0.861); HeLa-S3|cell line|Histone ChIP-seq|H3K4me1=-0.135(ref=0.826); ACC112|cell line|Histone ChIP-seq|H3K4me1=-0.134(ref=0.900); KOPT-K1|cell line|Histone ChIP-seq|H3K4me1=-0.133(ref=0.766)
+**Top gains:** small intestine|tissue|Histone ChIP-seq|H3K36me3=0.094(ref=0.632); trophoblast cell|in vitro differentiated cells|Histone ChIP-seq|H3K36me3=0.092(ref=0.646); peripheral blood mononuclear cell|primary cell|Histone ChIP-seq|H3K36me3=0.085(ref=0.717); spleen|tissue|DNase-seq|none=0.077(ref=0.582); trophoblast|tissue|Histone ChIP-seq|H3K36me3=0.073(ref=0.653); Peyer's patch|tissue|DNase-seq|none=0.069(ref=0.577); spinal cord|tissue|Histone ChIP-seq|H3K36me3=0.067(ref=0.671); upper lobe of left lung|tissue|DNase-seq|none=0.064(ref=0.585); Peyer's patch|tissue|DNase-seq|none=0.062(ref=0.614); blood|tissue|RNA-seq|nan=0.060(ref=0.524)
+**Top losses:** mesodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=-0.177(ref=0.796); HepG2|cell line|Histone ChIP-seq|H3K4me1=-0.154(ref=0.782); HUES6|cell line|Histone ChIP-seq|H3K9me3=-0.144(ref=0.753); endocrine pancreas|tissue|Histone ChIP-seq|H3K4me1=-0.144(ref=0.782); endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me3=-0.141(ref=0.783); endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K9me3=-0.135(ref=0.831); PC-3|cell line|Histone ChIP-seq|H3K4me1=-0.135(ref=0.861); HeLa-S3|cell line|Histone ChIP-seq|H3K4me1=-0.135(ref=0.826); ACC112|cell line|Histone ChIP-seq|H3K4me1=-0.134(ref=0.900); KOPT-K1|cell line|Histone ChIP-seq|H3K4me1=-0.133(ref=0.766)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.9; LogProb_Ref=-1.7; EMB_cos=0.027; KL_max=3.419; KL_mean=0.313
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.9372
+- Embedding cosine distance: 0.0274
+- Embedding L2 distance: 2.2929
+- KL divergence (max): 3.4191
+- KL divergence (mean): 0.3134
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

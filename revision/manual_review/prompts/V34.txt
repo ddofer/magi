@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This variant is associated with the following publications: (PMID: 20626912)
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=0.045(ref=0.567); intron=-0.031(ref=0.745); polyA_signal=-0.027(ref=0.109); always_on_exon=0.025(ref=0.419); protein_coding_gene=0.020(ref=0.717); enhancer_Tissue_specific=0.020(ref=0.627); stop_codon=-0.018(ref=0.101); splice_acceptor=-0.017(ref=0.198); exon=0.013(ref=0.884); 5UTR+=0.011(ref=0.272)
+**Top gains (positive delta):** ORF=0.045(ref=0.567); always_on_exon=0.025(ref=0.419); protein_coding_gene=0.020(ref=0.717); enhancer_Tissue_specific=0.020(ref=0.627); exon=0.013(ref=0.884); 5UTR+=0.011(ref=0.272)
+**Top losses (negative delta):** intron=-0.031(ref=0.745); polyA_signal=-0.027(ref=0.109); stop_codon=-0.018(ref=0.101); splice_acceptor=-0.017(ref=0.198)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** Prostate Epithelial Cells,|primary cell|CAGE|none=0.124(ref=0.654); small intestine, fetal,|tissue|CAGE|none=0.105(ref=0.661); Small Airway Epithelial Cells,|primary cell|CAGE|none=0.104(ref=0.613); Natural Killer Cells,|primary cell|CAGE|none=0.103(ref=0.643); CD8+ T Cells,|primary cell|CAGE|none=0.100(ref=0.643); squamous cell carcinoma cell line|cell line|CAGE|none=0.089(ref=0.586); CD4+ T Cells,|primary cell|CAGE|none=0.087(ref=0.616); CD19+ B Cells,|primary cell|CAGE|none=0.087(ref=0.545); cerebellum, adult, pool1|tissue|CAGE|none=0.081(ref=0.563); Mast cell,|primary cell|CAGE|none=0.080(ref=0.547)
+**Top gains:** Prostate Epithelial Cells,|primary cell|CAGE|none=0.124(ref=0.654); small intestine, fetal,|tissue|CAGE|none=0.105(ref=0.661); Small Airway Epithelial Cells,|primary cell|CAGE|none=0.104(ref=0.613); Natural Killer Cells,|primary cell|CAGE|none=0.103(ref=0.643); CD8+ T Cells,|primary cell|CAGE|none=0.100(ref=0.643); squamous cell carcinoma cell line|cell line|CAGE|none=0.089(ref=0.586); CD4+ T Cells,|primary cell|CAGE|none=0.087(ref=0.616); CD19+ B Cells,|primary cell|CAGE|none=0.087(ref=0.545); cerebellum, adult, pool1|tissue|CAGE|none=0.081(ref=0.563); Mast cell,|primary cell|CAGE|none=0.080(ref=0.547)
+**Top losses:** heart|tissue|Histone ChIP-seq|H3K9me3=-0.032(ref=0.745); mucosa of rectum|tissue|Histone ChIP-seq|H3K27ac=-0.031(ref=0.660); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K36me3=-0.031(ref=0.608); sigmoid colon|tissue|Histone ChIP-seq|H3K27ac=-0.028(ref=0.795); kidney|tissue|Histone ChIP-seq|H3K4me3=-0.028(ref=0.757); mucosa of rectum|tissue|Histone ChIP-seq|H3K27ac=-0.026(ref=0.738); hepatocyte|primary cell|DNase-seq|none=-0.024(ref=0.890); kidney|tissue|Histone ChIP-seq|H3K9me3=-0.024(ref=0.729); lung|tissue|Histone ChIP-seq|H3K4me3=-0.024(ref=0.700); kidney|tissue|Histone ChIP-seq|H3K4me1=-0.024(ref=0.841)
+
+### MLM Sequence Context
+LLR=-2.362; MLM_Delta=-0.295; MLM_Prior=0.326; LogProb_Delta=-0.8; LogProb_Ref=0.2
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

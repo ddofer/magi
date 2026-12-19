@@ -1,0 +1,1 @@
+[{"review_id": "V33", "concordance": "PARTIAL", "signal_category": "WEAK", "reason": "BED shows only modest ORF/exon probability loss (-0.29/-0.12) consistent with the frameshift/PTC rationale, but MLM/EMB signals are near-absent (cosine dist 0.01, KL~0), so overall support is weak-to-partial rather than strong."}]

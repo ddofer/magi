@@ -1,0 +1,40 @@
+mechanism,tier,applies_to,primary_conditions_OR,secondary_conditions_AND,description
+SPLICE_SITE_DESTROYED,0,both,D_BED_splice_donor <= -0.2 OR D_BED_splice_acceptor <= -0.2,(none),Loss of canonical splice donor or acceptor site
+START_LOSS,0,both,D_BED_start_codon <= -0.15,(none),Loss of translation initiation codon
+STOP_CODON_DISRUPTION,0,both,D_BED_stop_codon <= -0.2,(none),Disruption of stop codon causing read-through
+CODING_LOSS,1,both,D_BED_exon <= -0.15,D_BED_ORF <= -0.1,Loss of coding exon identity with ORF disruption
+CONSTITUTIVE_EXON_LOSS,1,both,D_BED_always_on_exon <= -0.2,(none),Loss of constitutively included exon
+CRYPTIC_EXON_INCLUSION,1,both,D_BED_skipped_exon >= 0.2,D_BED_exon >= 0.1,Inclusion of cryptic/normally-skipped exon into transcript
+CRYPTIC_SPLICE_GAIN,1,both,D_BED_splice_donor >= 0.2 OR D_BED_splice_acceptor >= 0.2,(none),Creation of new cryptic splice site
+EXON_LOSS,1,both,D_BED_exon <= -0.2,(none),Loss of exon identity
+EXON_SKIPPING_INDUCED,1,both,D_BED_skipped_exon >= 0.15,D_BED_always_on_exon <= -0.1,Induction of exon skipping
+ORF_DISRUPTION,1,both,D_BED_ORF <= -0.2,(none),Disruption of open reading frame
+SPLICE_INDUCED_EXONIZATION,1,both,D_BED_exon >= 0.15,D_BED_intron <= -0.1,Intronic sequence included as coding exon via splice disruption
+SPLICE_INDUCED_INTRON_RETENTION,1,both,D_BED_intron >= 0.2,D_BED_splice_donor <= -0.1,Intron retention due to splice site weakening
+CTCF_BOUNDARY_DISRUPTION,2,both,D_BED_CTCF-bound <= -0.15,(none),Disruption of CTCF binding / chromatin boundary element
+ENHANCER_DESTRUCTION,2,both,D_BED_enhancer_Tissue_specific <= -0.2 OR D_BED_enhancer_Tissue_invariant <= -0.2,(none),Destruction of enhancer element
+POLYA_SIGNAL_LOSS,2,both,D_BED_polyA_signal <= -0.15,(none),Loss of polyadenylation signal
+PROMOTER_DESTRUCTION,2,both,D_BED_promoter_Tissue_specific <= -0.2 OR D_BED_promoter_Tissue_invariant <= -0.2,(none),Destruction of promoter element
+REGULATORY_GAIN,2,both,D_BED_enhancer_Tissue_specific >= 0.2 OR D_BED_promoter_Tissue_specific >= 0.2 OR D_BED_enhancer_Tissue_invariant >= 0.2 OR D_BED_promoter_Tissue_invariant >= 0.2,(none),Gain of regulatory element (potential ectopic expression)
+START_LOSS_WITH_ORF_DISRUPTION,2,both,D_BED_start_codon <= -0.1,D_BED_ORF <= -0.1,Start codon loss with downstream ORF disruption
+START_LOSS_WITH_UTR_EXTENSION,2,both,D_BED_start_codon <= -0.1,D_BED_5UTR+ >= 0.1,Start codon loss with consequent 5'UTR extension
+UTR3_DISRUPTION,2,both,D_BED_3UTR+ <= -0.15 OR D_BED_3UTR- >= 0.15,(none),Disruption of 3' UTR structure or regulation
+UTR5_DISRUPTION,2,both,D_BED_5UTR+ <= -0.15 OR D_BED_5UTR- >= 0.15,(none),Disruption of 5' UTR structure or regulation
+ABERRANT_EXON_INCLUSION,3,both,D_BED_always_on_exon >= 0.2,D_BED_intron <= -0.1,Aberrant inclusion of intronic sequence as constitutive exon
+CRYPTIC_ORF_GAIN,3,both,D_BED_ORF >= 0.2,(none),Creation of cryptic open reading frame
+CRYPTIC_ORF_GAIN_WITH_INTRON_LOSS,3,both,D_BED_ORF >= 0.15,D_BED_intron <= -0.1,ORF gain with intron loss — likely splice-induced exonization
+GENE_ARCHITECTURE_DISRUPTION,3,both,D_BED_protein_coding_gene <= -0.2,(none),Disruption of overall gene architecture
+INTRON_RETENTION,3,both,D_BED_intron >= 0.2,D_BED_exon <= -0.1,Retention of intron in mature transcript
+LNCRNA_DISRUPTION,3,both,D_BED_lncRNA <= -0.2,(none),Disruption of lncRNA
+RECIPROCAL_EXON_GAIN_INTRON_LOSS,3,both,D_BED_exon >= 0.15,D_BED_intron <= -0.15,Exon gain with reciprocal intron loss (exonization)
+RECIPROCAL_EXON_LOSS_INTRON_GAIN,3,both,D_BED_exon <= -0.15,D_BED_intron >= 0.15,Exon loss with reciprocal intron gain (intronization)
+EXON_CHANGE,4,both,D_BED_exon |x| >= 0.08 OR D_BED_always_on_exon |x| >= 0.08 OR D_BED_skipped_exon |x| >= 0.08,(none),Detectable change in exon identity
+GENE_CHANGE,4,both,D_BED_protein_coding_gene |x| >= 0.08 OR D_BED_lncRNA |x| >= 0.08,(none),Detectable change in gene-level signal
+INTRON_CHANGE,4,both,D_BED_intron |x| >= 0.08,(none),Detectable change in intron signal
+ORF_CHANGE,4,both,D_BED_ORF |x| >= 0.08,(none),Detectable change in ORF
+REGULATORY_CHANGE,4,both,D_BED_enhancer_Tissue_specific |x| >= 0.08 OR D_BED_promoter_Tissue_specific |x| >= 0.08 OR D_BED_enhancer_Tissue_invariant |x| >= 0.08 OR D_BED_promoter_Tissue_invariant |x| >= 0.08,(none),Detectable change in regulatory element
+SPLICE_CHANGE,4,both,D_BED_splice_donor |x| >= 0.08 OR D_BED_splice_acceptor |x| >= 0.08,(none),Detectable change in splice site signal
+UTR_CHANGE,4,both,D_BED_5UTR+ |x| >= 0.08 OR D_BED_5UTR- |x| >= 0.08 OR D_BED_3UTR+ |x| >= 0.08 OR D_BED_3UTR- |x| >= 0.08,(none),Detectable change in UTR signal
+SEQUENCE_CONSTRAINED,5,SNV,LLR <= -1.0,MLM_Prior >= 0.3,Position under sequence constraint — MLM confident in REF and strongly prefers it over ALT
+EMBEDDING_DISRUPTED,5,indel,EMB_cosine_dist >= 0.15,(none),Embedding-space disruption — MLM internal representation substantially altered by variant
+SEQUENCE_CONSTRAINED,5,indel,MLM_logprob_delta <= -1.0 OR MLM_KL_max >= 2.0,(none),Sequence under constraint — MLM probability or distributional disruption detected

@@ -1,0 +1,1 @@
+[{"review_id": "V81", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar calls this benign with intact protein function, and NT shows negligible BED/BW deltas (all <0.09, ORF essentially unchanged at -0.013 from ref=0.906) with only a mild LLR of -2.06, consistent with no functional disruption."}]

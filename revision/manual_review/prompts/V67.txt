@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: Absent from controls (or at low frequency) in gnomAD database (PM2_Moderate), Missense variant in a gene with a low rate of benign missense variation (PP2_Supporting), Multiple lines of computational evidence support a deleterious effect (PP3_Supporting), Patient’s phenotype or family history highly specific for the disease (PP4_Moderate)
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=0.057(ref=0.325); start_codon=0.047(ref=0.355); polyA_signal=0.035(ref=0.027); skipped_exon=0.028(ref=0.265); splice_acceptor=0.018(ref=0.098); promoter_Tissue_specific=0.017(ref=0.193); ORF=-0.015(ref=0.681); stop_codon=0.014(ref=0.114); 3UTR-=0.013(ref=0.206); 5UTR-=-0.011(ref=0.524)
+**Top gains (positive delta):** intron=0.057(ref=0.325); start_codon=0.047(ref=0.355); polyA_signal=0.035(ref=0.027); skipped_exon=0.028(ref=0.265); splice_acceptor=0.018(ref=0.098); promoter_Tissue_specific=0.017(ref=0.193); stop_codon=0.014(ref=0.114); 3UTR-=0.013(ref=0.206)
+**Top losses (negative delta):** ORF=-0.015(ref=0.681); 5UTR-=-0.011(ref=0.524)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** tridermal teratoma cell line|cell line|CAGE|none=0.133(ref=0.706); malignant trichilemmal cyst cell line|cell line|CAGE|none=0.102(ref=0.807); mesodermal tumor cell line|cell line|CAGE|none=0.097(ref=0.711); acute myeloid leukemia (FAB M6) cell line|cell line|CAGE|none=0.096(ref=0.760); granulocyte macrophage progenitor,|primary cell|CAGE|none=0.088(ref=0.658); chronic myelogenous leukemia cell line|cell line|CAGE|none=0.087(ref=0.724); bone marrow stromal cell line|cell line|CAGE|none=0.076(ref=0.798); osteosarcoma cell line|cell line|CAGE|none=0.074(ref=0.828); chondrosarcoma cell line|cell line|CAGE|none=0.074(ref=0.854); acute myeloid leukemia (FAB M5) cell line|cell line|CAGE|none=0.065(ref=0.779)
+**Top gains:** tridermal teratoma cell line|cell line|CAGE|none=0.133(ref=0.706); malignant trichilemmal cyst cell line|cell line|CAGE|none=0.102(ref=0.807); mesodermal tumor cell line|cell line|CAGE|none=0.097(ref=0.711); acute myeloid leukemia (FAB M6) cell line|cell line|CAGE|none=0.096(ref=0.760); granulocyte macrophage progenitor,|primary cell|CAGE|none=0.088(ref=0.658); chronic myelogenous leukemia cell line|cell line|CAGE|none=0.087(ref=0.724); bone marrow stromal cell line|cell line|CAGE|none=0.076(ref=0.798); osteosarcoma cell line|cell line|CAGE|none=0.074(ref=0.828); chondrosarcoma cell line|cell line|CAGE|none=0.074(ref=0.854); acute myeloid leukemia (FAB M5) cell line|cell line|CAGE|none=0.065(ref=0.779)
+**Top losses:** stomach|tissue|Histone ChIP-seq|H3K36me3=-0.059(ref=0.873); aorta|tissue|Histone ChIP-seq|H3K36me3=-0.050(ref=0.868); pancreas|tissue|Histone ChIP-seq|H3K36me3=-0.048(ref=0.818); Esophageal Epithelial Cells,|primary cell|CAGE|none=-0.045(ref=0.810); mesenchymal stem cell|in vitro differentiated cells|Histone ChIP-seq|H3K27ac=-0.045(ref=0.807); stomach|tissue|Histone ChIP-seq|H3K36me3=-0.041(ref=0.686); skeletal muscle myoblast|primary cell|Histone ChIP-seq|H3K27ac=-0.040(ref=0.878); aorta|tissue|Histone ChIP-seq|H3K4me1=-0.039(ref=0.792); thymus|tissue|Histone ChIP-seq|H3K27ac=-0.039(ref=0.734); spleen|tissue|Histone ChIP-seq|H3K4me1=-0.039(ref=0.665)
+
+### MLM Sequence Context
+LLR=1.007; MLM_Delta=0.016; MLM_Prior=0.009; LogProb_Delta=1.8; LogProb_Ref=-2.3
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

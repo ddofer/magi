@@ -1,0 +1,11 @@
+dataset,assay,False,True
+catlas,ATAC-seq,222,0
+encode_v3,DNase-seq,0,573
+encode_v3,Histone ChIP-seq,292,1667
+encode_v3,TF ChIP-seq,1674,0
+encode_v3,polyA plus RNA-seq,559,0
+encode_v3,total RNA-seq,844,0
+fantom5,CAGE,0,1276
+geo,ATAC-seq,10,0
+geo,TF ChIP-seq,159,0
+gtex,RNA-seq,0,86

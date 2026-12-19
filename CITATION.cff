@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use MAGI, please cite the paper below."
+title: "MAGI: Mechanistic Consequences of Genetic Variants via Genomic Foundation Models"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/ddofer/magi"
+authors:
+  - family-names: Ofer
+    given-names: Dan
+    affiliation: "The Hebrew University of Jerusalem"
+  - family-names: Zok
+    given-names: Stav
+    affiliation: "The Hebrew University of Jerusalem"
+  - family-names: Linial
+    given-names: Michal
+    affiliation: "The Hebrew University of Jerusalem"
+    orcid: "https://orcid.org/0000-0002-9357-4526"
+preferred-citation:
+  type: article
+  title: "MAGI: Mechanistic Consequences of Genetic Variants via Genomic Foundation Models"
+  authors:
+    - family-names: Ofer
+      given-names: Dan
+    - family-names: Zok
+      given-names: Stav
+    - family-names: Linial
+      given-names: Michal
+  journal: bioRxiv
+  year: 2026
+  doi: "10.64898/2026.05.31.729117"
+  url: "https://www.biorxiv.org/content/10.64898/2026.05.31.729117v1"

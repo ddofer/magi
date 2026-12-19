@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: Criteria applied: PS4_MOD,PM1,PM2,PM5,PP2,PP3,PP4 | This sequence change replaces arginine, which is basic and polar, with tryptophan, which is neutral and slightly polar, at codon 400 of the IRF6 protein (p.Arg400Trp). This variant is not present in population databases (gnomAD no frequency). This missense change has been observed in individuals with Van der Woude syndrome (PMID: 16160700, 16211254, 19282774, 20184620, 21045959). It has also been observed to segregate with disease in related individuals. ClinVar contains an entry for this variant (Variation ID: 3419). Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt IRF6 protein function with a positive predictive value of 80%. For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=0.059(ref=0.389); stop_codon=0.031(ref=0.097); polyA_signal=0.018(ref=0.051); always_on_exon=-0.016(ref=0.343); start_codon=0.013(ref=0.112); 3UTR-=0.012(ref=0.317); ORF=-0.008(ref=0.838); splice_acceptor=0.006(ref=0.034); splice_donor=-0.006(ref=0.071); 5UTR-=0.005(ref=0.152)
+**Top gains (positive delta):** intron=0.059(ref=0.389); stop_codon=0.031(ref=0.097); polyA_signal=0.018(ref=0.051); start_codon=0.013(ref=0.112); 3UTR-=0.012(ref=0.317)
+**Top losses (negative delta):** always_on_exon=-0.016(ref=0.343)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** lung, right lower lobe, adult,|tissue|CAGE|none=-0.329(ref=0.919); squamous cell carcinoma cell line|cell line|CAGE|none=-0.304(ref=0.921); endometrioid adenocarcinoma cell line|cell line|CAGE|none=-0.288(ref=0.944); serous adenocarcinoma cell line|cell line|CAGE|none=-0.288(ref=0.931); Prostate Epithelial Cells (polarized),|primary cell|CAGE|none=-0.284(ref=0.827); Gingival epithelial cells,  (GEA14)|primary cell|CAGE|none=-0.283(ref=0.903); Tracheal Epithelial Cells,|primary cell|CAGE|none=-0.283(ref=0.871); cervical cancer cell line|cell line|CAGE|none=-0.278(ref=0.901); oral squamous cell carcinoma cell line|cell line|CAGE|none=-0.278(ref=0.862); gastric adenocarcinoma cell line|cell line|CAGE|none=-0.274(ref=0.819)
+**Top gains:** subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K36me3=0.045(ref=0.704); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me1=0.032(ref=0.679); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me1=0.032(ref=0.766); umbilical cord|tissue|DNase-seq|none=0.031(ref=0.673); 22Rv1|cell line|Histone ChIP-seq|H3K27ac=0.028(ref=0.884); cardiac fibroblast|primary cell|DNase-seq|none=0.027(ref=0.572); 22Rv1|cell line|Histone ChIP-seq|H3K27ac=0.026(ref=0.903); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K4me3=0.024(ref=0.744); GM12878|cell line|Histone ChIP-seq|H3K4me1=0.023(ref=0.775); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me3=0.022(ref=0.635)
+**Top losses:** lung, right lower lobe, adult,|tissue|CAGE|none=-0.329(ref=0.919); squamous cell carcinoma cell line|cell line|CAGE|none=-0.304(ref=0.921); endometrioid adenocarcinoma cell line|cell line|CAGE|none=-0.288(ref=0.944); serous adenocarcinoma cell line|cell line|CAGE|none=-0.288(ref=0.931); Prostate Epithelial Cells (polarized),|primary cell|CAGE|none=-0.284(ref=0.827); Gingival epithelial cells,  (GEA14)|primary cell|CAGE|none=-0.283(ref=0.903); Tracheal Epithelial Cells,|primary cell|CAGE|none=-0.283(ref=0.871); cervical cancer cell line|cell line|CAGE|none=-0.278(ref=0.901); oral squamous cell carcinoma cell line|cell line|CAGE|none=-0.278(ref=0.862); gastric adenocarcinoma cell line|cell line|CAGE|none=-0.274(ref=0.819)
+
+### MLM Sequence Context
+LLR=-0.625; MLM_Delta=-0.098; MLM_Prior=0.211; LogProb_Delta=0.5; LogProb_Ref=-0.1
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

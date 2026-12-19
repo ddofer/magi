@@ -1,0 +1,25 @@
+cohort,score,AUC,CI95,n,orientation
+"all 40,976 SNVs",MAGI impact score (Global_z_sum_log),0.647,"[0.641, 0.652]",40976,higher=pathogenic
+"all 40,976 SNVs",MAGI BED-only sum log|z|,0.573,"[0.568, 0.580]",40976,higher=pathogenic
+"all 40,976 SNVs",MAGI BigWig-only sum log|z|,0.647,"[0.641, 0.652]",40976,higher=pathogenic
+"all 40,976 SNVs",NTv3 -LLR (MAGI sequence branch),0.515,"[0.508, 0.520]",40976,higher=pathogenic
+"all 40,976 SNVs",CADD (PHRED),0.966,"[0.964, 0.967]",40976,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs",phyloP-100v,0.927,"[0.925, 0.929]",40973,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs",phyloP-241m,0.912,"[0.910, 0.915]",40950,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs",phastCons-100v,0.883,"[0.880, 0.885]",40973,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs",GPN-MSA (-LLR),0.97,"[0.969, 0.972]",40976,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs",ESM-1b (-LLR),0.944,"[0.942, 0.946]",36695,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs","NT v2 (-LLR, SongLab)",0.601,"[0.596, 0.607]",40970,SongLab sign convention flipped (higher=pathogenic)
+"all 40,976 SNVs",HyenaDNA (-LLR),0.497,"[0.492, 0.503]",40976,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",MAGI impact score (Global_z_sum_log),0.592,"[0.579, 0.603]",9786,higher=pathogenic
+"9,786 judged SNVs",MAGI BED-only sum log|z|,0.575,"[0.561, 0.585]",9786,higher=pathogenic
+"9,786 judged SNVs",MAGI BigWig-only sum log|z|,0.591,"[0.579, 0.603]",9786,higher=pathogenic
+"9,786 judged SNVs",NTv3 -LLR (MAGI sequence branch),0.497,"[0.485, 0.508]",9786,higher=pathogenic
+"9,786 judged SNVs",CADD (PHRED),0.96,"[0.956, 0.964]",9786,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",phyloP-100v,0.9,"[0.893, 0.906]",9786,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",phyloP-241m,0.889,"[0.882, 0.897]",9786,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",phastCons-100v,0.833,"[0.824, 0.844]",9786,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",GPN-MSA (-LLR),0.951,"[0.947, 0.956]",9786,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",ESM-1b (-LLR),0.95,"[0.945, 0.954]",9167,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs","NT v2 (-LLR, SongLab)",0.566,"[0.555, 0.576]",9786,SongLab sign convention flipped (higher=pathogenic)
+"9,786 judged SNVs",HyenaDNA (-LLR),0.437,"[0.424, 0.447]",9786,SongLab sign convention flipped (higher=pathogenic)

@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This sequence change creates a premature translational stop signal (p.Gln299Asnfs*37) in the USH2A gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in USH2A are known to be pathogenic (PMID: 10729113, 10909849, 20507924, 25649381). This variant is present in population databases (no rsID available, gnomAD 0.007%). This premature translational stop signal has been observed in individual(s) with USH2A-related conditions (PMID: 28041643, 28894305). ClinVar contains an entry for this variant (Variation ID: 438031). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.028(ref=0.316); splice_donor=0.016(ref=0.118); stop_codon=-0.012(ref=0.103); intron=-0.010(ref=0.226); enhancer_Tissue_invariant=-0.009(ref=0.060); promoter_Tissue_specific=-0.009(ref=0.083); exon=0.008(ref=0.845); ORF=0.008(ref=0.798); always_on_exon=0.007(ref=0.703); 5UTR+=0.006(ref=0.057)
+**Top gains (positive delta):** splice_donor=0.016(ref=0.118)
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.028(ref=0.316); stop_codon=-0.012(ref=0.103); intron=-0.010(ref=0.226)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** epithelial cell of prostate|primary cell|Histone ChIP-seq|H3K27ac=-0.143(ref=0.894); RWPE2|cell line|Histone ChIP-seq|H3K27ac=-0.105(ref=0.911); heart|tissue|Histone ChIP-seq|H3K4me1=0.099(ref=0.731); heart|tissue|Histone ChIP-seq|H3K4me1=0.093(ref=0.746); heart|tissue|DNase-seq|none=0.079(ref=0.740); RWPE1|cell line|Histone ChIP-seq|H3K27ac=-0.078(ref=0.897); keratinocyte|primary cell|Histone ChIP-seq|H3K27ac=-0.077(ref=0.944); heart|tissue|DNase-seq|none=0.072(ref=0.653); heart|tissue|DNase-seq|none=0.072(ref=0.655); heart|tissue|DNase-seq|none=0.072(ref=0.687)
+**Top gains:** heart|tissue|Histone ChIP-seq|H3K4me1=0.099(ref=0.731); heart|tissue|Histone ChIP-seq|H3K4me1=0.093(ref=0.746); heart|tissue|DNase-seq|none=0.079(ref=0.740); heart|tissue|DNase-seq|none=0.072(ref=0.653); heart|tissue|DNase-seq|none=0.072(ref=0.655); heart|tissue|DNase-seq|none=0.072(ref=0.687); heart|tissue|DNase-seq|none=0.071(ref=0.662); heart|tissue|DNase-seq|none=0.070(ref=0.653); heart|tissue|DNase-seq|none=0.068(ref=0.678); heart|tissue|DNase-seq|none=0.065(ref=0.717)
+**Top losses:** epithelial cell of prostate|primary cell|Histone ChIP-seq|H3K27ac=-0.143(ref=0.894); RWPE2|cell line|Histone ChIP-seq|H3K27ac=-0.105(ref=0.911); RWPE1|cell line|Histone ChIP-seq|H3K27ac=-0.078(ref=0.897); keratinocyte|primary cell|Histone ChIP-seq|H3K27ac=-0.077(ref=0.944); PC-3|cell line|Histone ChIP-seq|H3K27ac=-0.069(ref=0.887); foreskin keratinocyte|primary cell|DNase-seq|none=-0.052(ref=0.858); mammary epithelial cell|primary cell|Histone ChIP-seq|H3K27ac=-0.049(ref=0.940); foreskin keratinocyte|primary cell|DNase-seq|none=-0.049(ref=0.841); ACC112|cell line|Histone ChIP-seq|H3K27ac=-0.049(ref=0.784); osteoblast|primary cell|Histone ChIP-seq|H3K4me1=-0.046(ref=0.815)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.1; LogProb_Ref=0.6; EMB_cos=0.001; KL_max=0.002; KL_mean=0.001
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.1026
+- Embedding cosine distance: 0.0009
+- Embedding L2 distance: -0.6551
+- KL divergence (max): 0.0019
+- KL divergence (mean): 0.0013
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

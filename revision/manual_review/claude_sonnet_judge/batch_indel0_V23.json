@@ -1,0 +1,1 @@
+[{"review_id": "V23", "concordance": "PARTIAL", "signal_category": "WEAK", "reason": "ORF/exon BED probabilities drop modestly (~0.12-0.13 from high baselines) in the direction consistent with a truncated protein, but EMB_cosine_dist is near-zero (0.008) and KL divergence is only moderate, so signal magnitude is weaker than expected for the severe truncation rationale."}]

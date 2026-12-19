@@ -1,0 +1,29 @@
+**Variant Type:** Indel
+**Variant Size:** -10
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Frameshift variant predicted to result in protein truncation or nonsense mediated decay in a gene for which loss of function is a known mechanism of disease; Not observed at significant frequency in large population cohorts (gnomAD); Truncating variants in this gene are considered pathogenic by a well-established clinical consortium and/or database; Also known as 8402_8413del12insTT; This variant is associated with the following publications: (PMID: 29884136, 20232139, 22426013, 29446198, 30927264) | Variant allele predicted to encode a truncated non-functional protein. | Variant summary: BRCA2 c.8174_8185delinsTT (p.Trp2725PhefsX5) results in a premature termination codon, predicted to cause a truncation of the encoded protein or absence of the protein due to nonsense mediated decay, which are commonly known mechanisms for disease. Truncations downstream of this position have been classified as pathogenic by our laboratory. The variant was absent in 31394 control chromosomes (gnomAD). c.8174_8185delinsTT has been reported in the literature in individuals affected with breast cancer and/or ovarian cancer (Diez_2010, Rebbeck_2018, Pajares_2018, Feliubadalo_2019). In addition, in one Spanish family, the variant co-segregated with breast cancer (Diez_2010). These data indicate that the variant is likely to be associated with disease. To our knowledge, no experimental evidence demonstrating an impact on protein function has been reported. Five ClinVar submitters, including ... [truncated]
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.293(ref=0.916); 5UTR+=0.204(ref=0.137); always_on_exon=-0.166(ref=0.758); exon=-0.145(ref=0.830); intron=0.127(ref=0.282); protein_coding_gene=-0.113(ref=0.906); 3UTR+=0.099(ref=0.073); splice_acceptor=0.071(ref=0.082); splice_donor=0.067(ref=0.114); stop_codon=0.065(ref=0.087)
+**Top gains (positive delta):** 5UTR+=0.204(ref=0.137); intron=0.127(ref=0.282); 3UTR+=0.099(ref=0.073); splice_acceptor=0.071(ref=0.082); splice_donor=0.067(ref=0.114); stop_codon=0.065(ref=0.087); lncRNA=0.042(ref=0.147); 5UTR-=0.036(ref=0.016); polyA_signal=0.032(ref=0.041); start_codon=0.030(ref=0.069)
+**Top losses (negative delta):** ORF=-0.293(ref=0.916); always_on_exon=-0.166(ref=0.758); exon=-0.145(ref=0.830); protein_coding_gene=-0.113(ref=0.906); enhancer_Tissue_specific=-0.037(ref=0.081); skipped_exon=-0.016(ref=0.155); CTCF-bound=-0.014(ref=0.070)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.226(ref=0.913); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.202(ref=0.937); neutrophil|primary cell|Histone ChIP-seq|H3K4me1=-0.146(ref=0.910); choriocarcinoma cell line|cell line|CAGE|none=0.111(ref=0.736); prostate cancer cell line|cell line|CAGE|none=0.110(ref=0.734); bronchioalveolar carcinoma cell line|cell line|CAGE|none=0.107(ref=0.750); serous cystadenocarcinoma cell line|cell line|CAGE|none=0.107(ref=0.665); papillary adenocarcinoma cell line|cell line|CAGE|none=0.102(ref=0.704); Burkitt's lymphoma cell line|cell line|CAGE|none=0.102(ref=0.742); H1|cell line|Histone ChIP-seq|H3K4me1=-0.101(ref=0.869)
+**Top gains:** choriocarcinoma cell line|cell line|CAGE|none=0.111(ref=0.736); prostate cancer cell line|cell line|CAGE|none=0.110(ref=0.734); bronchioalveolar carcinoma cell line|cell line|CAGE|none=0.107(ref=0.750); serous cystadenocarcinoma cell line|cell line|CAGE|none=0.107(ref=0.665); papillary adenocarcinoma cell line|cell line|CAGE|none=0.102(ref=0.704); Burkitt's lymphoma cell line|cell line|CAGE|none=0.102(ref=0.742); endometrial stromal sarcoma cell line|cell line|CAGE|none=0.098(ref=0.726); mixed mullerian tumor cell line|cell line|CAGE|none=0.095(ref=0.778); transitional-cell carcinoma cell line|cell line|CAGE|none=0.094(ref=0.770); splenic lymphoma with villous lymphocytes cell line|cell line|CAGE|none=0.094(ref=0.687)
+**Top losses:** CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.226(ref=0.913); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.202(ref=0.937); neutrophil|primary cell|Histone ChIP-seq|H3K4me1=-0.146(ref=0.910); H1|cell line|Histone ChIP-seq|H3K4me1=-0.101(ref=0.869); mononuclear cell|primary cell|Histone ChIP-seq|H3K4me1=-0.101(ref=0.901); cervix_uteri|tissue|RNA-seq|nan=-0.086(ref=0.848); iPS-15b|cell line|Histone ChIP-seq|H3K4me1=-0.081(ref=0.754); trophoblast cell|in vitro differentiated cells|Histone ChIP-seq|H3K36me3=-0.081(ref=0.695); neutrophil|primary cell|Histone ChIP-seq|H3K4me1=-0.081(ref=0.872); stomach|tissue|RNA-seq|nan=-0.079(ref=0.886)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.4; LogProb_Ref=0.4; EMB_cos=0.014; KL_max=0.956; KL_mean=0.474
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.3667
+- Embedding cosine distance: 0.0142
+- Embedding L2 distance: 1.3084
+- KL divergence (max): 0.9558
+- KL divergence (mean): 0.4740
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

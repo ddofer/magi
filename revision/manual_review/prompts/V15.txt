@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: For these reasons, this variant has been classified as Pathogenic. Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt CD27 protein function. ClinVar contains an entry for this variant (Variation ID: 40890). This missense change has been observed in individuals with EBV-associated lymphoproliferation (PMID: 22801960, 30293248, 32603431, 32888943). It has also been observed to segregate with disease in related individuals. This variant is not present in population databases (gnomAD no frequency). This sequence change replaces cysteine, which is neutral and slightly polar, with tyrosine, which is neutral and polar, at codon 53 of the CD27 protein (p.Cys53Tyr).
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** start_codon=0.128(ref=0.389); 5UTR+=-0.057(ref=0.401); enhancer_Tissue_specific=0.037(ref=0.516); ORF=0.036(ref=0.754); 5UTR-=-0.023(ref=0.187); polyA_signal=0.023(ref=0.037); skipped_exon=-0.020(ref=0.292); stop_codon=0.017(ref=0.036); promoter_Tissue_specific=0.015(ref=0.401); protein_coding_gene=0.011(ref=0.711)
+**Top gains (positive delta):** start_codon=0.128(ref=0.389); enhancer_Tissue_specific=0.037(ref=0.516); ORF=0.036(ref=0.754); polyA_signal=0.023(ref=0.037); stop_codon=0.017(ref=0.036); promoter_Tissue_specific=0.015(ref=0.401); protein_coding_gene=0.011(ref=0.711)
+**Top losses (negative delta):** 5UTR+=-0.057(ref=0.401); 5UTR-=-0.023(ref=0.187); skipped_exon=-0.020(ref=0.292); splice_donor=-0.011(ref=0.042)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** epididymis, adult|tissue|CAGE|none=0.062(ref=0.639); small intestine, adult, pool1|tissue|CAGE|none=0.058(ref=0.600); testis, adult, pool1|tissue|CAGE|none=0.053(ref=0.643); thymus, adult, pool1|tissue|CAGE|none=-0.051(ref=0.622); Mast cell - stimulated,|primary cell|CAGE|none=0.051(ref=0.629); chronic lymphocytic leukemia (T-CLL) cell line|cell line|CAGE|none=0.049(ref=0.707); plasma cell leukemia cell line|cell line|CAGE|none=0.048(ref=0.589); appendix, adult|tissue|CAGE|none=0.044(ref=0.627); colon, adult, pool1|tissue|CAGE|none=0.042(ref=0.577); parotid gland, adult|tissue|CAGE|none=0.042(ref=0.597)
+**Top gains:** epididymis, adult|tissue|CAGE|none=0.062(ref=0.639); small intestine, adult, pool1|tissue|CAGE|none=0.058(ref=0.600); testis, adult, pool1|tissue|CAGE|none=0.053(ref=0.643); Mast cell - stimulated,|primary cell|CAGE|none=0.051(ref=0.629); chronic lymphocytic leukemia (T-CLL) cell line|cell line|CAGE|none=0.049(ref=0.707); plasma cell leukemia cell line|cell line|CAGE|none=0.048(ref=0.589); appendix, adult|tissue|CAGE|none=0.044(ref=0.627); colon, adult, pool1|tissue|CAGE|none=0.042(ref=0.577); parotid gland, adult|tissue|CAGE|none=0.042(ref=0.597); submaxillary gland, adult|tissue|CAGE|none=0.041(ref=0.657)
+**Top losses:** thymus, adult, pool1|tissue|CAGE|none=-0.051(ref=0.622); skin|tissue|RNA-seq|nan=-0.040(ref=0.667); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.039(ref=0.557); CD4+CD25+CD45RA+ naive regulatory T cells expanded,|primary cell|CAGE|none=-0.039(ref=0.579); CD4+CD25+CD45RA- memory regulatory T cells expanded,|primary cell|CAGE|none=-0.036(ref=0.574); CD4+CD25-CD45RA+ naive conventional T cells expanded,|primary cell|CAGE|none=-0.036(ref=0.568); CD4+CD25-CD45RA- memory conventional T cells expanded,|primary cell|CAGE|none=-0.035(ref=0.564); Karpas-422|cell line|Histone ChIP-seq|H3K27ac=-0.034(ref=0.909); thymus, fetal, pool1|tissue|CAGE|none=-0.034(ref=0.589); CD4+CD25-CD45RA+ naive conventional T cells,|primary cell|CAGE|none=-0.033(ref=0.561)
+
+### MLM Sequence Context
+LLR=-0.364; MLM_Delta=-0.077; MLM_Prior=0.251; LogProb_Delta=0.6; LogProb_Ref=0.1
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

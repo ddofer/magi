@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -16
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Note this variant was found in clinical genetic testing performed by one or more labs who may also submit to ClinVar. Thus any internal case data may overlap with the internal case data of other labs. The interpretation reviewed below is that of the Stanford Center for Inherited Cardiovascular Disease. GLA p.Val376ProfsX10 Given that this is a loss of function variant in a gene where loss of function variants are known to cause disease and the absence of this type of variant in the general population, we consider this variant likely pathogenic. The variant has not been reported with disease before. The variant is in the 7th and last exon. This mutation is expected to result in an abnormal, truncated protein product by replacing the last 54 amnio acids with 9 incorrect amino acids. There are 11 frameshift GLA vairants in ClinVar, all are listed as pathogenic but only one has multiple submitters. Of note, only one of these variants is more distal than this variant. However, multiple other frameshift mutations downstream of this position in the GLA gene have been reported in HGMD in association with Fabry disease (Stenson P et al., 2014). There are 23 nonsense GLA variants in ClinVar, all are listed as pathogenic, three have multiple submitters. The location of the V376PfsX10 variant, in the last exon of the gene, makes it unlikely to be subject to nonsense mediated decay; rather, it would produce a misfolded protein with a shortened polypeptide chain. Several truncation v... [truncated]
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.165(ref=0.472); always_on_exon=0.075(ref=0.213); 3UTR-=-0.060(ref=0.147); 5UTR-=0.037(ref=0.103); intron=-0.036(ref=0.900); skipped_exon=-0.031(ref=0.876); splice_donor=0.031(ref=0.120); splice_acceptor=0.028(ref=0.107); CTCF-bound=0.023(ref=0.077); stop_codon=0.023(ref=0.180)
+**Top gains (positive delta):** always_on_exon=0.075(ref=0.213); 5UTR-=0.037(ref=0.103); splice_donor=0.031(ref=0.120); splice_acceptor=0.028(ref=0.107); CTCF-bound=0.023(ref=0.077); stop_codon=0.023(ref=0.180); promoter_Tissue_invariant=0.017(ref=0.044); polyA_signal=0.016(ref=0.067); lncRNA=0.013(ref=0.141)
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.165(ref=0.472); 3UTR-=-0.060(ref=0.147); intron=-0.036(ref=0.900); skipped_exon=-0.031(ref=0.876); enhancer_Tissue_invariant=-0.023(ref=0.180)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** stromal cell of bone marrow|primary cell|DNase-seq|none=-0.255(ref=0.955); BJ|cell line|DNase-seq|none=-0.201(ref=0.961); GM23248|cell line|DNase-seq|none=-0.194(ref=0.992); AG10803|cell line|DNase-seq|none=-0.187(ref=0.878); fibroblast of skin of right biceps|primary cell|DNase-seq|none=-0.187(ref=0.932); fibroblast of skin of back|primary cell|DNase-seq|none=-0.186(ref=0.947); fibroblast of upper back skin|primary cell|DNase-seq|none=-0.179(ref=0.880); transverse colon|tissue|DNase-seq|none=-0.177(ref=0.998); fibroblast of skin of scalp|primary cell|DNase-seq|none=-0.174(ref=0.892); fibroblast of the aortic adventitia|primary cell|DNase-seq|none=-0.168(ref=0.966)
+**Top gains:** B cell|primary cell|DNase-seq|none=0.066(ref=0.636); B cell|primary cell|DNase-seq|none=0.066(ref=0.738); B cell|primary cell|DNase-seq|none=0.059(ref=0.696); breast epithelium|tissue|DNase-seq|none=0.049(ref=0.786); left kidney|tissue|DNase-seq|none=0.042(ref=0.731); gastrocnemius medialis|tissue|DNase-seq|none=0.041(ref=0.693); heart|tissue|DNase-seq|none=0.040(ref=0.836); right lung|tissue|DNase-seq|none=0.039(ref=0.815); left renal cortex interstitium|tissue|DNase-seq|none=0.037(ref=0.700); K562|cell line|Histone ChIP-seq|H3K27me3=0.036(ref=0.601)
+**Top losses:** stromal cell of bone marrow|primary cell|DNase-seq|none=-0.255(ref=0.955); BJ|cell line|DNase-seq|none=-0.201(ref=0.961); GM23248|cell line|DNase-seq|none=-0.194(ref=0.992); AG10803|cell line|DNase-seq|none=-0.187(ref=0.878); fibroblast of skin of right biceps|primary cell|DNase-seq|none=-0.187(ref=0.932); fibroblast of skin of back|primary cell|DNase-seq|none=-0.186(ref=0.947); fibroblast of upper back skin|primary cell|DNase-seq|none=-0.179(ref=0.880); transverse colon|tissue|DNase-seq|none=-0.177(ref=0.998); fibroblast of skin of scalp|primary cell|DNase-seq|none=-0.174(ref=0.892); fibroblast of the aortic adventitia|primary cell|DNase-seq|none=-0.168(ref=0.966)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.3; LogProb_Ref=0.4; EMB_cos=0.011; KL_max=0.487; KL_mean=0.263
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.2850
+- Embedding cosine distance: 0.0112
+- Embedding L2 distance: 0.1904
+- KL divergence (max): 0.4870
+- KL divergence (mean): 0.2632
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

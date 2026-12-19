@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: The inherited c.400T>A variant has previously been reported as de novo in an individual with prune belly syndrome, MMIHS, and megacystis [PMID:24676022]. The c.400T>A variant is absent in population databases (gnomAD v2.1.1 and v3.1.2, TOPMed Freeze 8, All of US), suggesting it is not a common benign variant in the populations represented in those databases. The c.400T>A variant is located in exon 5 of this 9-exon gene. In silico predictions are in favor of damaging effect for p.(Tyr134Asn) [(CADD v1.6 = 28.6, REVEL = 0.978)]; however, there are no functional studies to support or refute these predictions. The variant is reported in ClinVar [ClinVar ID:132805] as pathogenic in association with Visceral myopathy. Based on available evidence, this inherited c.400T>A, p.Tyr134Asn variant identified in ACTG2 is classified as Likely Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** always_on_exon=-0.034(ref=0.603); intron=-0.033(ref=0.299); polyA_signal=0.026(ref=0.088); protein_coding_gene=-0.018(ref=0.877); skipped_exon=0.017(ref=0.297); 3UTR+=-0.017(ref=0.131); 5UTR+=0.015(ref=0.332); splice_donor=-0.008(ref=0.106); exon=-0.007(ref=0.814); lncRNA=-0.007(ref=0.316)
+**Top gains (positive delta):** polyA_signal=0.026(ref=0.088); skipped_exon=0.017(ref=0.297); 5UTR+=0.015(ref=0.332)
+**Top losses (negative delta):** always_on_exon=-0.034(ref=0.603); intron=-0.033(ref=0.299); protein_coding_gene=-0.018(ref=0.877); 3UTR+=-0.017(ref=0.131)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** neuroectodermal tumor cell line|cell line|CAGE|none=0.179(ref=0.614); eye, fetal,|tissue|CAGE|none=-0.172(ref=0.746); skeletal muscle, fetal,|tissue|CAGE|none=0.162(ref=0.713); diaphragm, fetal,|tissue|CAGE|none=0.161(ref=0.729); aorta, adult, pool1|tissue|CAGE|none=0.152(ref=0.690); lung, right lower lobe, adult,|tissue|CAGE|none=0.151(ref=0.642); occipital lobe, adult,|tissue|CAGE|none=0.140(ref=0.641); left ventricle, adult,|tissue|CAGE|none=0.139(ref=0.579); left atrium, adult,|tissue|CAGE|none=0.136(ref=0.635); uterus, fetal,|tissue|CAGE|none=0.135(ref=0.667)
+**Top gains:** neuroectodermal tumor cell line|cell line|CAGE|none=0.179(ref=0.614); skeletal muscle, fetal,|tissue|CAGE|none=0.162(ref=0.713); diaphragm, fetal,|tissue|CAGE|none=0.161(ref=0.729); aorta, adult, pool1|tissue|CAGE|none=0.152(ref=0.690); lung, right lower lobe, adult,|tissue|CAGE|none=0.151(ref=0.642); occipital lobe, adult,|tissue|CAGE|none=0.140(ref=0.641); left ventricle, adult,|tissue|CAGE|none=0.139(ref=0.579); left atrium, adult,|tissue|CAGE|none=0.136(ref=0.635); uterus, fetal,|tissue|CAGE|none=0.135(ref=0.667); heart, adult, pool1|tissue|CAGE|none=0.133(ref=0.581)
+**Top losses:** eye, fetal,|tissue|CAGE|none=-0.172(ref=0.746); retina, adult, pool1|tissue|CAGE|none=-0.113(ref=0.641); tongue, fetal,|tissue|CAGE|none=-0.106(ref=0.663); throat, fetal,|tissue|CAGE|none=-0.100(ref=0.643); epididymis, adult|tissue|CAGE|none=-0.093(ref=0.631); trachea, fetal,|tissue|CAGE|none=-0.089(ref=0.622); testis, adult, pool1|tissue|CAGE|none=-0.082(ref=0.602); trachea, adult, pool1|tissue|CAGE|none=-0.081(ref=0.603); cervix, adult, pool1|tissue|CAGE|none=-0.076(ref=0.603); Clontech Human Universal Reference Total RNA, pool1|tissue|CAGE|none=-0.074(ref=0.593)
+
+### MLM Sequence Context
+LLR=-0.495; MLM_Delta=-0.167; MLM_Prior=0.429; LogProb_Delta=0.4; LogProb_Ref=0.4
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

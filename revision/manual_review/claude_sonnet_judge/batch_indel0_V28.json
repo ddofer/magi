@@ -1,0 +1,1 @@
+[{"review_id": "V28", "concordance": "PARTIAL", "signal_category": "MODERATE", "reason": "BED signals show directionally consistent but moderate (not strong) ORF/exon/protein-coding probability loss matching the truncation rationale, while MLM/EMB signals (low EMB_cos=0.021, modest KL_max=0.76) offer only weak additional support."}]

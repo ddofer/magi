@@ -16,6 +16,7 @@ Outputs, per case:
   <case>_region_tracks_faithful.{pdf,svg,png}   exact app parameters, vector
   <case>_region_tracks_print90mm.{pdf,svg,png}  re-laid out to be legible at 90 mm
   <case>_region_tracks_print180mm.{pdf,svg,png} re-laid out to be legible at 180 mm
+  <case>_region_tracks_print78mm.{pdf,svg,png}  ~78 x 94 mm slot (manuscript Fig 7c)
   <case>_track_profiles.npz                     cached REF/ALT profiles (re-render w/o GPU)
   <case>_ranked_tracks.csv                      the ranked track table behind the panel
   <case>_variant_result.csv                     full per-variant MAGI feature row
@@ -68,7 +69,9 @@ def configure_print_fonts() -> str:
             font_manager.fontManager.addfont(path)
 
     available = {f.name for f in font_manager.fontManager.ttflist}
-    family = "Arial" if "Arial" in available else "DejaVu Sans"
+    # Liberation Sans is metric-compatible with Arial (same glyph widths)
+    family = next((f for f in ("Arial", "Liberation Sans") if f in available),
+                  "DejaVu Sans")
 
     matplotlib.rcParams.update({
         "pdf.fonttype": 42,      # TrueType, not Type 3
@@ -167,7 +170,7 @@ def dump_profiles(profiles: dict, path: Path) -> None:
 
 def retarget_for_print(fig, width_in: float, height_in: float,
                        label_pt: float, tick_pt: float, title_pt: float,
-                       n_xticks: int = 3) -> None:
+                       n_xticks: int = 3, pad_pt: float | None = None) -> None:
     """Re-lay out a stock region-track figure so it is legible when placed on
     the page at exactly *width_in* inches.
 
@@ -176,6 +179,7 @@ def retarget_for_print(fig, width_in: float, height_in: float,
     at its final physical size and the type is set in absolute points, so what
     you see is what prints.
     """
+    import matplotlib
     import matplotlib.lines as mlines
     from matplotlib.patches import Patch
 
@@ -191,9 +195,9 @@ def retarget_for_print(fig, width_in: float, height_in: float,
 
     for ax in axes:
         # app_panels_mpl.py sets the per-track label with loc="left"
-        ax.set_title(ax.get_title(loc="left"), fontsize=label_pt,
-                     fontweight="bold", loc="left", pad=1.5)
-        ax.set_ylabel("P", fontsize=tick_pt, labelpad=1)
+        ax.set_title(ax.get_title(loc="left").replace("= -", "= \u2212"),
+                     fontsize=label_pt, fontweight="bold", loc="left", pad=1.5)
+        ax.set_ylabel("")   # one shared label below, not ten copies of "P"
         ax.tick_params(axis="both", labelsize=tick_pt, length=1.5, pad=1)
         ax.set_yticks([0.0, 0.5, 1.0])
 
@@ -231,7 +235,21 @@ def retarget_for_print(fig, width_in: float, height_in: float,
         if txt is not fig._suptitle:
             txt.set_visible(False)
 
-    fig.tight_layout(rect=(0, 0.028, 1, 0.965))
+    # One y label for all rows (added after the footnotes are hidden above)
+    fig.supylabel("Predicted probability (P)", fontsize=tick_pt + 0.5, x=0.012)
+
+    # The app draws a grey rule at the top of the first BigWig row to mark the
+    # BED/BigWig split. In print it lies on the 1.0 line and reads as data.
+    for ax in axes:
+        for note in [t for t in ax.texts if t.get_text() == ""]:
+            note.remove()
+
+    # pad_pt: gap between rows and around the figure, in points. The matplotlib
+    # default (~11 pt) is fine at 90/180 mm but eats a third of a 94 mm panel.
+    pad = {} if pad_pt is None else dict(
+        pad=pad_pt / matplotlib.rcParams["font.size"],
+        h_pad=pad_pt / matplotlib.rcParams["font.size"])
+    fig.tight_layout(rect=(0.03, 0.028, 1, 0.965), **pad)
 
 
 def save_all(fig, base: Path, dpi: int = 600) -> dict:
@@ -326,12 +344,14 @@ def render_variant(tracks_mod, ranked, figsize_x, row_height):
     return fig
 
 
-# Print targets: (name, width_in, height_in, label_pt, tick_pt, title_pt, n_xticks)
+# Print targets: (name, width_in, height_in, label_pt, tick_pt, title_pt, n_xticks, pad_pt)
 # 90 mm  = single manuscript column-ish panel (NAR single column ~88 mm)
 # 180 mm = full text width
 PRINT_TARGETS = [
-    ("print90mm", 3.543, 6.30, 5.2, 4.2, 6.0, 3),
-    ("print180mm", 7.087, 8.20, 7.5, 6.0, 9.0, 5),
+    ("print90mm", 3.543, 6.30, 5.2, 4.2, 6.0, 3, None),
+    ("print180mm", 7.087, 8.20, 7.5, 6.0, 9.0, 5, None),
+    # Fig 7c slot: ~78 x 94 mm (45% of a 180 mm wide figure), type kept >= 4.5 pt
+    ("print78mm", 3.07, 3.70, 5.5, 4.5, 6.0, 3, 2.5),
 ]
 
 
@@ -451,12 +471,12 @@ def main() -> int:
         # ---- 2/3. Print-sized re-renders ------------------------------------
         # Rendered AT the final physical width, with type scaled up so the
         # on-page point size stays legible instead of shrinking with the panel.
-        for (label, w_in, h_in, lab_pt, tick_pt, title_pt, nxt) in PRINT_TARGETS:
+        for (label, w_in, h_in, lab_pt, tick_pt, title_pt, nxt, pad_pt) in PRINT_TARGETS:
             fig = render_variant(
                 tracks_mod, ranked_for_outputs,
                 figsize_x=w_in, row_height=h_in / MAX_RANKED_TRACKS,
             )
-            retarget_for_print(fig, w_in, h_in, lab_pt, tick_pt, title_pt, nxt)
+            retarget_for_print(fig, w_in, h_in, lab_pt, tick_pt, title_pt, nxt, pad_pt)
             paths = save_all(fig, subdir / f"{stem}_region_tracks_{label}", args.dpi)
             tracks_mod.plt.close(fig)
             print(f"  {label} ({w_in*25.4:.0f}x{h_in*25.4:.0f} mm) ->", paths["pdf"].name)

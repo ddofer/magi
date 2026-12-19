@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: The c.4669delA pathogenic mutation, located in coding exon 30 of the ATM gene, results from a deletion of one nucleotide at nucleotide position 4669, causing a translational frameshift with a predicted alternate stop codon (p.I1557Sfs*6). This variant is considered to be rare based on population cohorts in the Genome Aggregation Database (gnomAD). This alteration is expected to result in loss of function by premature protein truncation or nonsense-mediated mRNA decay. As such, this alteration is interpreted as a disease-causing mutation. | Loss-of-function variants in ATM are known to be pathogenic (PMID: 23807571, 25614872). This sequence change creates a premature translational stop signal (p.Ile1557Serfs*6) in the ATM gene. It is expected to result in an absent or disrupted protein product. This variant is not present in population databases (ExAC no frequency). This variant has not been reported in the literature in individuals with ATM-related disease. For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=0.125(ref=0.476); skipped_exon=-0.120(ref=0.782); splice_acceptor=0.093(ref=0.132); exon=-0.092(ref=0.870); ORF=-0.085(ref=0.884); splice_donor=0.053(ref=0.128); 5UTR+=0.050(ref=0.325); stop_codon=0.043(ref=0.104); 3UTR+=0.033(ref=0.108); always_on_exon=0.029(ref=0.133)
+**Top gains (positive delta):** intron=0.125(ref=0.476); splice_acceptor=0.093(ref=0.132); splice_donor=0.053(ref=0.128); 5UTR+=0.050(ref=0.325); stop_codon=0.043(ref=0.104); 3UTR+=0.033(ref=0.108); always_on_exon=0.029(ref=0.133); polyA_signal=0.014(ref=0.076); enhancer_Tissue_invariant=0.013(ref=0.092); 3UTR-=0.011(ref=0.041)
+**Top losses (negative delta):** skipped_exon=-0.120(ref=0.782); exon=-0.092(ref=0.870); ORF=-0.085(ref=0.884)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** CD4+ T Cells,|primary cell|CAGE|none=-0.245(ref=0.834); CD8+ T Cells,|primary cell|CAGE|none=-0.243(ref=0.826); mixed mullerian tumor cell line|cell line|CAGE|none=-0.231(ref=0.789); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=-0.230(ref=0.746); Natural Killer Cells,|primary cell|CAGE|none=-0.206(ref=0.771); neuroectodermal tumor cell line|cell line|CAGE|none=-0.204(ref=0.732); carcinoid cell line|cell line|CAGE|none=-0.204(ref=0.721); thyroid, fetal,|tissue|CAGE|none=-0.203(ref=0.734); chronic myelogenous leukemia (CML) cell line|cell line|CAGE|none=-0.202(ref=0.737); pagetoid sarcoma cell line|cell line|CAGE|none=-0.200(ref=0.722)
+**Top gains:** mesodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K36me3=0.046(ref=0.820); H9|cell line|Histone ChIP-seq|H3K36me3=0.045(ref=0.806); mammary epithelial cell|primary cell|Histone ChIP-seq|H3K27ac=0.037(ref=0.731); bipolar neuron|in vitro differentiated cells|DNase-seq|none=0.035(ref=0.677); brain|tissue|RNA-seq|nan=0.031(ref=0.748); neuron|in vitro differentiated cells|Histone ChIP-seq|H3K9me3=0.031(ref=0.700); hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=0.031(ref=0.694); neuronal stem cell|in vitro differentiated cells|Histone ChIP-seq|H3K9me3=0.027(ref=0.718); thymus|tissue|Histone ChIP-seq|H3K36me3=0.027(ref=0.836); liver|tissue|Histone ChIP-seq|H3K36me3=0.026(ref=0.722)
+**Top losses:** CD4+ T Cells,|primary cell|CAGE|none=-0.245(ref=0.834); CD8+ T Cells,|primary cell|CAGE|none=-0.243(ref=0.826); mixed mullerian tumor cell line|cell line|CAGE|none=-0.231(ref=0.789); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=-0.230(ref=0.746); Natural Killer Cells,|primary cell|CAGE|none=-0.206(ref=0.771); neuroectodermal tumor cell line|cell line|CAGE|none=-0.204(ref=0.732); carcinoid cell line|cell line|CAGE|none=-0.204(ref=0.721); thyroid, fetal,|tissue|CAGE|none=-0.203(ref=0.734); chronic myelogenous leukemia (CML) cell line|cell line|CAGE|none=-0.202(ref=0.737); pagetoid sarcoma cell line|cell line|CAGE|none=-0.200(ref=0.722)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.3; LogProb_Ref=-3.9; EMB_cos=0.007; KL_max=0.001; KL_mean=0.001
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.3125
+- Embedding cosine distance: 0.0073
+- Embedding L2 distance: 0.2609
+- KL divergence (max): 0.0013
+- KL divergence (mean): 0.0007
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.208(ref=0.872); exon=-0.187(ref=0.802); start_codon=0.161(ref=0.098); skipped_exon=-0.155(ref=0.754); 5UTR-=0.087(ref=0.190); 3UTR-=0.083(ref=0.088); stop_codon=0.082(ref=0.142); protein_coding_gene=-0.080(ref=0.955); 5UTR+=0.059(ref=0.027); CTCF-bound=-0.058(ref=0.133)
+**Top gains (positive delta):** start_codon=0.161(ref=0.098); 5UTR-=0.087(ref=0.190); 3UTR-=0.083(ref=0.088); stop_codon=0.082(ref=0.142); 5UTR+=0.059(ref=0.027); polyA_signal=0.056(ref=0.080); always_on_exon=0.039(ref=0.161); enhancer_Tissue_specific=0.035(ref=0.820); splice_donor=0.035(ref=0.122); 3UTR+=0.024(ref=0.062)
+**Top losses (negative delta):** ORF=-0.208(ref=0.872); exon=-0.187(ref=0.802); skipped_exon=-0.155(ref=0.754); protein_coding_gene=-0.080(ref=0.955); CTCF-bound=-0.058(ref=0.133); enhancer_Tissue_invariant=-0.032(ref=0.098); intron=-0.016(ref=0.822)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** adipocyte|in vitro differentiated cells|Histone ChIP-seq|H3K36me3=-0.244(ref=0.883); bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.237(ref=0.698); mesenchymal stem cell|primary cell|Histone ChIP-seq|H3K36me3=-0.213(ref=0.943); muscle of leg|tissue|DNase-seq|none=0.208(ref=0.643); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=-0.200(ref=0.831); muscle of arm|tissue|DNase-seq|none=0.197(ref=0.688); teratocarcinoma cell line|cell line|CAGE|none=-0.196(ref=0.794); muscle of back|tissue|DNase-seq|none=0.196(ref=0.677); acute myeloid leukemia (FAB M4eo) cell line|cell line|CAGE|none=-0.194(ref=0.840); muscle of arm|tissue|DNase-seq|none=0.191(ref=0.702)
+**Top gains:** bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.237(ref=0.698); muscle of leg|tissue|DNase-seq|none=0.208(ref=0.643); muscle of arm|tissue|DNase-seq|none=0.197(ref=0.688); muscle of back|tissue|DNase-seq|none=0.196(ref=0.677); muscle of arm|tissue|DNase-seq|none=0.191(ref=0.702); muscle of leg|tissue|DNase-seq|none=0.177(ref=0.752); muscle of back|tissue|DNase-seq|none=0.177(ref=0.620); muscle of back|tissue|DNase-seq|none=0.173(ref=0.698); muscle of leg|tissue|DNase-seq|none=0.173(ref=0.671); muscle of leg|tissue|DNase-seq|none=0.169(ref=0.683)
+**Top losses:** adipocyte|in vitro differentiated cells|Histone ChIP-seq|H3K36me3=-0.244(ref=0.883); mesenchymal stem cell|primary cell|Histone ChIP-seq|H3K36me3=-0.213(ref=0.943); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=-0.200(ref=0.831); teratocarcinoma cell line|cell line|CAGE|none=-0.196(ref=0.794); acute myeloid leukemia (FAB M4eo) cell line|cell line|CAGE|none=-0.194(ref=0.840); teratocarcinoma cell line|cell line|CAGE|none=-0.186(ref=0.764); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K36me3=-0.184(ref=0.975); adipose,|tissue|CAGE|none=-0.181(ref=0.772); acute myeloid leukemia (FAB M3) cell line|cell line|CAGE|none=-0.179(ref=0.784); Fibroblast - Gingival,|primary cell|CAGE|none=-0.178(ref=0.747)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.1; LogProb_Ref=0.5; EMB_cos=0.021; KL_max=0.763; KL_mean=0.386
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.1243
+- Embedding cosine distance: 0.0205
+- Embedding L2 distance: 1.0291
+- KL divergence (max): 0.7629
+- KL divergence (mean): 0.3858
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

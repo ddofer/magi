@@ -1,0 +1,1 @@
+[{"review_id": "V84", "concordance": "CONCORDANT", "signal_category": "ABSENT", "reason": "ClinVar classifies this intronic c.1790-12delT as benign with no predicted splicing impact, and NT signals are uniformly negligible (splice_acceptor delta -0.006, EMB_cos 0.0004, KL_max 0.010), matching the no-effect rationale."}]

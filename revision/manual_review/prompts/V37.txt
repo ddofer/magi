@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein. | This variant deletes 1 nucleotide in exon 10 of the BRCA2 gene, creating a frameshift and premature translation stop signal. This variant is expected to result in an absent or non-functional protein product. This variant has been reported in individuals affected with breast or ovarian cancer (PMID: 22217648, 22798144, 25863477, 34645131, 33471991; Leiden Open Variation Database DB-ID BRCA2_004232) and has been identified in 1 family among the CIMBA participants (PMID: 29446198). This variant has not been identified in the general population by the Genome Aggregation Database (gnomAD). Loss of BRCA2 function is a known mechanism of disease (clinicalgenome.org). Based on the available evidence, this variant is classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** exon=-0.267(ref=0.832); always_on_exon=-0.245(ref=0.757); ORF=-0.224(ref=0.941); 5UTR+=0.122(ref=0.120); intron=0.101(ref=0.375); protein_coding_gene=-0.081(ref=0.946); stop_codon=0.058(ref=0.135); splice_donor=0.058(ref=0.103); polyA_signal=0.049(ref=0.091); enhancer_Tissue_specific=0.036(ref=0.194)
+**Top gains (positive delta):** 5UTR+=0.122(ref=0.120); intron=0.101(ref=0.375); stop_codon=0.058(ref=0.135); splice_donor=0.058(ref=0.103); polyA_signal=0.049(ref=0.091); enhancer_Tissue_specific=0.036(ref=0.194); splice_acceptor=0.017(ref=0.086); 5UTR-=0.016(ref=0.010); promoter_Tissue_specific=0.014(ref=0.066)
+**Top losses (negative delta):** exon=-0.267(ref=0.832); always_on_exon=-0.245(ref=0.757); ORF=-0.224(ref=0.941); protein_coding_gene=-0.081(ref=0.946); CTCF-bound=-0.029(ref=0.071); lncRNA=-0.012(ref=0.144)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** HUES6|cell line|Histone ChIP-seq|H3K9me3=-0.117(ref=0.892); skin|tissue|RNA-seq|nan=-0.116(ref=0.817); H1|cell line|Histone ChIP-seq|H3K9me3=-0.110(ref=0.865); H1|cell line|Histone ChIP-seq|H3K9me3=-0.095(ref=0.869); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=-0.091(ref=0.724); large intestine|tissue|Histone ChIP-seq|H3K9me3=-0.091(ref=0.760); NT2/D1|cell line|Histone ChIP-seq|H3K9me3=-0.091(ref=0.901); neurosphere|primary cell|Histone ChIP-seq|H3K9me3=-0.090(ref=0.799); iPS-20b|cell line|Histone ChIP-seq|H3K9me3=-0.090(ref=0.917); testis, adult, pool1|tissue|CAGE|none=0.087(ref=0.693)
+**Top gains:** testis, adult, pool1|tissue|CAGE|none=0.087(ref=0.693); A673|cell line|Histone ChIP-seq|H3K4me1=0.082(ref=0.729); heart left ventricle|tissue|Histone ChIP-seq|H3K36me3=0.077(ref=0.802); foreskin melanocyte|primary cell|DNase-seq|none=0.071(ref=0.669); aorta|tissue|Histone ChIP-seq|H3K36me3=0.064(ref=0.716); SK-N-MC|cell line|Histone ChIP-seq|H3K4me1=0.060(ref=0.714); bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K27ac=0.060(ref=0.749); small intestine|tissue|Histone ChIP-seq|H3K4me1=0.059(ref=0.673); esophagus|tissue|Histone ChIP-seq|H3K36me3=0.058(ref=0.701); SK-N-SH|cell line|Histone ChIP-seq|H3K27ac=0.057(ref=0.799)
+**Top losses:** HUES6|cell line|Histone ChIP-seq|H3K9me3=-0.117(ref=0.892); skin|tissue|RNA-seq|nan=-0.116(ref=0.817); H1|cell line|Histone ChIP-seq|H3K9me3=-0.110(ref=0.865); H1|cell line|Histone ChIP-seq|H3K9me3=-0.095(ref=0.869); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=-0.091(ref=0.724); large intestine|tissue|Histone ChIP-seq|H3K9me3=-0.091(ref=0.760); NT2/D1|cell line|Histone ChIP-seq|H3K9me3=-0.091(ref=0.901); neurosphere|primary cell|Histone ChIP-seq|H3K9me3=-0.090(ref=0.799); iPS-20b|cell line|Histone ChIP-seq|H3K9me3=-0.090(ref=0.917); iPS-15b|cell line|Histone ChIP-seq|H3K9me3=-0.086(ref=0.883)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.7; LogProb_Ref=0.5; EMB_cos=0.012; KL_max=0.157; KL_mean=0.098
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.6892
+- Embedding cosine distance: 0.0124
+- Embedding L2 distance: 1.1099
+- KL divergence (max): 0.1570
+- KL divergence (mean): 0.0979
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

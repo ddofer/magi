@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -4
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This sequence change creates a premature translational stop signal (p.Val2069Alafs*14) in the NSD1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in NSD1 are known to be pathogenic (PMID: 12464997, 14571271, 15942875, 16247291). This variant is not present in population databases (gnomAD no frequency). This variant has not been reported in the literature in individuals affected with NSD1-related conditions. ClinVar contains an entry for this variant (Variation ID: 983008). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.032(ref=0.154); skipped_exon=0.026(ref=0.722); always_on_exon=-0.021(ref=0.143); 3UTR+=-0.018(ref=0.149); splice_acceptor=-0.016(ref=0.087); stop_codon=0.014(ref=0.122); intron=0.013(ref=0.191); lncRNA=-0.009(ref=0.089); start_codon=-0.008(ref=0.099); 5UTR+=0.008(ref=0.210)
+**Top gains (positive delta):** skipped_exon=0.026(ref=0.722); stop_codon=0.014(ref=0.122); intron=0.013(ref=0.191)
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.032(ref=0.154); always_on_exon=-0.021(ref=0.143); 3UTR+=-0.018(ref=0.149); splice_acceptor=-0.016(ref=0.087)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** mixed mullerian tumor cell line|cell line|CAGE|none=0.104(ref=0.633); merkel cell carcinoma cell line|cell line|CAGE|none=0.101(ref=0.592); temporal lobe, fetal, , tech_|tissue|CAGE|none=0.099(ref=0.681); Fibroblast - Gingival,|primary cell|CAGE|none=0.092(ref=0.563); carcinosarcoma cell line|cell line|CAGE|none=0.092(ref=0.579); penis, adult|tissue|CAGE|none=0.091(ref=0.689); migratory langerhans cells,|primary cell|CAGE|none=0.089(ref=0.580); neuroectodermal tumor cell line|cell line|CAGE|none=0.087(ref=0.556); teratocarcinoma cell line|cell line|CAGE|none=0.086(ref=0.588); occipital lobe, fetal,|tissue|CAGE|none=0.084(ref=0.604)
+**Top gains:** mixed mullerian tumor cell line|cell line|CAGE|none=0.104(ref=0.633); merkel cell carcinoma cell line|cell line|CAGE|none=0.101(ref=0.592); temporal lobe, fetal, , tech_|tissue|CAGE|none=0.099(ref=0.681); Fibroblast - Gingival,|primary cell|CAGE|none=0.092(ref=0.563); carcinosarcoma cell line|cell line|CAGE|none=0.092(ref=0.579); penis, adult|tissue|CAGE|none=0.091(ref=0.689); migratory langerhans cells,|primary cell|CAGE|none=0.089(ref=0.580); neuroectodermal tumor cell line|cell line|CAGE|none=0.087(ref=0.556); teratocarcinoma cell line|cell line|CAGE|none=0.086(ref=0.588); occipital lobe, fetal,|tissue|CAGE|none=0.084(ref=0.604)
+**Top losses:** endodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K9me3=-0.031(ref=0.782); bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K27ac=-0.027(ref=0.806); OCI-LY7|cell line|Histone ChIP-seq|H3K4me1=-0.026(ref=0.782); DOHH2|cell line|Histone ChIP-seq|H3K4me1=-0.025(ref=0.826); HUES6|cell line|Histone ChIP-seq|H3K9me3=-0.024(ref=0.662); NT2/D1|cell line|Histone ChIP-seq|H3K9me3=-0.022(ref=0.727); DOHH2|cell line|Histone ChIP-seq|H3K27ac=-0.022(ref=0.734); brain|tissue|Histone ChIP-seq|H3K9me3=-0.020(ref=0.661); OCI-LY7|cell line|Histone ChIP-seq|H3K27ac=-0.020(ref=0.777); HUES64|cell line|Histone ChIP-seq|H3K9me3=-0.019(ref=0.784)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.2; LogProb_Ref=0.5; EMB_cos=0.001; KL_max=0.479; KL_mean=0.198
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.2199
+- Embedding cosine distance: 0.0008
+- Embedding L2 distance: -0.7504
+- KL divergence (max): 0.4794
+- KL divergence (mean): 0.1975
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

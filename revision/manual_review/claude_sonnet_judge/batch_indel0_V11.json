@@ -1,0 +1,1 @@
+[{"review_id": "V11", "concordance": "PARTIAL", "signal_category": "MODERATE", "reason": "BED shows consistent but modest ORF/protein_coding_gene probability loss aligning with the frameshift mechanism, while MLM/EMB signals (EMB_cosine=0.012, KL~0.002) are essentially absent."}]

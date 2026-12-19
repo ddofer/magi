@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This variant is considered pathogenic. This variant creates a frameshift predicted to result in premature protein truncation. | This sequence change creates a premature translational stop signal (p.Arg335Aspfs*7) in the BARD1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in BARD1 are known to be pathogenic (PMID: 20077502, 21344236). This variant is not present in population databases (gnomAD no frequency). This variant has not been reported in the literature in individuals affected with BARD1-related conditions. ClinVar contains an entry for this variant (Variation ID: 853796). For these reasons, this variant has been classified as Pathogenic. | The c.1002delG pathogenic mutation, located in coding exon 4 of the BARD1 gene, results from a deletion of one nucleotide at nucleotide position 1002, causing a translational frameshift with a predicted alternate stop codon (p.R335Dfs*7). This variant is considered to be rare based on population cohorts in the Genome Aggregation Database (gnomAD). This alteration is expected to result in loss of function by premature protein truncation or nonsense-mediated mRNA decay. As such, this alteration is interpreted as a disease-causing mutation.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.247(ref=0.923); 5UTR-=0.225(ref=0.134); intron=0.214(ref=0.344); always_on_exon=-0.169(ref=0.769); exon=-0.158(ref=0.874); protein_coding_gene=-0.119(ref=0.890); stop_codon=0.119(ref=0.092); enhancer_Tissue_specific=-0.103(ref=0.207); polyA_signal=0.067(ref=0.070); CTCF-bound=-0.062(ref=0.101)
+**Top gains (positive delta):** 5UTR-=0.225(ref=0.134); intron=0.214(ref=0.344); stop_codon=0.119(ref=0.092); polyA_signal=0.067(ref=0.070); start_codon=0.048(ref=0.089); splice_donor=0.045(ref=0.108); 3UTR+=0.045(ref=0.022); lncRNA=0.038(ref=0.169); 3UTR-=0.035(ref=0.048); splice_acceptor=0.023(ref=0.130)
+**Top losses (negative delta):** ORF=-0.247(ref=0.923); always_on_exon=-0.169(ref=0.769); exon=-0.158(ref=0.874); protein_coding_gene=-0.119(ref=0.890); enhancer_Tissue_specific=-0.103(ref=0.207); CTCF-bound=-0.062(ref=0.101); enhancer_Tissue_invariant=-0.031(ref=0.145); skipped_exon=-0.018(ref=0.148); promoter_Tissue_specific=-0.013(ref=0.074)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** spleen|tissue|RNA-seq|nan=-0.292(ref=0.902); spleen|tissue|RNA-seq|nan=-0.287(ref=0.931); colon|tissue|RNA-seq|nan=-0.260(ref=0.911); lung|tissue|RNA-seq|nan=-0.252(ref=0.943); kidney|tissue|RNA-seq|nan=-0.251(ref=0.897); brain|tissue|RNA-seq|nan=-0.248(ref=0.916); spleen|tissue|RNA-seq|nan=-0.246(ref=0.942); kidney|tissue|RNA-seq|nan=-0.245(ref=0.907); small_intestine|tissue|RNA-seq|nan=-0.235(ref=0.945); kidney|tissue|RNA-seq|nan=-0.228(ref=0.896)
+**Top gains:** common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.097(ref=0.685); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.090(ref=0.648); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.082(ref=0.699); mesenchymal stem cell|primary cell|Histone ChIP-seq|H3K9me3=0.063(ref=0.695); IMR-90|cell line|Histone ChIP-seq|H3K4me1=0.057(ref=0.805); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K9me3=0.052(ref=0.735); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me1=0.052(ref=0.700); adipocyte|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.048(ref=0.632); foreskin melanocyte|primary cell|Histone ChIP-seq|H3K4me1=0.048(ref=0.719); liver|tissue|Histone ChIP-seq|H3K9me3=0.045(ref=0.643)
+**Top losses:** spleen|tissue|RNA-seq|nan=-0.292(ref=0.902); spleen|tissue|RNA-seq|nan=-0.287(ref=0.931); colon|tissue|RNA-seq|nan=-0.260(ref=0.911); lung|tissue|RNA-seq|nan=-0.252(ref=0.943); kidney|tissue|RNA-seq|nan=-0.251(ref=0.897); brain|tissue|RNA-seq|nan=-0.248(ref=0.916); spleen|tissue|RNA-seq|nan=-0.246(ref=0.942); kidney|tissue|RNA-seq|nan=-0.245(ref=0.907); small_intestine|tissue|RNA-seq|nan=-0.235(ref=0.945); kidney|tissue|RNA-seq|nan=-0.228(ref=0.896)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.2; LogProb_Ref=1.0; EMB_cos=0.017; KL_max=0.760; KL_mean=0.393
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.1965
+- Embedding cosine distance: 0.0168
+- Embedding L2 distance: 1.2873
+- KL divergence (max): 0.7597
+- KL divergence (mean): 0.3929
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

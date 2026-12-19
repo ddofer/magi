@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein. | This variant deletes 1 nucleotide in exon 11 of the BRCA2 gene, creating a frameshift and premature translation stop signal. This variant is expected to result in an absent or non-functional protein product. To our knowledge, this variant has not been reported in individuals affected with hereditary cancer in the literature. This variant has not been identified in the general population by the Genome Aggregation Database (gnomAD). Loss of BRCA2 function is a known mechanism of disease (clinicalgenome.org). Based on the available evidence, this variant is classified as Pathogenic. | The c.5308delT pathogenic mutation (also known as 5536delT), located in coding exon 10 of the BRCA2 gene, results from a deletion of one nucleotide at nucleotide position 5308, causing a translational frameshift with a predicted alternate stop codon. Since frameshifts are typically deleterious in nature, this alteration is interpreted as a disease-causing mutation (ACMG Recommendations for Standards for Interpretation and Reporting of Sequence Variations. Revision 2007. Genet Med. 2008;10:294).
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.293(ref=0.898); intron=0.177(ref=0.321); 5UTR+=0.163(ref=0.121); protein_coding_gene=-0.130(ref=0.899); exon=-0.119(ref=0.839); 3UTR+=0.103(ref=0.097); splice_acceptor=0.102(ref=0.095); always_on_exon=-0.089(ref=0.711); stop_codon=0.076(ref=0.085); lncRNA=0.066(ref=0.124)
+**Top gains (positive delta):** intron=0.177(ref=0.321); 5UTR+=0.163(ref=0.121); 3UTR+=0.103(ref=0.097); splice_acceptor=0.102(ref=0.095); stop_codon=0.076(ref=0.085); lncRNA=0.066(ref=0.124); splice_donor=0.059(ref=0.110); 5UTR-=0.037(ref=0.015); start_codon=0.030(ref=0.118); polyA_signal=0.019(ref=0.104)
+**Top losses (negative delta):** ORF=-0.293(ref=0.898); protein_coding_gene=-0.130(ref=0.899); exon=-0.119(ref=0.839); always_on_exon=-0.089(ref=0.711); skipped_exon=-0.038(ref=0.199); CTCF-bound=-0.020(ref=0.057)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** skin|tissue|RNA-seq|nan=-0.110(ref=0.894); bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.099(ref=0.648); H1|cell line|Histone ChIP-seq|H3K4me1=0.098(ref=0.814); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.096(ref=0.762); H1|cell line|Histone ChIP-seq|H3K27ac=0.095(ref=0.737); HUES6|cell line|Histone ChIP-seq|H3K4me1=0.093(ref=0.786); acute lymphoblastic leukemia (B-ALL) cell line|cell line|CAGE|none=-0.092(ref=0.728); ES-I3|cell line|Histone ChIP-seq|H3K4me1=0.088(ref=0.793); gall bladder carcinoma cell line|cell line|CAGE|none=-0.085(ref=0.718); Astrocyte - cerebral cortex,|primary cell|CAGE|none=-0.082(ref=0.673)
+**Top gains:** bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.099(ref=0.648); H1|cell line|Histone ChIP-seq|H3K4me1=0.098(ref=0.814); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.096(ref=0.762); H1|cell line|Histone ChIP-seq|H3K27ac=0.095(ref=0.737); HUES6|cell line|Histone ChIP-seq|H3K4me1=0.093(ref=0.786); ES-I3|cell line|Histone ChIP-seq|H3K4me1=0.088(ref=0.793); HUES48|cell line|Histone ChIP-seq|H3K27ac=0.075(ref=0.783); HUES64|cell line|Histone ChIP-seq|H3K4me1=0.075(ref=0.854); liver|tissue|Histone ChIP-seq|H3K36me3=0.074(ref=0.664); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.072(ref=0.873)
+**Top losses:** skin|tissue|RNA-seq|nan=-0.110(ref=0.894); acute lymphoblastic leukemia (B-ALL) cell line|cell line|CAGE|none=-0.092(ref=0.728); gall bladder carcinoma cell line|cell line|CAGE|none=-0.085(ref=0.718); Astrocyte - cerebral cortex,|primary cell|CAGE|none=-0.082(ref=0.673); diffuse large B-cell lymphoma cell line|cell line|CAGE|none=-0.080(ref=0.668); CD4+CD25+CD45RA- memory regulatory T cells expanded,|primary cell|CAGE|none=-0.079(ref=0.652); CD4+CD25-CD45RA+ naive conventional T cells expanded,|primary cell|CAGE|none=-0.078(ref=0.650); anaplastic large cell lymphoma cell line|cell line|CAGE|none=-0.078(ref=0.673); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.076(ref=0.701); Hodgkin's lymphoma cell line|cell line|CAGE|none=-0.075(ref=0.651)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.3; LogProb_Ref=0.2; EMB_cos=0.010; KL_max=0.006; KL_mean=0.004
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.2943
+- Embedding cosine distance: 0.0098
+- Embedding L2 distance: 1.0133
+- KL divergence (max): 0.0055
+- KL divergence (mean): 0.0038
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.
