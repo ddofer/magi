@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_intron
+
+### ClinVar Rationale
+DESC: Variant summary: NGLY1 c.1790-12delT alters a nucleotide located close to a canonical splice site and therefore could affect mRNA splicing, leading to a significantly altered protein sequence. 4/4 computational tools predict no significant impact on normal splicing. However, these predictions have yet to be confirmed by functional studies. The variant allele was found at a frequency of 0.0013 in 174424 control chromosomes. The observed variant frequency is slightly higher than the estimated maximal expected allele frequency for a pathogenic variant in NGLY1 causing Congenital Disorder Of Deglycosylation phenotype (0.0011), strongly suggesting that the variant is benign. To our knowledge, no occurrence of c.1790-12delT in individuals affected with Congenital Disorder Of Deglycosylation and no experimental evidence demonstrating its impact on protein function have been reported. One clinical diagnostic laboratory has submitted clinical-significance assessments for this variant to ClinVar after 2014 without evidence for independent evaluation and classified the variant as benign. Based on the evidence outlined above, the variant was classified as benign.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.042(ref=0.229); lncRNA=-0.016(ref=0.180); skipped_exon=-0.008(ref=0.137); 3UTR+=-0.008(ref=0.076); exon=-0.007(ref=0.165); CTCF-bound=-0.007(ref=0.068); intron=-0.007(ref=0.922); protein_coding_gene=-0.006(ref=0.878); splice_acceptor=-0.006(ref=0.119); 3UTR-=-0.005(ref=0.068)
+**Top gains (positive delta):** None
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.042(ref=0.229); lncRNA=-0.016(ref=0.180)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** carcinoid cell line|cell line|CAGE|none=-0.053(ref=0.638); cord blood derived cell line|cell line|CAGE|none=-0.051(ref=0.719); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.049(ref=0.621); cord blood derived cell line|cell line|CAGE|none=-0.043(ref=0.631); occipital cortex, adult,|tissue|CAGE|none=-0.042(ref=0.686); heart - tricuspid valve, adult|tissue|CAGE|none=-0.041(ref=0.624); optic nerve,|tissue|CAGE|none=-0.038(ref=0.597); neuroectodermal tumor cell line|cell line|CAGE|none=-0.038(ref=0.593); temporal lobe|tissue|Histone ChIP-seq|H3K27ac=0.035(ref=0.756); parietal lobe, adult,|tissue|CAGE|none=-0.034(ref=0.655)
+**Top gains:** temporal lobe|tissue|Histone ChIP-seq|H3K27ac=0.035(ref=0.756); dorsolateral prefrontal cortex|tissue|Histone ChIP-seq|H3K27ac=0.033(ref=0.764); cingulate gyrus|tissue|Histone ChIP-seq|H3K27ac=0.031(ref=0.776); angular gyrus|tissue|Histone ChIP-seq|H3K27ac=0.030(ref=0.847); caudate nucleus|tissue|Histone ChIP-seq|H3K27ac=0.030(ref=0.820); layer of hippocampus|tissue|Histone ChIP-seq|H3K27ac=0.028(ref=0.762); Ammon's horn|tissue|DNase-seq|none=0.024(ref=0.774); putamen|tissue|DNase-seq|none=0.024(ref=0.853); temporal lobe|tissue|Histone ChIP-seq|H3K27ac=0.023(ref=0.843); endocrine pancreas|tissue|Histone ChIP-seq|H3K27ac=0.023(ref=0.895)
+**Top losses:** carcinoid cell line|cell line|CAGE|none=-0.053(ref=0.638); cord blood derived cell line|cell line|CAGE|none=-0.051(ref=0.719); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.049(ref=0.621); cord blood derived cell line|cell line|CAGE|none=-0.043(ref=0.631); occipital cortex, adult,|tissue|CAGE|none=-0.042(ref=0.686); heart - tricuspid valve, adult|tissue|CAGE|none=-0.041(ref=0.624); optic nerve,|tissue|CAGE|none=-0.038(ref=0.597); neuroectodermal tumor cell line|cell line|CAGE|none=-0.038(ref=0.593); parietal lobe, adult,|tissue|CAGE|none=-0.034(ref=0.655); adipose,|tissue|CAGE|none=-0.034(ref=0.610)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.5; LogProb_Ref=-0.2; EMB_cos=0.000; KL_max=0.010; KL_mean=0.009
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.5183
+- Embedding cosine distance: 0.0004
+- Embedding L2 distance: -0.7852
+- KL divergence (max): 0.0100
+- KL divergence (mean): 0.0094
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

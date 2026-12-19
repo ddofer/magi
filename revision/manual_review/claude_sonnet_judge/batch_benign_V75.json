@@ -1,0 +1,1 @@
+[{"review_id": "V75", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar rationale gives no specific mechanism (automated frequency-based benign call) and NT BED/BW/MLM signals are all weak or near-baseline, consistent with concordant-by-default."}]

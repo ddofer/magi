@@ -1,0 +1,1 @@
+[{"review_id": "V83", "concordance": "CONCORDANT", "signal_category": "ABSENT", "reason": "ClinVar classifies this intronic NF1 c.61-14delT as benign with no predicted splicing impact, and NT signals are correspondingly null (splice_donor/acceptor deltas ~-0.006, EMB_cos 0.0004, KL_max 0.001, LogProb_Delta ~0)."}]

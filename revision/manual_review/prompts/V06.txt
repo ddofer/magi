@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -25
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This variant has not been reported in the literature in individuals with MAN2B1-related conditions. This sequence change creates a premature translational stop signal (p.Leu845Profs*71) in the MAN2B1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in MAN2B1 are known to be pathogenic (PMID: 9915946, 22161967). This variant is not present in population databases (ExAC no frequency). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_invariant=0.129(ref=0.298); intron=-0.097(ref=0.352); lncRNA=-0.085(ref=0.387); promoter_Tissue_specific=-0.076(ref=0.586); skipped_exon=-0.054(ref=0.272); start_codon=-0.053(ref=0.149); enhancer_Tissue_specific=0.049(ref=0.416); always_on_exon=0.028(ref=0.818); splice_acceptor=-0.023(ref=0.055); CTCF-bound=0.014(ref=0.076)
+**Top gains (positive delta):** enhancer_Tissue_invariant=0.129(ref=0.298); enhancer_Tissue_specific=0.049(ref=0.416); always_on_exon=0.028(ref=0.818); CTCF-bound=0.014(ref=0.076)
+**Top losses (negative delta):** intron=-0.097(ref=0.352); lncRNA=-0.085(ref=0.387); promoter_Tissue_specific=-0.076(ref=0.586); skipped_exon=-0.054(ref=0.272); start_codon=-0.053(ref=0.149); splice_acceptor=-0.023(ref=0.055); 5UTR-=-0.013(ref=0.243); 3UTR-=-0.011(ref=0.046)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** Olfactory epithelial cells,|primary cell|CAGE|none=0.194(ref=0.579); amygdala, newborn,|tissue|CAGE|none=-0.186(ref=0.762); locus coeruleus - adult,|tissue|CAGE|none=-0.180(ref=0.779); sacrococcigeal teratoma cell line|cell line|CAGE|none=-0.180(ref=0.844); acute myeloid leukemia (FAB M6) cell line|cell line|CAGE|none=-0.175(ref=0.780); medial temporal gyrus, newborn,|tissue|CAGE|none=-0.174(ref=0.763); parietal lobe, newborn,|tissue|CAGE|none=-0.171(ref=0.737); CD4+CD25+CD45RA- memory regulatory T cells expanded,|primary cell|CAGE|none=0.171(ref=0.563); mature adipocyte,|primary cell|CAGE|none=-0.171(ref=0.878); somatostatinoma cell line|cell line|CAGE|none=-0.170(ref=0.782)
+**Top gains:** Olfactory epithelial cells,|primary cell|CAGE|none=0.194(ref=0.579); CD4+CD25+CD45RA- memory regulatory T cells expanded,|primary cell|CAGE|none=0.171(ref=0.563); Nucleus Pulposus Cell,|primary cell|CAGE|none=0.159(ref=0.570); lymph node, adult,|tissue|CAGE|none=0.148(ref=0.561); Melanocyte - dark,|primary cell|CAGE|none=0.147(ref=0.586); Macrophage - monocyte derived,|primary cell|CAGE|none=0.147(ref=0.584); Dendritic Cells - plasmacytoid,|primary cell|CAGE|none=0.137(ref=0.541); Synoviocyte,|primary cell|CAGE|none=0.129(ref=0.589); Preadipocyte - visceral,|primary cell|CAGE|none=0.128(ref=0.558); CD4+CD25-CD45RA+ naive conventional T cells expanded,|primary cell|CAGE|none=0.127(ref=0.552)
+**Top losses:** amygdala, newborn,|tissue|CAGE|none=-0.186(ref=0.762); locus coeruleus - adult,|tissue|CAGE|none=-0.180(ref=0.779); sacrococcigeal teratoma cell line|cell line|CAGE|none=-0.180(ref=0.844); acute myeloid leukemia (FAB M6) cell line|cell line|CAGE|none=-0.175(ref=0.780); medial temporal gyrus, newborn,|tissue|CAGE|none=-0.174(ref=0.763); parietal lobe, newborn,|tissue|CAGE|none=-0.171(ref=0.737); mature adipocyte,|primary cell|CAGE|none=-0.171(ref=0.878); somatostatinoma cell line|cell line|CAGE|none=-0.170(ref=0.782); medulla oblongata, adult, pool1|tissue|CAGE|none=-0.166(ref=0.826); breast carcinoma cell line|cell line|CAGE|none=-0.164(ref=0.802)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.2; LogProb_Ref=-0.2; EMB_cos=0.018; KL_max=0.360; KL_mean=0.141
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.1893
+- Embedding cosine distance: 0.0182
+- Embedding L2 distance: 0.1539
+- KL divergence (max): 0.3604
+- KL divergence (mean): 0.1407
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

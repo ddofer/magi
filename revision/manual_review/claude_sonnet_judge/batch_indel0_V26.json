@@ -1,0 +1,1 @@
+[{"review_id": "V26", "concordance": "DISCORDANT", "signal_category": "WEAK", "reason": "ClinVar describes a severe frameshift/truncation (LOF) but BED signals show no ORF/exon/stop-codon loss (slight gains instead) and EMB/MLM signals are marginal (EMB_cos=0.011, LogProb_Delta=+0.3), contradicting the expected severity."}]

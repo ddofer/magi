@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This variant is considered pathogenic. This variant creates a frameshift predicted to result in premature protein truncation. | This sequence change creates a premature translational stop signal (p.Ile2194Metfs*12) in the BRCA2 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in BRCA2 are known to be pathogenic (PMID: 20104584). This variant is not present in population databases (gnomAD no frequency). This premature translational stop signal has been observed in individual(s) with breast cancer and/or ovarian cancer (PMID: 30702160, 31825140). This variant is also known as c.6581delT. ClinVar contains an entry for this variant (Variation ID: 1377579). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.184(ref=0.889); 5UTR+=0.168(ref=0.172); protein_coding_gene=-0.154(ref=0.910); skipped_exon=-0.090(ref=0.272); lncRNA=0.089(ref=0.138); start_codon=0.075(ref=0.083); splice_donor=0.058(ref=0.128); 3UTR+=0.055(ref=0.097); exon=-0.052(ref=0.855); stop_codon=0.046(ref=0.100)
+**Top gains (positive delta):** 5UTR+=0.168(ref=0.172); lncRNA=0.089(ref=0.138); start_codon=0.075(ref=0.083); splice_donor=0.058(ref=0.128); 3UTR+=0.055(ref=0.097); stop_codon=0.046(ref=0.100); intron=0.037(ref=0.276); promoter_Tissue_invariant=0.029(ref=0.096); 5UTR-=0.028(ref=0.019); splice_acceptor=0.028(ref=0.128)
+**Top losses (negative delta):** ORF=-0.184(ref=0.889); protein_coding_gene=-0.154(ref=0.910); skipped_exon=-0.090(ref=0.272); exon=-0.052(ref=0.855); enhancer_Tissue_specific=-0.042(ref=0.171)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.311(ref=0.981); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K27ac=-0.305(ref=0.920); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.303(ref=0.988); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me1=-0.287(ref=0.990); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.271(ref=0.856); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.259(ref=0.985); CD14-positive monocyte|primary cell|DNase-seq|none=-0.245(ref=0.918); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.234(ref=0.995); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.230(ref=0.986); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me1=-0.230(ref=0.999)
+**Top gains:** CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K36me3=0.171(ref=0.667); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K36me3=0.155(ref=0.665); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K36me3=0.111(ref=0.800); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K9me3=0.100(ref=0.763); neutrophil|primary cell|Histone ChIP-seq|H3K9me3=0.098(ref=0.750); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K36me3=0.096(ref=0.861); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.096(ref=0.788); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.093(ref=0.706); neutrophil|primary cell|Histone ChIP-seq|H3K36me3=0.093(ref=0.643); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K36me3=0.091(ref=0.775)
+**Top losses:** hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.311(ref=0.981); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K27ac=-0.305(ref=0.920); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.303(ref=0.988); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me1=-0.287(ref=0.990); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.271(ref=0.856); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.259(ref=0.985); CD14-positive monocyte|primary cell|DNase-seq|none=-0.245(ref=0.918); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.234(ref=0.995); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.230(ref=0.986); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me1=-0.230(ref=0.999)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.1; LogProb_Ref=-0.1; EMB_cos=0.012; KL_max=0.002; KL_mean=0.002
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.0963
+- Embedding cosine distance: 0.0116
+- Embedding L2 distance: 1.0161
+- KL divergence (max): 0.0020
+- KL divergence (mean): 0.0016
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

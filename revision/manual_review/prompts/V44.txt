@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: The c.5219delT (p.Leu1740X) variant in BRCA2 has not been reported in the literature in individuals with a BRCA2-related disease and has not been identified in population studies. This variant was classified as pathogenic on Septmeber 08, 2016 by the ClinGen-approved ENIGMA expert panel (ClinVar SCV000324325.1). This nonsense variant leads to a premature termination codon at position 1740, which is predicted to lead to a truncated or absent protein. Loss of function of the BRCA2 gene is an established disease mechanism in autosomal dominant HBOC. Additionally, another variant that leads to the same amino acid change c.5219T>C (p.Leu1740X) has been identified in an individual with breast cancer and segregated with 3 affected family members (Pascal Demba Diop 2019 PMID: 31060517). In summary, this variant meets criteria to be classified as pathogenic for autosomal dominant HBOC. ACMG/AMP Criteria applied: PVS1, PM2, PM5. | Variant allele predicted to encode a truncated non-functional protein. | This variant deletes 1 nucleotide in exon 11 of the BRCA2 gene, creating a frameshift and premature translation stop signal. This variant is expected to result in an absent or non-functional protein product. To our knowledge, this variant has not been reported in individuals affected with hereditary cancer in the literature. This variant has not been identified in the general population by the Genome Aggregation Database (gnomAD). Loss of BRCA2 function is a known mechanism of dise... [truncated]
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.294(ref=0.901); 5UTR+=0.255(ref=0.121); intron=0.209(ref=0.292); stop_codon=0.128(ref=0.085); 3UTR+=0.104(ref=0.091); protein_coding_gene=-0.104(ref=0.901); lncRNA=0.095(ref=0.114); exon=-0.082(ref=0.842); splice_donor=0.074(ref=0.101); start_codon=0.068(ref=0.110)
+**Top gains (positive delta):** 5UTR+=0.255(ref=0.121); intron=0.209(ref=0.292); stop_codon=0.128(ref=0.085); 3UTR+=0.104(ref=0.091); lncRNA=0.095(ref=0.114); splice_donor=0.074(ref=0.101); start_codon=0.068(ref=0.110); polyA_signal=0.057(ref=0.110); splice_acceptor=0.042(ref=0.090); 5UTR-=0.041(ref=0.018)
+**Top losses (negative delta):** ORF=-0.294(ref=0.901); protein_coding_gene=-0.104(ref=0.901); exon=-0.082(ref=0.842); always_on_exon=-0.050(ref=0.725); skipped_exon=-0.027(ref=0.192); CTCF-bound=-0.019(ref=0.067)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** skin|tissue|RNA-seq|nan=-0.130(ref=0.894); H1|cell line|Histone ChIP-seq|H3K27ac=0.071(ref=0.707); liver|tissue|Histone ChIP-seq|H3K36me3=0.070(ref=0.645); ES-I3|cell line|Histone ChIP-seq|H3K4me1=0.067(ref=0.757); colon|tissue|RNA-seq|nan=-0.066(ref=0.669); HUES6|cell line|Histone ChIP-seq|H3K4me1=0.064(ref=0.773); H1|cell line|Histone ChIP-seq|H3K4me1=0.064(ref=0.819); substantia nigra|tissue|Histone ChIP-seq|H3K4me3=-0.063(ref=0.889); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.062(ref=0.724); liver|tissue|Histone ChIP-seq|H3K36me3=0.062(ref=0.644)
+**Top gains:** H1|cell line|Histone ChIP-seq|H3K27ac=0.071(ref=0.707); liver|tissue|Histone ChIP-seq|H3K36me3=0.070(ref=0.645); ES-I3|cell line|Histone ChIP-seq|H3K4me1=0.067(ref=0.757); HUES6|cell line|Histone ChIP-seq|H3K4me1=0.064(ref=0.773); H1|cell line|Histone ChIP-seq|H3K4me1=0.064(ref=0.819); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.062(ref=0.724); liver|tissue|Histone ChIP-seq|H3K36me3=0.062(ref=0.644); HUES64|cell line|Histone ChIP-seq|H3K4me1=0.060(ref=0.833); liver|tissue|Histone ChIP-seq|H3K36me3=0.060(ref=0.582); myoepithelial cell of mammary gland|primary cell|Histone ChIP-seq|H3K9me3=0.059(ref=0.836)
+**Top losses:** skin|tissue|RNA-seq|nan=-0.130(ref=0.894); colon|tissue|RNA-seq|nan=-0.066(ref=0.669); substantia nigra|tissue|Histone ChIP-seq|H3K4me3=-0.063(ref=0.889); thymus|tissue|Histone ChIP-seq|H3K36me3=-0.061(ref=0.809); mesodermal cell|in vitro differentiated cells|Histone ChIP-seq|H3K36me3=-0.055(ref=0.805); bone_marrow|tissue|RNA-seq|nan=-0.050(ref=0.959); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K27ac=-0.050(ref=0.758); bone_marrow|tissue|RNA-seq|nan=-0.049(ref=0.976); stomach|tissue|RNA-seq|nan=-0.049(ref=0.645); H1|cell line|Histone ChIP-seq|H3K36me3=-0.046(ref=0.896)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.1; LogProb_Ref=-0.4; EMB_cos=0.011; KL_max=0.002; KL_mean=0.001
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.1390
+- Embedding cosine distance: 0.0111
+- Embedding L2 distance: 1.0768
+- KL divergence (max): 0.0022
+- KL divergence (mean): 0.0013
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

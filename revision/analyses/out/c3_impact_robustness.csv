@@ -1,0 +1,25 @@
+cohort,condition,AUC,CI95,cohens_d,n,note
+SNV,"(a) published: benign background, in-sample",0.647,"[0.642, 0.652]",0.493,40976,
+SNV,(d) label-free background: all variants,0.643,"[0.637, 0.648]",0.475,40976,
+SNV,"(e) benign background, median/MAD",0.654,"[0.649, 0.660]",0.534,40976,
+SNV,(f) label-free background: gnomAD AF>=1% variants,0.646,"[0.640, 0.651]",0.487,40976,n_bg=2779
+SNV,(b) 5-fold locus-grouped cross-fit (gene / 1-Mb bin),0.647,"[0.642, 0.652]",0.493,40976,held-out folds only
+SNV,(c) 5-fold random cross-fit,0.647,"[0.641, 0.652]",0.493,40976,held-out folds only
+SNV,"(g) temporal: background=benign LastEvaluated<2024-01-01, test=>= 2024-01-01",0.574,"[0.564, 0.585]",0.26,10262,n_bg=2174
+SNV,"(g') temporal: same background, test=pre-cutoff (reference)",0.636,"[0.624, 0.649]",0.439,16095,
+indel,"(a) published: benign background, in-sample",0.794,"[0.778, 0.810]",0.93,13064,
+indel,(d) label-free background: all variants,0.728,"[0.711, 0.746]",0.638,13064,
+indel,"(e) benign background, median/MAD",0.798,"[0.783, 0.813]",1.104,13064,
+indel,(f) label-free background: gnomAD AF>=1% variants,0.792,"[0.776, 0.809]",0.926,13064,n_bg=271
+indel,(b) 5-fold locus-grouped cross-fit (gene / 1-Mb bin),0.789,"[0.772, 0.805]",0.909,13064,held-out folds only
+indel,(c) 5-fold random cross-fit,0.79,"[0.774, 0.807]",0.917,13064,held-out folds only
+indel,"(g) temporal: background=benign LastEvaluated<2024-01-01, test=>= 2024-01-01",0.771,"[0.751, 0.791]",0.854,5722,n_bg=428
+indel,"(g') temporal: same background, test=pre-cutoff (reference)",0.807,"[0.778, 0.833]",0.993,7340,
+all,"(a) published: benign background, in-sample",0.693,"[0.689, 0.698]",0.646,54040,
+all,(d) label-free background: all variants,0.63,"[0.626, 0.635]",0.428,54040,
+all,"(e) benign background, median/MAD",0.718,"[0.714, 0.722]",0.783,54040,
+all,(f) label-free background: gnomAD AF>=1% variants,0.708,"[0.705, 0.713]",0.701,54040,n_bg=3050
+all,(b) 5-fold locus-grouped cross-fit (gene / 1-Mb bin),0.693,"[0.689, 0.698]",0.646,54040,held-out folds only
+all,(c) 5-fold random cross-fit,0.694,"[0.690, 0.699]",0.648,54040,held-out folds only
+all,"(g) temporal: background=benign LastEvaluated<2024-01-01, test=>= 2024-01-01",0.646,"[0.637, 0.656]",0.482,15984,n_bg=2602
+all,"(g') temporal: same background, test=pre-cutoff (reference)",0.693,"[0.682, 0.703]",0.606,23435,

@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_intron
+
+### ClinVar Rationale
+DESC: Variant summary: NF1 c.61-14delT alters a non-conserved nucleotide located close to a canonical splice site and therefore could affect mRNA splicing, leading to a significantly altered protein sequence. 4/4 computational tools predict no significant impact on normal splicing. However, these predictions have yet to be confirmed by functional studies. The variant allele was found at a frequency of 0.0025 in 139090 control chromosomes in the gnomAD database, including 1 homozygote. The observed variant frequency is approximately 1009-fold of the estimated maximal expected allele frequency for a pathogenic variant in NF1 causing Noonan Syndrome and Related Conditions phenotype (2.5e-06), strongly suggesting that the variant is benign. To our knowledge, no occurrence of c.61-14delT in individuals affected with Noonan Syndrome and Related Conditions and no experimental evidence demonstrating its impact on protein function have been reported. A ClinVar submitter (evaluation after 2014) cites the variant as benign. Based on the evidence outlined above, the variant was classified as benign.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** intron=-0.011(ref=0.929); enhancer_Tissue_specific=0.008(ref=0.294); protein_coding_gene=-0.008(ref=0.850); splice_donor=-0.006(ref=0.129); splice_acceptor=-0.006(ref=0.137); 3UTR+=-0.005(ref=0.085); exon=-0.005(ref=0.124); lncRNA=-0.004(ref=0.078); skipped_exon=-0.004(ref=0.086); 5UTR+=-0.003(ref=0.148)
+**Top gains (positive delta):** None
+**Top losses (negative delta):** intron=-0.011(ref=0.929)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** H1|cell line|Histone ChIP-seq|H3K36me3=0.056(ref=0.867); neuroectodermal tumor cell line|cell line|CAGE|none=0.055(ref=0.694); H9|cell line|Histone ChIP-seq|H3K36me3=0.051(ref=0.749); H1|cell line|Histone ChIP-seq|H3K36me3=0.045(ref=0.845); H7|cell line|Histone ChIP-seq|H3K36me3=0.045(ref=0.804); HEK293|cell line|Histone ChIP-seq|H3K36me3=0.040(ref=0.889); adipose,|tissue|CAGE|none=0.036(ref=0.595); heart left ventricle|tissue|Histone ChIP-seq|H3K36me3=0.036(ref=0.676); UCSF-4|cell line|Histone ChIP-seq|H3K36me3=0.033(ref=0.796); IMR-90|cell line|Histone ChIP-seq|H3K36me3=0.033(ref=0.783)
+**Top gains:** H1|cell line|Histone ChIP-seq|H3K36me3=0.056(ref=0.867); neuroectodermal tumor cell line|cell line|CAGE|none=0.055(ref=0.694); H9|cell line|Histone ChIP-seq|H3K36me3=0.051(ref=0.749); H1|cell line|Histone ChIP-seq|H3K36me3=0.045(ref=0.845); H7|cell line|Histone ChIP-seq|H3K36me3=0.045(ref=0.804); HEK293|cell line|Histone ChIP-seq|H3K36me3=0.040(ref=0.889); adipose,|tissue|CAGE|none=0.036(ref=0.595); heart left ventricle|tissue|Histone ChIP-seq|H3K36me3=0.036(ref=0.676); UCSF-4|cell line|Histone ChIP-seq|H3K36me3=0.033(ref=0.796); IMR-90|cell line|Histone ChIP-seq|H3K36me3=0.033(ref=0.783)
+**Top losses:** heart|tissue|Histone ChIP-seq|H3K4me1=-0.023(ref=0.799); heart|tissue|Histone ChIP-seq|H3K4me1=-0.020(ref=0.855); ELR|cell line|DNase-seq|none=-0.019(ref=0.774); RWPE2|cell line|Histone ChIP-seq|H3K27ac=-0.018(ref=0.873); heart|tissue|DNase-seq|none=-0.015(ref=0.748); caudate nucleus|tissue|DNase-seq|none=-0.012(ref=0.783); large intestine|tissue|Histone ChIP-seq|H3K4me1=-0.012(ref=0.830); HUES6|cell line|Histone ChIP-seq|H3K4me1=-0.012(ref=0.878); HS-27A|cell line|DNase-seq|none=-0.012(ref=0.924); heart|tissue|Histone ChIP-seq|H3K9ac=-0.011(ref=0.711)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.0; LogProb_Ref=0.8; EMB_cos=0.000; KL_max=0.001; KL_mean=0.001
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.0244
+- Embedding cosine distance: 0.0004
+- Embedding L2 distance: -0.7827
+- KL divergence (max): 0.0010
+- KL divergence (mean): 0.0006
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

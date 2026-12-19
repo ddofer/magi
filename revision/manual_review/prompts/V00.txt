@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -5
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: The c.530_534delTGCAG (p.V177Efs*13) alteration, located in coding exon 4 of the FOXRED1 gene, consists of a deletion of 5 nucleotides from position 530 to 534, causing a translational frameshift with a predicted alternate stop codon after 13 amino acids. This alteration is expected to result in loss of function by premature protein truncation or nonsense-mediated mRNA decay. Based on the available evidence, this alteration is classified as pathogenic. | This sequence change creates a premature translational stop signal (p.Val177Glufs*13) in the FOXRED1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in FOXRED1 are known to be pathogenic (PMID: 20818383, 20858599). This variant is not present in population databases (gnomAD no frequency). This variant has not been reported in the literature in individuals affected with FOXRED1-related conditions. ClinVar contains an entry for this variant (Variation ID: 2228986). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** splice_donor=0.104(ref=0.163); skipped_exon=-0.091(ref=0.726); exon=-0.083(ref=0.870); ORF=-0.083(ref=0.854); splice_acceptor=-0.071(ref=0.188); enhancer_Tissue_specific=0.016(ref=0.192); lncRNA=-0.014(ref=0.182); 5UTR+=-0.012(ref=0.385); polyA_signal=-0.011(ref=0.072); 5UTR-=0.010(ref=0.064)
+**Top gains (positive delta):** splice_donor=0.104(ref=0.163); enhancer_Tissue_specific=0.016(ref=0.192)
+**Top losses (negative delta):** skipped_exon=-0.091(ref=0.726); exon=-0.083(ref=0.870); ORF=-0.083(ref=0.854); splice_acceptor=-0.071(ref=0.188); lncRNA=-0.014(ref=0.182); 5UTR+=-0.012(ref=0.385); polyA_signal=-0.011(ref=0.072)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** testis, adult, pool1|tissue|CAGE|none=0.141(ref=0.504); merkel cell carcinoma cell line|cell line|CAGE|none=0.130(ref=0.526); Burkitt's lymphoma cell line|cell line|CAGE|none=0.126(ref=0.509); epitheloid carcinoma cell line|cell line|CAGE|none=0.126(ref=0.513); Astrocyte - cerebral cortex,|primary cell|CAGE|none=0.122(ref=0.511); testis, adult, pool2|tissue|CAGE|none=0.121(ref=0.511); merkel cell carcinoma cell line|cell line|CAGE|none=0.120(ref=0.518); adipose,|tissue|CAGE|none=0.120(ref=0.518); acute myeloid leukemia (FAB M3) cell line|cell line|CAGE|none=0.111(ref=0.509); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=0.111(ref=0.514)
+**Top gains:** testis, adult, pool1|tissue|CAGE|none=0.141(ref=0.504); merkel cell carcinoma cell line|cell line|CAGE|none=0.130(ref=0.526); Burkitt's lymphoma cell line|cell line|CAGE|none=0.126(ref=0.509); epitheloid carcinoma cell line|cell line|CAGE|none=0.126(ref=0.513); Astrocyte - cerebral cortex,|primary cell|CAGE|none=0.122(ref=0.511); testis, adult, pool2|tissue|CAGE|none=0.121(ref=0.511); merkel cell carcinoma cell line|cell line|CAGE|none=0.120(ref=0.518); adipose,|tissue|CAGE|none=0.120(ref=0.518); acute myeloid leukemia (FAB M3) cell line|cell line|CAGE|none=0.111(ref=0.509); acute myeloid leukemia (FAB M0) cell line|cell line|CAGE|none=0.111(ref=0.514)
+**Top losses:** blood|tissue|RNA-seq|nan=-0.059(ref=0.991); blood|tissue|RNA-seq|nan=-0.055(ref=0.954); lung|tissue|RNA-seq|nan=-0.039(ref=0.999); osteoblast|primary cell|DNase-seq|none=-0.036(ref=0.896); dorsolateral prefrontal cortex|tissue|Histone ChIP-seq|H3K27ac=-0.033(ref=0.784); cervix_uteri|tissue|RNA-seq|nan=-0.032(ref=1.000); muscle|tissue|RNA-seq|nan=-0.031(ref=1.000); chorion|tissue|DNase-seq|none=-0.031(ref=0.863); psoas muscle|tissue|DNase-seq|none=-0.031(ref=0.867); salivary_gland|tissue|RNA-seq|nan=-0.030(ref=1.000)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.5; LogProb_Ref=0.4; EMB_cos=0.001; KL_max=0.541; KL_mean=0.156
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.4608
+- Embedding cosine distance: 0.0012
+- Embedding L2 distance: -0.6608
+- KL divergence (max): 0.5406
+- KL divergence (mean): 0.1562
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

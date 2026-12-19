@@ -16,6 +16,7 @@ analyses/               # Notebooks, figure scripts, generated tables, case stud
 clinvar_pipeline/       # ClinVar cohort -> signals -> LLM concordance -> figures (see its README)
 gradio_app/             # MAGI web app (Hugging Face Space; see its README)
 paper_figures/          # Print-quality regeneration of manuscript panels (see RUNBOOK.md)
+revision/               # Analyses and tables added in the NAR revision (see revision/README.md)
 data/                   # OMIA outputs and small analysis inputs
 LLM pipeline inputs/    # Inputs for the LLM rationale pipeline
 ```
@@ -114,6 +115,10 @@ Smoke outputs stay under `scratch/smoke_snp/` or `scratch/smoke_indel/`. These c
 ## Dependencies
 
 `torch`, `transformers`, `pandas`, `numpy`, `pyfaidx`, `tqdm`, `requests`. A GPU is recommended for full NTv3 inference. LLM stages read `GEMINI_API_KEY` from the environment.
+
+## License
+
+MIT; see [LICENSE](LICENSE). Comparator scores and third-party data keep their own terms.
 
 ## Citation
 

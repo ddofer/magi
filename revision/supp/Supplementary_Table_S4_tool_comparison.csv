@@ -1,0 +1,8 @@
+Tool,Main output,Mechanistic interpretation
+NTv3,"Base-resolution predictions across 21 genomic annotation elements, up to 7,362 human functional tracks, and masked language-model likelihoods",Provides the multi-species sequence-to-function signals consumed by MAGI.
+MAGI,"Reference–alternate Δ profiles, MAGI impact score, and deterministic rule-assigned mechanism (34 SNV / 39 indel rules)","Tiered deterministic rules combine predicted annotation-element shifts, DNase accessibility, indel reading-frame/MANE context, and sequence-model metrics to assign inspectable mechanism hypotheses and record triggering features."
+VEP (+ LOFTEE),"Transcript, protein, and regulatory consequence terms; LOFTEE loss-of-function confidence filters (HC/LC)",Annotates variants against reference gene models and filters putative LoF calls; optional plugins append predictive scores.
+SpliceAI,Splice donor and acceptor gain/loss probability deltas and offset positions,Pinpoints predicted splice-site disruption or cryptic site creation near annotated genes.
+AlphaGenome,"Multimodal expression, chromatin, contact-map, and splicing track predictions and variant scores","Provides tissue-specific regulatory shifts, splice-site usage, and splice-junction changes (human and mouse)."
+Borzoi,Cell- and tissue-resolved RNA-seq and regulatory track predictions and variant scores,"Captures predicted expression, splicing coverage, and polyadenylation changes (human and mouse)."
+Enformer,"Chromatin accessibility, histone modification, TF-binding, and CAGE track predictions",Predicts cis-regulatory track shifts without explicit gene-element segmentation or named mechanism rules.

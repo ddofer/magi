@@ -1,0 +1,20 @@
+**Region:** UTR_3
+
+### ClinVar Rationale
+DESC: This variant is associated with the following publications: (PMID: 15375002)
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** start_codon=0.061(ref=0.124); stop_codon=0.050(ref=0.231); polyA_signal=0.033(ref=0.082); 3UTR+=-0.024(ref=0.624); always_on_exon=-0.021(ref=0.390); intron=0.019(ref=0.720); lncRNA=-0.016(ref=0.671); protein_coding_gene=-0.015(ref=0.868); exon=-0.011(ref=0.871); skipped_exon=-0.009(ref=0.725)
+**Top gains (positive delta):** start_codon=0.061(ref=0.124); stop_codon=0.050(ref=0.231); polyA_signal=0.033(ref=0.082); intron=0.019(ref=0.720)
+**Top losses (negative delta):** 3UTR+=-0.024(ref=0.624); always_on_exon=-0.021(ref=0.390); lncRNA=-0.016(ref=0.671); protein_coding_gene=-0.015(ref=0.868); exon=-0.011(ref=0.871)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** medial frontal gyrus, newborn,|tissue|CAGE|none=0.072(ref=0.609); occipital lobe, adult,|tissue|CAGE|none=-0.050(ref=0.830); parietal lobe, newborn,|tissue|CAGE|none=0.049(ref=0.585); medial temporal gyrus - adult,|tissue|CAGE|none=-0.048(ref=0.833); occipital cortex, newborn,|tissue|CAGE|none=0.047(ref=0.587); blood|tissue|RNA-seq|nan=-0.047(ref=0.827); medial temporal gyrus, newborn,|tissue|CAGE|none=0.045(ref=0.586); locus coeruleus, adult,|tissue|CAGE|none=-0.040(ref=0.725); thalamus, adult,|tissue|CAGE|none=-0.039(ref=0.724); frontal lobe, adult, pool1|tissue|CAGE|none=-0.036(ref=0.744)
+**Top gains:** medial frontal gyrus, newborn,|tissue|CAGE|none=0.072(ref=0.609); parietal lobe, newborn,|tissue|CAGE|none=0.049(ref=0.585); occipital cortex, newborn,|tissue|CAGE|none=0.047(ref=0.587); medial temporal gyrus, newborn,|tissue|CAGE|none=0.045(ref=0.586); amygdala, newborn,|tissue|CAGE|none=0.034(ref=0.572); caudate nucleus, newborn,|tissue|CAGE|none=0.029(ref=0.582); putamen, newborn,|tissue|CAGE|none=0.027(ref=0.566); hippocampus, newborn,|tissue|CAGE|none=0.025(ref=0.587); thalamus, adult, , tech_|tissue|CAGE|none=0.022(ref=0.558); T-helper 17 cell|primary cell|Histone ChIP-seq|H3K27me3=0.020(ref=0.724)
+**Top losses:** occipital lobe, adult,|tissue|CAGE|none=-0.050(ref=0.830); medial temporal gyrus - adult,|tissue|CAGE|none=-0.048(ref=0.833); blood|tissue|RNA-seq|nan=-0.047(ref=0.827); locus coeruleus, adult,|tissue|CAGE|none=-0.040(ref=0.725); thalamus, adult,|tissue|CAGE|none=-0.039(ref=0.724); frontal lobe, adult, pool1|tissue|CAGE|none=-0.036(ref=0.744); parietal lobe, adult, pool1|tissue|CAGE|none=-0.035(ref=0.723); brain, adult, pool1|tissue|CAGE|none=-0.034(ref=0.787); cerebellum, adult, pool1|tissue|CAGE|none=-0.032(ref=0.657); paracentral gyrus, adult, pool1|tissue|CAGE|none=-0.032(ref=0.718)
+
+### MLM Sequence Context
+LLR=-0.520; MLM_Delta=-0.115; MLM_Prior=0.284; LogProb_Delta=0.6; LogProb_Ref=0.1
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

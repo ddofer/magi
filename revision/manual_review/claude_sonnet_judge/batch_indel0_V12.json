@@ -1,0 +1,1 @@
+[{"review_id": "V12", "concordance": "PARTIAL", "signal_category": "WEAK", "reason": "ORF, exon, skipped_exon, and start_codon signals show weak but directionally consistent losses supporting a frameshift/nonsense mechanism, yet magnitudes are small relative to the probability scale and embedding distances (EMB_cosine=0.0045) are negligible for such a severe rationale."}]

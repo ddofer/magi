@@ -1,0 +1,1 @@
+[{"review_id": "V81", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar gives a generic benign rationale with no specific mechanism, and BED/BW signals are all near-negligible, consistent with a benign call despite a modest MLM LLR."}]

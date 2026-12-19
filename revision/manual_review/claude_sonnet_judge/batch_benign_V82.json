@@ -1,0 +1,1 @@
+[{"review_id": "V82", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar rationale is a frequency-based automated benign call (BA1/BS2/BP4) with no specific mechanism, and NT signals are weak/negligible, so the uninformative rationale and weak signals are concordant by default."}]

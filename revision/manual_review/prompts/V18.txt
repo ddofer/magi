@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: ClinVar contains an entry for this variant (Variation ID: 2729). For these reasons, this variant has been classified as Pathogenic. Experimental studies have shown that this missense change affects BEST1 function (PMID: 11904445, 12939260, 19372599). Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt BEST1 protein function. This missense change has been observed in individual(s) with autosomal dominant Best vitelliform macular dystrophy (PMID: 9662395). It has also been observed to segregate with disease in related individuals. This variant is not present in population databases (gnomAD no frequency). This sequence change replaces glycine, which is neutral and non-polar, with glutamic acid, which is acidic and polar, at codon 299 of the BEST1 protein (p.Gly299Glu).
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** stop_codon=0.044(ref=0.142); intron=-0.041(ref=0.564); polyA_signal=0.036(ref=0.066); splice_donor=-0.027(ref=0.109); skipped_exon=-0.027(ref=0.725); splice_acceptor=0.017(ref=0.116); 5UTR+=-0.014(ref=0.402); start_codon=0.010(ref=0.093); lncRNA=-0.009(ref=0.165); 3UTR+=-0.008(ref=0.119)
+**Top gains (positive delta):** stop_codon=0.044(ref=0.142); polyA_signal=0.036(ref=0.066); splice_acceptor=0.017(ref=0.116)
+**Top losses (negative delta):** intron=-0.041(ref=0.564); splice_donor=-0.027(ref=0.109); skipped_exon=-0.027(ref=0.725); 5UTR+=-0.014(ref=0.402)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** olfactory region, adult|tissue|CAGE|none=0.127(ref=0.674); medial temporal gyrus - adult,|tissue|CAGE|none=0.117(ref=0.676); putamen, adult,|tissue|CAGE|none=0.116(ref=0.695); locus coeruleus - adult,|tissue|CAGE|none=0.115(ref=0.714); medial frontal gyrus, adult,|tissue|CAGE|none=0.114(ref=0.742); medial temporal gyrus, adult,|tissue|CAGE|none=0.113(ref=0.670); hippocampus, adult,|tissue|CAGE|none=0.112(ref=0.753); caudate nucleus, adult,|tissue|CAGE|none=0.110(ref=0.719); cerebellum, adult,|tissue|CAGE|none=0.108(ref=0.675); spinal cord - adult,|tissue|CAGE|none=0.107(ref=0.664)
+**Top gains:** olfactory region, adult|tissue|CAGE|none=0.127(ref=0.674); medial temporal gyrus - adult,|tissue|CAGE|none=0.117(ref=0.676); putamen, adult,|tissue|CAGE|none=0.116(ref=0.695); locus coeruleus - adult,|tissue|CAGE|none=0.115(ref=0.714); medial frontal gyrus, adult,|tissue|CAGE|none=0.114(ref=0.742); medial temporal gyrus, adult,|tissue|CAGE|none=0.113(ref=0.670); hippocampus, adult,|tissue|CAGE|none=0.112(ref=0.753); caudate nucleus, adult,|tissue|CAGE|none=0.110(ref=0.719); cerebellum, adult,|tissue|CAGE|none=0.108(ref=0.675); spinal cord - adult,|tissue|CAGE|none=0.107(ref=0.664)
+**Top losses:** globus pallidus, adult,|tissue|CAGE|none=-0.080(ref=0.589); cruciate ligament,|tissue|CAGE|none=-0.063(ref=0.573); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.061(ref=0.568); optic nerve,|tissue|CAGE|none=-0.055(ref=0.563); Urethra,|tissue|CAGE|none=-0.043(ref=0.550); eye - vitreous humor,|tissue|CAGE|none=-0.043(ref=0.549); muscle of trunk|tissue|Histone ChIP-seq|H3K4me1=-0.041(ref=0.787); achilles tendon,|tissue|CAGE|none=-0.041(ref=0.547); stomach|tissue|Histone ChIP-seq|H3K9me3=-0.039(ref=0.881); bone marrow, adult|tissue|CAGE|none=-0.037(ref=0.544)
+
+### MLM Sequence Context
+LLR=-1.836; MLM_Delta=-0.270; MLM_Prior=0.321; LogProb_Delta=-0.3; LogProb_Ref=0.2
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

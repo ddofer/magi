@@ -1,0 +1,1 @@
+[{"review_id": "V79", "concordance": "CONCORDANT", "signal_category": "ABSENT", "reason": "ClinVar describes a benign coding variant with intact protein function and no pathogenic mechanism, and all BED/BW deltas are negligible (<0.06) with only a mildly negative LLR, so the absence of disruptive signal matches the rationale."}]

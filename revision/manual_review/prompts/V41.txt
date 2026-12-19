@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: PKD1: PVS1, PM2
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.069(ref=0.625); enhancer_Tissue_specific=0.040(ref=0.135); splice_acceptor=-0.018(ref=0.048); 3UTR-=0.017(ref=0.048); skipped_exon=0.016(ref=0.120); protein_coding_gene=-0.015(ref=0.724); 5UTR-=-0.015(ref=0.241); polyA_signal=0.013(ref=0.029); always_on_exon=-0.012(ref=0.560); start_codon=0.011(ref=0.101)
+**Top gains (positive delta):** enhancer_Tissue_specific=0.040(ref=0.135); 3UTR-=0.017(ref=0.048); skipped_exon=0.016(ref=0.120); polyA_signal=0.013(ref=0.029); start_codon=0.011(ref=0.101); CTCF-bound=0.010(ref=0.024)
+**Top losses (negative delta):** ORF=-0.069(ref=0.625); splice_acceptor=-0.018(ref=0.048); protein_coding_gene=-0.015(ref=0.724); 5UTR-=-0.015(ref=0.241); always_on_exon=-0.012(ref=0.560); promoter_Tissue_invariant=-0.011(ref=0.100); promoter_Tissue_specific=-0.010(ref=0.115)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** bipolar neuron|in vitro differentiated cells|DNase-seq|none=0.082(ref=0.773); bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.066(ref=0.605); neural progenitor cell|in vitro differentiated cells|DNase-seq|none=0.065(ref=0.637); VCaP|cell line|Histone ChIP-seq|H3K27ac=-0.064(ref=0.775); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=0.063(ref=0.758); iPS DF 19.11|cell line|Histone ChIP-seq|H3K4me1=0.063(ref=0.790); retina|tissue|DNase-seq|none=0.058(ref=0.742); foreskin keratinocyte|primary cell|Histone ChIP-seq|H3K4me1=0.056(ref=0.798); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K36me3=-0.055(ref=0.823); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=0.054(ref=0.675)
+**Top gains:** bipolar neuron|in vitro differentiated cells|DNase-seq|none=0.082(ref=0.773); bipolar neuron|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=0.066(ref=0.605); neural progenitor cell|in vitro differentiated cells|DNase-seq|none=0.065(ref=0.637); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=0.063(ref=0.758); iPS DF 19.11|cell line|Histone ChIP-seq|H3K4me1=0.063(ref=0.790); retina|tissue|DNase-seq|none=0.058(ref=0.742); foreskin keratinocyte|primary cell|Histone ChIP-seq|H3K4me1=0.056(ref=0.798); neurosphere|primary cell|Histone ChIP-seq|H3K4me1=0.054(ref=0.675); eye|tissue|DNase-seq|none=0.053(ref=0.634); eye|tissue|DNase-seq|none=0.052(ref=0.639)
+**Top losses:** VCaP|cell line|Histone ChIP-seq|H3K27ac=-0.064(ref=0.775); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K36me3=-0.055(ref=0.823); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K36me3=-0.052(ref=0.764); IMR-90|cell line|Histone ChIP-seq|H3K27ac=-0.048(ref=0.649); K562|cell line|Histone ChIP-seq|H3K36me3=-0.046(ref=0.743); duodenal mucosa|tissue|Histone ChIP-seq|H3K36me3=-0.045(ref=0.886); CD4-positive, CD25-positive, alpha-beta regulatory T cell|primary cell|Histone ChIP-seq|H3K36me3=-0.044(ref=0.669); HUES64|cell line|Histone ChIP-seq|H3K36me3=-0.042(ref=0.751); mucosa of rectum|tissue|Histone ChIP-seq|H3K36me3=-0.041(ref=0.741); KOPT-K1|cell line|Histone ChIP-seq|H3K36me3=-0.041(ref=0.854)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.8; LogProb_Ref=0.5; EMB_cos=0.004; KL_max=0.338; KL_mean=0.170
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.8305
+- Embedding cosine distance: 0.0037
+- Embedding L2 distance: -0.3965
+- KL divergence (max): 0.3379
+- KL divergence (mean): 0.1703
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

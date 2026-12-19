@@ -23,7 +23,8 @@ routinely reject.
 | Panel | Content matches published? | Files |
 |---|---|---|
 | **Fig 5d** MAGI app region tracks | ✅ **yes** — same 10 tracks, Δ agree to ≤0.012 | `fig5/mat1a_gly336arg_region_tracks_*` |
-| **Fig 6c** MAGI app region tracks | ✅ **yes** — same 10 tracks, Δ agree to ≤0.008 | `fig6/alox15b_rs9895916_region_tracks_*` |
+| **Fig 6c** MAGI app region tracks (**Fig 7c** in manuscript V15) | ✅ **yes** — same 10 tracks, Δ agree to ≤0.008 (Sept bf16 run) | `fig6/alox15b_rs9895916_region_tracks_*` |
+| **Fig 7c** (V15), sized for its ~82 × 98 mm slot | ✅ same 10 tracks and order; fp32 run of 2026-12-06, Δ within 0.023 of the old screenshot | `fig7c_alox15b/` |
 | **Fig 5b** MAT1A transcript models | ✅ yes — authentic Ensembl vector export | `fig5/fig5b_*` |
 | **Fig 5c** MAT1A transcript alignment | ✅ yes — recomputed from Ensembl REST | `fig5/fig5c_*` |
 | **Fig 7a** GLA transcript schematic | ✅ yes — 16 transcripts, exon edges within 0.3% | `fig7/fig7a_*` |

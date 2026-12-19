@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -2
+**Region:** gene,mRNA,mRNA_intron
+
+### ClinVar Rationale
+DESC: Class 1 not pathogenic based on frequency >1% in an outbred sampleset. Frequency 0.3598 (European), 0.7262 (African), 0.3977 (Admixed American/Latino), 0.3661 (East Asian), 0.5225 (South Asian), derived from 1000 genomes (2013-05-02).
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.056(ref=0.338); enhancer_Tissue_invariant=-0.030(ref=0.131); promoter_Tissue_specific=-0.013(ref=0.050); CTCF-bound=-0.011(ref=0.142); intron=0.009(ref=0.890); 5UTR-=-0.007(ref=0.056); stop_codon=-0.004(ref=0.030); ORF=-0.004(ref=0.046); 5UTR+=-0.003(ref=0.023); promoter_Tissue_invariant=-0.002(ref=0.030)
+**Top gains (positive delta):** None
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.056(ref=0.338); enhancer_Tissue_invariant=-0.030(ref=0.131); promoter_Tissue_specific=-0.013(ref=0.050); CTCF-bound=-0.011(ref=0.142)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** neuroectodermal tumor cell line|cell line|CAGE|none=-0.098(ref=0.776); optic nerve,|tissue|CAGE|none=-0.074(ref=0.832); heart - tricuspid valve, adult|tissue|CAGE|none=-0.067(ref=0.649); eye - muscle inferior rectus,|tissue|CAGE|none=-0.065(ref=0.710); eye - vitreous humor,|tissue|CAGE|none=-0.062(ref=0.703); eye - muscle lateral,|tissue|CAGE|none=-0.060(ref=0.698); Fingernail (including nail plate, eponychium and hyponychium),|tissue|CAGE|none=-0.060(ref=0.761); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.059(ref=0.934); carcinoid cell line|cell line|CAGE|none=-0.057(ref=0.683); Skin - palm,|tissue|CAGE|none=-0.054(ref=0.677)
+**Top gains:** tongue epidermis (fungiform papillae),|tissue|CAGE|none=0.049(ref=0.558); eye - muscle inferior rectus,|tissue|CAGE|none=0.025(ref=0.547); HepG2|cell line|Histone ChIP-seq|H3K4me1=0.025(ref=0.592); spinal cord|tissue|Histone ChIP-seq|H3K36me3=0.022(ref=0.833); H54|cell line|DNase-seq|none=0.020(ref=0.774); chorion|tissue|DNase-seq|none=0.018(ref=0.688); H1|cell line|DNase-seq|none=0.018(ref=0.598); H7|cell line|DNase-seq|none=0.017(ref=0.661); hepatocyte|primary cell|DNase-seq|none=0.017(ref=0.766); eye - muscle superior,|tissue|CAGE|none=0.016(ref=0.538)
+**Top losses:** neuroectodermal tumor cell line|cell line|CAGE|none=-0.098(ref=0.776); optic nerve,|tissue|CAGE|none=-0.074(ref=0.832); heart - tricuspid valve, adult|tissue|CAGE|none=-0.067(ref=0.649); eye - muscle inferior rectus,|tissue|CAGE|none=-0.065(ref=0.710); eye - vitreous humor,|tissue|CAGE|none=-0.062(ref=0.703); eye - muscle lateral,|tissue|CAGE|none=-0.060(ref=0.698); Fingernail (including nail plate, eponychium and hyponychium),|tissue|CAGE|none=-0.060(ref=0.761); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.059(ref=0.934); carcinoid cell line|cell line|CAGE|none=-0.057(ref=0.683); Skin - palm,|tissue|CAGE|none=-0.054(ref=0.677)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=1.2; LogProb_Ref=0.0; EMB_cos=0.000; KL_max=0.314; KL_mean=0.168
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 1.2075
+- Embedding cosine distance: 0.0004
+- Embedding L2 distance: -0.7730
+- KL divergence (max): 0.3138
+- KL divergence (mean): 0.1681
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This variant is not present in population databases (ExAC no frequency). This sequence change replaces glycine with arginine at codon 359 of the DNM1 protein (p.Gly359Arg). The glycine residue is highly conserved and there is a moderate physicochemical difference between glycine and arginine. This variant has been observed to be de novo in individuals affected with early infantile epileptic encephalopathy¬†(PMID: 28667181, Invitae). ClinVar contains an entry for this variant (Variation ID:¬†520737). For these reasons, this variant has been classified as Pathogenic. Algorithms developed to predict the effect of missense changes on protein structure and function (SIFT, PolyPhen-2, Align-GVGD) all suggest that this variant is likely to be disruptive, but these predictions have not been confirmed by published functional studies and their clinical significance is uncertain. A variant that disrupts the p.Gly359 amino acid residue in DNM1 has been observed in an affected individual (PMID: 25262651). This suggests that it is a clinically significant residue, and that other variants that disrupt this residue are likely to be causative of disease.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** start_codon=0.025(ref=0.060); 5UTR+=0.023(ref=0.124); always_on_exon=-0.018(ref=0.864); lncRNA=0.018(ref=0.163); stop_codon=0.015(ref=0.060); splice_donor=-0.014(ref=0.060); polyA_signal=0.010(ref=0.022); intron=0.009(ref=0.167); splice_acceptor=0.009(ref=0.032); 3UTR+=0.008(ref=0.066)
+**Top gains (positive delta):** start_codon=0.025(ref=0.060); 5UTR+=0.023(ref=0.124); lncRNA=0.018(ref=0.163); stop_codon=0.015(ref=0.060); polyA_signal=0.010(ref=0.022)
+**Top losses (negative delta):** always_on_exon=-0.018(ref=0.864); splice_donor=-0.014(ref=0.060)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** globus pallidus, adult,|tissue|CAGE|none=-0.263(ref=0.792); frontal lobe, adult, pool1|tissue|CAGE|none=-0.234(ref=0.863); insula, adult, pool1|tissue|CAGE|none=-0.231(ref=0.862); thalamus, adult,|tissue|CAGE|none=-0.227(ref=0.856); nucleus accumbens, adult, pool1|tissue|CAGE|none=-0.225(ref=0.864); occipital pole, adult, pool1|tissue|CAGE|none=-0.216(ref=0.902); CD14+CD16- Monocytes,|primary cell|CAGE|none=-0.215(ref=0.817); parietal lobe, adult, pool1|tissue|CAGE|none=-0.214(ref=0.879); Mast cell,|primary cell|CAGE|none=-0.208(ref=0.777); diencephalon, adult|tissue|CAGE|none=-0.208(ref=0.885)
+**Top gains:** heart, adult, pool1|tissue|CAGE|none=0.112(ref=0.779); malignant trichilemmal cyst cell line|cell line|CAGE|none=0.061(ref=0.633); promyelocytes/myelocytes PMC,|primary cell|CAGE|none=0.060(ref=0.550); kidney|tissue|Histone ChIP-seq|H3K9me3=0.053(ref=0.673); kidney|tissue|Histone ChIP-seq|H3K4me3=0.050(ref=0.628); BE2C|cell line|DNase-seq|none=0.048(ref=0.712); EL|cell line|DNase-seq|none=0.045(ref=0.607); RWPE1|cell line|Histone ChIP-seq|H3K27ac=0.044(ref=0.754); HS-27A|cell line|DNase-seq|none=0.044(ref=0.640); eye - muscle superior,|tissue|CAGE|none=0.043(ref=0.543)
+**Top losses:** globus pallidus, adult,|tissue|CAGE|none=-0.263(ref=0.792); frontal lobe, adult, pool1|tissue|CAGE|none=-0.234(ref=0.863); insula, adult, pool1|tissue|CAGE|none=-0.231(ref=0.862); thalamus, adult,|tissue|CAGE|none=-0.227(ref=0.856); nucleus accumbens, adult, pool1|tissue|CAGE|none=-0.225(ref=0.864); occipital pole, adult, pool1|tissue|CAGE|none=-0.216(ref=0.902); CD14+CD16- Monocytes,|primary cell|CAGE|none=-0.215(ref=0.817); parietal lobe, adult, pool1|tissue|CAGE|none=-0.214(ref=0.879); Mast cell,|primary cell|CAGE|none=-0.208(ref=0.777); diencephalon, adult|tissue|CAGE|none=-0.208(ref=0.885)
+
+### MLM Sequence Context
+LLR=-0.084; MLM_Delta=-0.016; MLM_Prior=0.198; LogProb_Delta=1.0; LogProb_Ref=-0.1
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

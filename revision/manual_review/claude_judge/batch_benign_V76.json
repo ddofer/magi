@@ -1,0 +1,1 @@
+[{"review_id": "V76", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "The ClinVar rationale is minimal (a bare publication reference with no stated mechanism) and all BED/BW deltas are negligible (<0.08) with only a mild LLR of -0.52, so both sources are uninformative and agree by default."}]

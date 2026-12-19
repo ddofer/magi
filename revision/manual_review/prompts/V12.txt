@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: This sequence change creates a premature translational stop signal (p.Gly169Alafs*95) in the NR0B1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in NR0B1 are known to be pathogenic (PMID: 7990958, 15841486). This variant is not present in population databases (gnomAD no frequency). This premature translational stop signal has been observed in individual(s) with clinical features of congenital adrenal hypoplasia (PMID: 9529340, 11748852). ClinVar contains an entry for this variant (Variation ID: 10970). For these reasons, this variant has been classified as Pathogenic. | PVS1 PM2 PS4_Moderate
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=-0.126(ref=0.579); ORF=-0.096(ref=0.699); skipped_exon=-0.068(ref=0.714); intron=0.064(ref=0.233); 5UTR+=0.054(ref=0.177); exon=-0.042(ref=0.818); 5UTR-=0.040(ref=0.305); protein_coding_gene=-0.031(ref=0.750); promoter_Tissue_invariant=0.030(ref=0.101); start_codon=-0.024(ref=0.174)
+**Top gains (positive delta):** intron=0.064(ref=0.233); 5UTR+=0.054(ref=0.177); 5UTR-=0.040(ref=0.305); promoter_Tissue_invariant=0.030(ref=0.101); promoter_Tissue_specific=0.014(ref=0.525); always_on_exon=0.012(ref=0.124); splice_donor=0.011(ref=0.101)
+**Top losses (negative delta):** enhancer_Tissue_specific=-0.126(ref=0.579); ORF=-0.096(ref=0.699); skipped_exon=-0.068(ref=0.714); exon=-0.042(ref=0.818); protein_coding_gene=-0.031(ref=0.750); start_codon=-0.024(ref=0.174)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** iPS DF 19.7|cell line|DNase-seq|none=-0.122(ref=0.943); testis, adult, pool1|tissue|CAGE|none=0.098(ref=0.701); medial temporal gyrus, newborn,|tissue|CAGE|none=0.097(ref=0.594); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.093(ref=0.877); caudate nucleus, newborn,|tissue|CAGE|none=0.092(ref=0.631); skeletal muscle tissue|tissue|Histone ChIP-seq|H3K4me3=-0.092(ref=0.757); hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.092(ref=0.813); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.091(ref=0.817); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.089(ref=0.822); ELR|cell line|DNase-seq|none=-0.086(ref=0.840)
+**Top gains:** testis, adult, pool1|tissue|CAGE|none=0.098(ref=0.701); medial temporal gyrus, newborn,|tissue|CAGE|none=0.097(ref=0.594); caudate nucleus, newborn,|tissue|CAGE|none=0.092(ref=0.631); amygdala, newborn,|tissue|CAGE|none=0.085(ref=0.613); occipital cortex, newborn,|tissue|CAGE|none=0.080(ref=0.593); frontal lobe, adult, pool1|tissue|CAGE|none=0.069(ref=0.604); Clontech Human Universal Reference Total RNA, pool1|tissue|CAGE|none=0.063(ref=0.610); postcentral gyrus, adult, pool1|tissue|CAGE|none=0.062(ref=0.623); temporal lobe, adult, pool1|tissue|CAGE|none=0.061(ref=0.614); insula, adult, pool1|tissue|CAGE|none=0.060(ref=0.597)
+**Top losses:** iPS DF 19.7|cell line|DNase-seq|none=-0.122(ref=0.943); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.093(ref=0.877); skeletal muscle tissue|tissue|Histone ChIP-seq|H3K4me3=-0.092(ref=0.757); hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.092(ref=0.813); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.091(ref=0.817); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.089(ref=0.822); ELR|cell line|DNase-seq|none=-0.086(ref=0.840); common myeloid progenitor, CD34-positive|primary cell|DNase-seq|none=-0.084(ref=0.869); kidney|tissue|Histone ChIP-seq|H3K4me3=-0.083(ref=0.771); L1-S8|cell line|DNase-seq|none=-0.082(ref=0.935)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.3; LogProb_Ref=0.8; EMB_cos=0.005; KL_max=0.409; KL_mean=0.207
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.2579
+- Embedding cosine distance: 0.0045
+- Embedding L2 distance: -0.3153
+- KL divergence (max): 0.4092
+- KL divergence (mean): 0.2065
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

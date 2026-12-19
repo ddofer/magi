@@ -1,0 +1,10 @@
+pair,variant_class,n,exact,kappa,binary,kappa_binary
+gemini vs claude,SNV,45,0.711,0.581,0.844,0.667
+gemini vs claude,indel,30,0.767,0.65,0.933,0.857
+gemini vs claude,all,75,0.733,0.608,0.88,0.743
+gemini vs claude_sonnet,SNV,45,0.8,0.7,0.844,0.632
+gemini vs claude_sonnet,indel,30,0.633,0.45,0.833,0.571
+gemini vs claude_sonnet,all,75,0.733,0.6,0.84,0.609
+claude vs claude_sonnet,SNV,45,0.689,0.552,0.822,0.608
+claude vs claude_sonnet,indel,30,0.533,0.317,0.767,0.462
+claude vs claude_sonnet,all,75,0.627,0.455,0.8,0.551

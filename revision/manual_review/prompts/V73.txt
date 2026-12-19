@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Frameshift variant predicted to result in protein truncation, as the last 53 amino acids are replaced with 23 different amino acids, and other loss-of-function variants have been reported downstream in HGMD.; This variant is associated with the following publications: (PMID: 30394349)
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.135(ref=0.823); 3UTR-=0.128(ref=0.125); intron=-0.116(ref=0.773); stop_codon=0.087(ref=0.140); 5UTR-=0.086(ref=0.177); skipped_exon=0.083(ref=0.624); 3UTR+=0.059(ref=0.126); start_codon=0.048(ref=0.123); always_on_exon=-0.037(ref=0.270); lncRNA=-0.036(ref=0.165)
+**Top gains (positive delta):** 3UTR-=0.128(ref=0.125); stop_codon=0.087(ref=0.140); 5UTR-=0.086(ref=0.177); skipped_exon=0.083(ref=0.624); 3UTR+=0.059(ref=0.126); start_codon=0.048(ref=0.123); exon=0.029(ref=0.838); enhancer_Tissue_specific=0.024(ref=0.032); polyA_signal=0.013(ref=0.083)
+**Top losses (negative delta):** ORF=-0.135(ref=0.823); intron=-0.116(ref=0.773); always_on_exon=-0.037(ref=0.270); lncRNA=-0.036(ref=0.165); splice_acceptor=-0.033(ref=0.110); protein_coding_gene=-0.019(ref=0.945); promoter_Tissue_invariant=-0.011(ref=0.091)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** testis, adult, pool1|tissue|CAGE|none=0.097(ref=0.760); Synoviocyte,|primary cell|CAGE|none=0.092(ref=0.680); liver, adult, pool1|tissue|CAGE|none=0.091(ref=0.783); thyroid, adult, pool1|tissue|CAGE|none=0.086(ref=0.681); mature adipocyte,|primary cell|CAGE|none=0.084(ref=0.616); adipose tissue, adult, pool1|tissue|CAGE|none=0.079(ref=0.665); small intestine, adult, pool1|tissue|CAGE|none=0.077(ref=0.726); muscle of leg|tissue|DNase-seq|none=0.076(ref=0.848); colon, adult, pool1|tissue|CAGE|none=0.074(ref=0.769); muscle of leg|tissue|DNase-seq|none=0.073(ref=0.824)
+**Top gains:** testis, adult, pool1|tissue|CAGE|none=0.097(ref=0.760); Synoviocyte,|primary cell|CAGE|none=0.092(ref=0.680); liver, adult, pool1|tissue|CAGE|none=0.091(ref=0.783); thyroid, adult, pool1|tissue|CAGE|none=0.086(ref=0.681); mature adipocyte,|primary cell|CAGE|none=0.084(ref=0.616); adipose tissue, adult, pool1|tissue|CAGE|none=0.079(ref=0.665); small intestine, adult, pool1|tissue|CAGE|none=0.077(ref=0.726); muscle of leg|tissue|DNase-seq|none=0.076(ref=0.848); colon, adult, pool1|tissue|CAGE|none=0.074(ref=0.769); muscle of leg|tissue|DNase-seq|none=0.073(ref=0.824)
+**Top losses:** mesenchymal stem cell|primary cell|Histone ChIP-seq|H3K4me1=-0.051(ref=0.849); adrenal gland|tissue|Histone ChIP-seq|H3K27ac=-0.043(ref=0.889); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.041(ref=0.695); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K4me1=-0.037(ref=0.728); endocrine pancreas|tissue|Histone ChIP-seq|H3K4me1=-0.037(ref=0.699); adipocyte|in vitro differentiated cells|Histone ChIP-seq|H3K4me1=-0.036(ref=0.940); adrenal gland|tissue|Histone ChIP-seq|H3K4me1=-0.034(ref=0.950); hepatocyte|primary cell|DNase-seq|none=-0.032(ref=0.704); adipocyte|in vitro differentiated cells|Histone ChIP-seq|H3K4me3=-0.032(ref=0.792); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K4me1=-0.030(ref=0.960)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.2; LogProb_Ref=0.5; EMB_cos=0.003; KL_max=0.007; KL_mean=0.004
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.1568
+- Embedding cosine distance: 0.0035
+- Embedding L2 distance: -0.3949
+- KL divergence (max): 0.0073
+- KL divergence (mean): 0.0043
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

@@ -1,0 +1,1 @@
+[{"review_id": "V75", "concordance": "CONCORDANT", "signal_category": "ABSENT", "reason": "The ClinVar rationale is a purely frequency-based automated benign classification with no functional mechanism, and all BED/BW deltas are negligible (<0.12) with a slightly positive LLR (0.214), so the absence of disruptive signal agrees with the benign call."}]

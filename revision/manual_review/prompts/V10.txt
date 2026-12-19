@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -4
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant identified in a genome or exome case(s) and assessed due to predicted null impact of the variant or pathogenic assertions in the literature or databases. Disclaimer: This variant has not undergone full assessment. The following are preliminary notes: VQSRTrancheINDEL97.00to99.00 (11.52% South Asian) | This alteration is classified as benign based on a combination of the following: seen in unaffected individuals, population frequency, intact protein function, lack of segregation with disease, co-occurrence, RNA analysis, in silico models, amino acid conservation, lack of disease association in case-control studies, and/or the mechanism of disease or impacted region is inconsistent with a known cause of pathogenicity.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** ORF=-0.166(ref=0.835); protein_coding_gene=-0.094(ref=0.806); 3UTR+=0.084(ref=0.101); exon=-0.070(ref=0.870); 5UTR+=0.045(ref=0.273); always_on_exon=-0.044(ref=0.649); start_codon=0.033(ref=0.071); 3UTR-=0.033(ref=0.055); lncRNA=0.021(ref=0.158); stop_codon=0.018(ref=0.065)
+**Top gains (positive delta):** 3UTR+=0.084(ref=0.101); 5UTR+=0.045(ref=0.273); start_codon=0.033(ref=0.071); 3UTR-=0.033(ref=0.055); lncRNA=0.021(ref=0.158); stop_codon=0.018(ref=0.065); 5UTR-=0.013(ref=0.018); intron=0.012(ref=0.103); polyA_signal=0.011(ref=0.031); enhancer_Tissue_invariant=0.011(ref=0.029)
+**Top losses (negative delta):** ORF=-0.166(ref=0.835); protein_coding_gene=-0.094(ref=0.806); exon=-0.070(ref=0.870); always_on_exon=-0.044(ref=0.649); skipped_exon=-0.011(ref=0.245); splice_acceptor=-0.011(ref=0.070)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** breast carcinoma cell line|cell line|CAGE|none=0.189(ref=0.691); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=0.181(ref=0.618); thalamus, adult, , tech_|tissue|CAGE|none=0.175(ref=0.570); Krukenberg tumor cell line|cell line|CAGE|none=0.164(ref=0.565); glassy cell carcinoma cell line|cell line|CAGE|none=0.157(ref=0.697); skeletal muscle - soleus muscle,|tissue|CAGE|none=0.153(ref=0.587); carcinoid cell line|cell line|CAGE|none=0.153(ref=0.624); medial temporal gyrus, adult, , tech_|tissue|CAGE|none=0.147(ref=0.563); H1|cell line|Histone ChIP-seq|H3K4me1=0.147(ref=0.762); substantia nigra, newborn,|tissue|CAGE|none=0.147(ref=0.664)
+**Top gains:** breast carcinoma cell line|cell line|CAGE|none=0.189(ref=0.691); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=0.181(ref=0.618); thalamus, adult, , tech_|tissue|CAGE|none=0.175(ref=0.570); Krukenberg tumor cell line|cell line|CAGE|none=0.164(ref=0.565); glassy cell carcinoma cell line|cell line|CAGE|none=0.157(ref=0.697); skeletal muscle - soleus muscle,|tissue|CAGE|none=0.153(ref=0.587); carcinoid cell line|cell line|CAGE|none=0.153(ref=0.624); medial temporal gyrus, adult, , tech_|tissue|CAGE|none=0.147(ref=0.563); H1|cell line|Histone ChIP-seq|H3K4me1=0.147(ref=0.762); substantia nigra, newborn,|tissue|CAGE|none=0.147(ref=0.664)
+**Top losses:** medial temporal gyrus - adult,|tissue|CAGE|none=-0.144(ref=0.784); brain, adult, pool1|tissue|CAGE|none=-0.141(ref=0.802); adipose,|tissue|CAGE|none=-0.121(ref=0.820); retina, adult, pool1|tissue|CAGE|none=-0.119(ref=0.850); caudate nucleus, adult,|tissue|CAGE|none=-0.117(ref=0.801); putamen, adult,|tissue|CAGE|none=-0.116(ref=0.773); medial frontal gyrus, adult,|tissue|CAGE|none=-0.116(ref=0.817); eye, fetal,|tissue|CAGE|none=-0.113(ref=0.780); pons, adult, pool1|tissue|CAGE|none=-0.112(ref=0.829); occipital lobe, fetal,|tissue|CAGE|none=-0.111(ref=0.791)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=0.2; LogProb_Ref=0.8; EMB_cos=0.006; KL_max=0.758; KL_mean=0.473
+
+**Detailed Indel Metrics:**
+- Log-probability delta: 0.2226
+- Embedding cosine distance: 0.0057
+- Embedding L2 distance: -0.1948
+- KL divergence (max): 0.7583
+- KL divergence (mean): 0.4730
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

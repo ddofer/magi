@@ -1,0 +1,1 @@
+[{"review_id": "V82", "concordance": "CONCORDANT", "signal_category": "ABSENT", "reason": "The rationale is a purely frequency-based benign classification (BA1/BS2/BP4) with no functional mechanism, and NT shows negligible BED/BW deltas (all |delta| < 0.07) with a positive LLR (+1.305), so both are uninformative/tolerant and agree."}]

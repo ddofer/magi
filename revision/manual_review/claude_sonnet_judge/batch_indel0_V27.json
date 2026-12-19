@@ -1,0 +1,1 @@
+[{"review_id": "V27", "concordance": "PARTIAL", "signal_category": "WEAK", "reason": "ORF/exon/skipped_exon BED losses are only modest (~0.05-0.11) and EMB_cosine_dist is negligible (0.012), so signals weakly and only partially support the described BRCA1 frameshift/premature-stop pathogenic mechanism."}]

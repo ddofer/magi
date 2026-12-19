@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This alteration is classified as benign based on a combination of the following: seen in unaffected individuals, population frequency, intact protein function, lack of segregation with disease, co-occurrence, RNA analysis, in silico models, amino acid conservation, lack of disease association in case-control studies, and/or the mechanism of disease or impacted region is inconsistent with a known cause of pathogenicity.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** start_codon=0.049(ref=0.092); enhancer_Tissue_specific=0.030(ref=0.520); polyA_signal=0.029(ref=0.050); stop_codon=0.024(ref=0.076); ORF=-0.013(ref=0.906); always_on_exon=0.010(ref=0.152); 5UTR-=0.010(ref=0.142); splice_acceptor=-0.006(ref=0.070); 3UTR-=0.006(ref=0.030); enhancer_Tissue_invariant=0.005(ref=0.041)
+**Top gains (positive delta):** start_codon=0.049(ref=0.092); enhancer_Tissue_specific=0.030(ref=0.520); polyA_signal=0.029(ref=0.050); stop_codon=0.024(ref=0.076); always_on_exon=0.010(ref=0.152)
+**Top losses (negative delta):** ORF=-0.013(ref=0.906)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** muscle of leg|tissue|Histone ChIP-seq|H3K4me1=0.085(ref=0.743); ovary, adult, pool1|tissue|CAGE|none=0.077(ref=0.571); testis, adult, pool1|tissue|CAGE|none=0.062(ref=0.590); iPS DF 19.11|cell line|Histone ChIP-seq|H3K4me1=0.059(ref=0.682); stomach|tissue|Histone ChIP-seq|H3K4me1=0.056(ref=0.715); HepG2|cell line|Histone ChIP-seq|H3K27me3=0.048(ref=0.654); penis, adult|tissue|CAGE|none=0.046(ref=0.534); adipose tissue, adult, pool1|tissue|CAGE|none=0.045(ref=0.545); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K4me1=0.044(ref=0.642); muscle of trunk|tissue|Histone ChIP-seq|H3K36me3=0.043(ref=0.632)
+**Top gains:** muscle of leg|tissue|Histone ChIP-seq|H3K4me1=0.085(ref=0.743); ovary, adult, pool1|tissue|CAGE|none=0.077(ref=0.571); testis, adult, pool1|tissue|CAGE|none=0.062(ref=0.590); iPS DF 19.11|cell line|Histone ChIP-seq|H3K4me1=0.059(ref=0.682); stomach|tissue|Histone ChIP-seq|H3K4me1=0.056(ref=0.715); HepG2|cell line|Histone ChIP-seq|H3K27me3=0.048(ref=0.654); penis, adult|tissue|CAGE|none=0.046(ref=0.534); adipose tissue, adult, pool1|tissue|CAGE|none=0.045(ref=0.545); subcutaneous abdominal adipose tissue|tissue|Histone ChIP-seq|H3K4me1=0.044(ref=0.642); muscle of trunk|tissue|Histone ChIP-seq|H3K36me3=0.043(ref=0.632)
+**Top losses:** gastrocnemius medialis|tissue|DNase-seq|none=-0.017(ref=0.629); placenta|tissue|DNase-seq|none=-0.014(ref=0.644); mammary epithelial cell|primary cell|DNase-seq|none=-0.013(ref=0.668); foreskin keratinocyte|primary cell|DNase-seq|none=-0.013(ref=0.585)
+
+### MLM Sequence Context
+LLR=-2.059; MLM_Delta=-0.265; MLM_Prior=0.304; LogProb_Delta=-0.8; LogProb_Ref=0.2
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

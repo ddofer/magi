@@ -1,0 +1,92 @@
+[
+  {
+    "review_id": "V03",
+    "concordance": "CONCORDANT",
+    "signal_category": "WEAK",
+    "reason": "Rationale only states the missense affects TRPV4 function; BED/BW deltas are minimal but MLM shows a strong negative LLR consistent with disruption of a functionally important residue."
+  },
+  {
+    "review_id": "V04",
+    "concordance": "DISCORDANT",
+    "signal_category": "ABSENT",
+    "reason": "Experimental evidence shows severe reduction in GAA enzyme activity, but BED/BW deltas are minimal and MLM LLR is near zero, so NT fails to capture the described functional disruption."
+  },
+  {
+    "review_id": "V05",
+    "concordance": "CONCORDANT",
+    "signal_category": "WEAK",
+    "reason": "Generic missense-disruption rationale is supported by a moderate-to-strong negative MLM LLR indicating loss of sequence constraint, though BED/BW deltas are all small."
+  },
+  {
+    "review_id": "V07",
+    "concordance": "PARTIAL",
+    "signal_category": "STRONG",
+    "reason": "Rationale claims a highly conserved residue, but MLM LLR is only weakly negative; strong BW transcriptional gains occur in liver, PAH's expression site, rather than reflecting the stated conservation mechanism."
+  },
+  {
+    "review_id": "V13",
+    "concordance": "PARTIAL",
+    "signal_category": "STRONG",
+    "reason": "BW shows strong, disease-relevant loss in monocytes/neutrophils/NK cells matching NADPH-oxidase phagocyte biology, but MLM shows no sequence constraint despite the rationale's claim of a highly conserved residue."
+  },
+  {
+    "review_id": "V09",
+    "concordance": "CONCORDANT",
+    "signal_category": "MODERATE",
+    "reason": "Generic 'deleterious effect on protein structure/function' rationale is supported by a moderate negative MLM LLR, though BED signals are weak and BW tissue changes are large but not clearly peripheral-nerve specific."
+  },
+  {
+    "review_id": "V14",
+    "concordance": "CONCORDANT",
+    "signal_category": "MODERATE",
+    "reason": "Moderate negative MLM LLR supports the REVEL-based damaging prediction, and BW losses concentrate in vascular endothelial cell types consistent with DLL4's role in angiogenesis."
+  },
+  {
+    "review_id": "V15",
+    "concordance": "CONCORDANT",
+    "signal_category": "MODERATE",
+    "reason": "Generic 'disrupts protein function' rationale is supported by a moderate negative MLM LLR and BW changes concentrated in lymphocyte-lineage tissues relevant to CD27 biology."
+  },
+  {
+    "review_id": "V16",
+    "concordance": "CONCORDANT",
+    "signal_category": "WEAK",
+    "reason": "ClinVar itself states conservation/computational tools do not support impact, matching the near-neutral, slightly positive MLM LLR and weak BED/BW deltas."
+  },
+  {
+    "review_id": "V17",
+    "concordance": "DISCORDANT",
+    "signal_category": "WEAK",
+    "reason": "Rationale implies Arg355 is a clinically critical residue, but MLM LLR is strongly positive (alt favored), contradicting expected sequence constraint, and BED/BW show no liver-relevant support for citrin dysfunction."
+  },
+  {
+    "review_id": "V18",
+    "concordance": "CONCORDANT",
+    "signal_category": "WEAK",
+    "reason": "Strong negative MLM LLR supports the experimentally-confirmed functional disruption of BEST1, even though BED/BW signals are weak and not clearly RPE-specific."
+  },
+  {
+    "review_id": "V19",
+    "concordance": "DISCORDANT",
+    "signal_category": "WEAK",
+    "reason": "Rationale explicitly describes a highly conserved glycine essential for triple-helix stability, but MLM LLR is near zero/slightly positive, and BED/BW show no kidney/glomerular-relevant support for this collagen mechanism."
+  },
+  {
+    "review_id": "V20",
+    "concordance": "PARTIAL",
+    "signal_category": "STRONG",
+    "reason": "BW shows strong adrenal-gland-specific chromatin/accessibility gains matching CYP21A2's steroidogenic tissue, but MLM shows no protein-level sequence constraint (LLR positive, delta~0) despite the rationale's functional-disruption claim."
+  },
+  {
+    "review_id": "V21",
+    "concordance": "DISCORDANT",
+    "signal_category": "STRONG",
+    "reason": "MLM LLR is positive, contradicting the rationale's cysteine-residue conservation argument, and although BW shows very large losses in vascular/endothelial tissue, this reflects regulatory rather than the described disulfide-bond structural mechanism."
+  },
+  {
+    "review_id": "V22",
+    "concordance": "DISCORDANT",
+    "signal_category": "STRONG",
+    "reason": "Despite a benign classification implying no functional impact, NT shows a strong negative MLM LLR and large widespread BW losses, contradicting the expected lack of disruption."
+  }
+]

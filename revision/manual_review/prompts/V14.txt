@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: The NM_019074.4:c.1169G>A variant in DLL4 is not found in population database (no frequency in gnomAD v4.1.0). REVEL score for this missense variant is 0.918. A different missense change in the same amino acid has been found before in a proband with the same phenotype (PMID: 26299364). The following ACMG/AMP criteria were applied in classifying this variant: PM2, PP3_moderate, PM5.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** polyA_signal=0.030(ref=0.076); ORF=-0.020(ref=0.789); start_codon=-0.010(ref=0.116); stop_codon=0.008(ref=0.063); enhancer_Tissue_specific=-0.008(ref=0.098); 5UTR+=0.007(ref=0.227); intron=0.005(ref=0.068); protein_coding_gene=-0.004(ref=0.886); 3UTR+=0.004(ref=0.073); promoter_Tissue_specific=0.003(ref=0.024)
+**Top gains (positive delta):** polyA_signal=0.030(ref=0.076)
+**Top losses (negative delta):** ORF=-0.020(ref=0.789); start_codon=-0.010(ref=0.116)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** globus pallidus, adult,|tissue|CAGE|none=-0.184(ref=0.734); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.133(ref=0.671); lung, right lower lobe, adult,|tissue|CAGE|none=-0.100(ref=0.619); Endothelial Cells - Lymphatic,|primary cell|CAGE|none=-0.099(ref=0.644); Endothelial Cells - Microvascular,|primary cell|CAGE|none=-0.096(ref=0.632); Neural stem cells,|primary cell|CAGE|none=-0.095(ref=0.624); thyroid, fetal,|tissue|CAGE|none=-0.095(ref=0.630); Endothelial Cells - Umbilical vein,|primary cell|CAGE|none=-0.088(ref=0.639); Endothelial Cells - Artery,|primary cell|CAGE|none=-0.087(ref=0.629); bone marrow, adult|tissue|CAGE|none=-0.087(ref=0.604)
+**Top gains:** mature adipocyte,|primary cell|CAGE|none=0.058(ref=0.672); spleen, adult, pool1|tissue|CAGE|none=0.058(ref=0.804); Endothelial Cells - Umbilical vein,|primary cell|CAGE|none=0.056(ref=0.832); ovary, adult, pool1|tissue|CAGE|none=0.056(ref=0.709); adipose,|tissue|CAGE|none=0.050(ref=0.715); cervix, adult, pool1|tissue|CAGE|none=0.050(ref=0.747); liver, adult, pool1|tissue|CAGE|none=0.048(ref=0.691); small intestine, adult, pool1|tissue|CAGE|none=0.048(ref=0.827); diaphragm, fetal,|tissue|CAGE|none=0.047(ref=0.680); prostate, adult, pool1|tissue|CAGE|none=0.047(ref=0.711)
+**Top losses:** globus pallidus, adult,|tissue|CAGE|none=-0.184(ref=0.734); tongue epidermis (fungiform papillae),|tissue|CAGE|none=-0.133(ref=0.671); lung, right lower lobe, adult,|tissue|CAGE|none=-0.100(ref=0.619); Endothelial Cells - Lymphatic,|primary cell|CAGE|none=-0.099(ref=0.644); Endothelial Cells - Microvascular,|primary cell|CAGE|none=-0.096(ref=0.632); Neural stem cells,|primary cell|CAGE|none=-0.095(ref=0.624); thyroid, fetal,|tissue|CAGE|none=-0.095(ref=0.630); Endothelial Cells - Umbilical vein,|primary cell|CAGE|none=-0.088(ref=0.639); Endothelial Cells - Artery,|primary cell|CAGE|none=-0.087(ref=0.629); bone marrow, adult|tissue|CAGE|none=-0.087(ref=0.604)
+
+### MLM Sequence Context
+LLR=-0.634; MLM_Delta=-0.086; MLM_Prior=0.182; LogProb_Delta=0.5; LogProb_Ref=-0.2
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

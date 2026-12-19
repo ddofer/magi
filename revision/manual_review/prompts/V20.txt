@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This sequence change replaces arginine, which is basic and polar, with histidine, which is basic and polar, at codon 427 of the CYP21A2 protein (p.Arg427His). The frequency data for this variant in the population databases (gnomAD) is considered unreliable due to the presence of homologous sequence, such as pseudogenes or paralogs, in the genome. This missense change has been observed in individual(s) with classic salt-wasting and/or simple virilizing congenital adrenal hyperplasia due to 21-hydroxylase deficiency (PMID: 11600539, 30995443). It has also been observed to segregate with disease in related individuals. This variant is also known as R426H. ClinVar contains an entry for this variant (Variation ID: 12175). Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt CYP21A2 protein function. Experimental studies have shown that this missense change affects CYP21A2 function (PMID: 11600539). This variant disrupts the p.Arg427 amino acid residue in CYP21A2. Other variant(s) that disrupt this residue have been determined to be pathogenic (PMID: 12213891, 18381579, 30995443). This suggests that this residue is clinically significant, and that variants that disrupt this residue are likely to be disease-causing. For these reaso... [truncated]
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** polyA_signal=0.030(ref=0.074); stop_codon=0.025(ref=0.064); 5UTR+=-0.024(ref=0.143); always_on_exon=-0.020(ref=0.403); skipped_exon=0.014(ref=0.614); splice_donor=-0.010(ref=0.073); enhancer_Tissue_specific=-0.009(ref=0.048); protein_coding_gene=0.008(ref=0.898); ORF=0.008(ref=0.866); start_codon=0.006(ref=0.047)
+**Top gains (positive delta):** polyA_signal=0.030(ref=0.074); stop_codon=0.025(ref=0.064); skipped_exon=0.014(ref=0.614)
+**Top losses (negative delta):** 5UTR+=-0.024(ref=0.143); always_on_exon=-0.020(ref=0.403); splice_donor=-0.010(ref=0.073)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** adrenal gland|tissue|DNase-seq|none=0.117(ref=0.780); adrenal gland|tissue|DNase-seq|none=0.092(ref=0.865); adrenal gland|tissue|DNase-seq|none=0.087(ref=0.740); adrenal gland|tissue|DNase-seq|none=0.074(ref=0.896); adrenal gland|tissue|Histone ChIP-seq|H3K4me1=0.074(ref=0.754); adrenal gland|tissue|Histone ChIP-seq|H3K27ac=0.061(ref=0.826); testis|tissue|DNase-seq|none=0.059(ref=0.606); testis|tissue|DNase-seq|none=0.055(ref=0.591); adrenal gland|tissue|DNase-seq|none=0.045(ref=0.939); RWPE1|cell line|Histone ChIP-seq|H3K27ac=0.043(ref=0.682)
+**Top gains:** adrenal gland|tissue|DNase-seq|none=0.117(ref=0.780); adrenal gland|tissue|DNase-seq|none=0.092(ref=0.865); adrenal gland|tissue|DNase-seq|none=0.087(ref=0.740); adrenal gland|tissue|DNase-seq|none=0.074(ref=0.896); adrenal gland|tissue|Histone ChIP-seq|H3K4me1=0.074(ref=0.754); adrenal gland|tissue|Histone ChIP-seq|H3K27ac=0.061(ref=0.826); testis|tissue|DNase-seq|none=0.059(ref=0.606); testis|tissue|DNase-seq|none=0.055(ref=0.591); adrenal gland|tissue|DNase-seq|none=0.045(ref=0.939); RWPE1|cell line|Histone ChIP-seq|H3K27ac=0.043(ref=0.682)
+**Top losses:** esophagus|tissue|RNA-seq|nan=-0.042(ref=0.743); cervix_uteri|tissue|RNA-seq|nan=-0.041(ref=0.806); blood|tissue|RNA-seq|nan=-0.031(ref=0.636); salivary_gland|tissue|RNA-seq|nan=-0.018(ref=0.911); skin|tissue|RNA-seq|nan=-0.016(ref=0.953); retina|tissue|DNase-seq|none=-0.016(ref=0.656); vagina|tissue|RNA-seq|nan=-0.014(ref=0.925); muscle|tissue|RNA-seq|nan=-0.013(ref=0.949); skin|tissue|RNA-seq|nan=-0.011(ref=0.966); skin|tissue|RNA-seq|nan=-0.010(ref=0.795)
+
+### MLM Sequence Context
+LLR=0.940; MLM_Delta=0.001; MLM_Prior=0.001; LogProb_Delta=2.2; LogProb_Ref=-4.0
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

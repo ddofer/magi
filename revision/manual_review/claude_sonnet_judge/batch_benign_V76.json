@@ -1,0 +1,1 @@
+[{"review_id": "V76", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar rationale is minimal (only a publication reference, no mechanism), and BED/BW/MLM signals are all weak/small in magnitude, so both are uninformative by default."}]

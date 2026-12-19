@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -1
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** enhancer_Tissue_specific=0.264(ref=0.476); ORF=-0.129(ref=0.843); exon=-0.121(ref=0.834); skipped_exon=-0.101(ref=0.748); enhancer_Tissue_invariant=0.081(ref=0.084); 5UTR-=0.056(ref=0.127); protein_coding_gene=-0.034(ref=0.953); polyA_signal=0.033(ref=0.080); intron=0.028(ref=0.830); CTCF-bound=0.026(ref=0.155)
+**Top gains (positive delta):** enhancer_Tissue_specific=0.264(ref=0.476); enhancer_Tissue_invariant=0.081(ref=0.084); 5UTR-=0.056(ref=0.127); polyA_signal=0.033(ref=0.080); intron=0.028(ref=0.830); CTCF-bound=0.026(ref=0.155); promoter_Tissue_specific=0.024(ref=0.026); start_codon=0.019(ref=0.079); stop_codon=0.019(ref=0.130); lncRNA=0.015(ref=0.161)
+**Top losses (negative delta):** ORF=-0.129(ref=0.843); exon=-0.121(ref=0.834); skipped_exon=-0.101(ref=0.748); protein_coding_gene=-0.034(ref=0.953); 3UTR+=-0.017(ref=0.094); promoter_Tissue_invariant=-0.010(ref=0.042)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** HeLa-S3|cell line|DNase-seq|none=0.255(ref=0.699); endothelial cell of umbilical vein|primary cell|DNase-seq|none=0.148(ref=0.760); kidney capillary endothelial cell|primary cell|DNase-seq|none=0.136(ref=0.800); renal cortex interstitium|tissue|DNase-seq|none=0.122(ref=0.672); pulmonary artery endothelial cell|primary cell|DNase-seq|none=0.120(ref=0.855); renal cortex interstitium|tissue|DNase-seq|none=0.114(ref=0.683); endothelial cell of umbilical vein|primary cell|Histone ChIP-seq|H3K27ac=0.113(ref=0.799); kidney|tissue|DNase-seq|none=0.113(ref=0.664); IMR-90|cell line|Histone ChIP-seq|H3K36me3=-0.112(ref=0.844); hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.110(ref=0.774)
+**Top gains:** HeLa-S3|cell line|DNase-seq|none=0.255(ref=0.699); endothelial cell of umbilical vein|primary cell|DNase-seq|none=0.148(ref=0.760); kidney capillary endothelial cell|primary cell|DNase-seq|none=0.136(ref=0.800); renal cortex interstitium|tissue|DNase-seq|none=0.122(ref=0.672); pulmonary artery endothelial cell|primary cell|DNase-seq|none=0.120(ref=0.855); renal cortex interstitium|tissue|DNase-seq|none=0.114(ref=0.683); endothelial cell of umbilical vein|primary cell|Histone ChIP-seq|H3K27ac=0.113(ref=0.799); kidney|tissue|DNase-seq|none=0.113(ref=0.664); renal pelvis|tissue|DNase-seq|none=0.110(ref=0.715); renal pelvis|tissue|DNase-seq|none=0.108(ref=0.716)
+**Top losses:** IMR-90|cell line|Histone ChIP-seq|H3K36me3=-0.112(ref=0.844); hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.110(ref=0.774); Fibroblast - Gingival,|primary cell|CAGE|none=-0.109(ref=0.734); K562|cell line|Histone ChIP-seq|H3K4me1=-0.106(ref=0.747); testicular germ cell embryonal carcinoma cell line|cell line|CAGE|none=-0.101(ref=0.711); teratocarcinoma cell line|cell line|CAGE|none=-0.099(ref=0.739); mixed mullerian tumor cell line|cell line|CAGE|none=-0.096(ref=0.754); Astrocyte - cerebral cortex,|primary cell|CAGE|none=-0.095(ref=0.672); SK-MEL-5|cell line|DNase-seq|none=-0.092(ref=0.779); hematopoietic multipotent progenitor cell|in vitro differentiated cells|DNase-seq|none=-0.089(ref=0.839)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-0.5; LogProb_Ref=1.1; EMB_cos=0.008; KL_max=0.753; KL_mean=0.390
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -0.4893
+- Embedding cosine distance: 0.0084
+- Embedding L2 distance: 0.1463
+- KL divergence (max): 0.7525
+- KL divergence (mean): 0.3896
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

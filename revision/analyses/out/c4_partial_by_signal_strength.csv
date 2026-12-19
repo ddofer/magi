@@ -1,0 +1,8 @@
+signal_category,variant_type,Benign,Pathogenic
+ABSENT,SNV,2,91
+MODERATE,SNV,44,435
+STRONG,SNV,0,20
+WEAK,SNV,11,292
+ABSENT,indel,0,37
+MODERATE,indel,2,1547
+WEAK,indel,1,1423

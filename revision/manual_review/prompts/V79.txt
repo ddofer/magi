@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: Variant identified in a genome or exome case(s) and assessed due to predicted null impact of the variant or pathogenic assertions in the literature or databases. Disclaimer: This variant has not undergone full assessment. The following are preliminary notes: Frequency | This alteration is classified as benign based on a combination of the following: seen in unaffected individuals, population frequency, intact protein function, lack of segregation with disease, co-occurrence, RNA analysis, in silico models, amino acid conservation, lack of disease association in case-control studies, and/or the mechanism of disease or impacted region is inconsistent with a known cause of pathogenicity.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** splice_donor=-0.033(ref=0.186); skipped_exon=-0.032(ref=0.385); 5UTR-=-0.024(ref=0.381); always_on_exon=0.020(ref=0.743); intron=-0.020(ref=0.701); polyA_signal=0.019(ref=0.054); promoter_Tissue_specific=-0.018(ref=0.202); stop_codon=0.016(ref=0.047); start_codon=0.015(ref=0.144); enhancer_Tissue_specific=-0.012(ref=0.135)
+**Top gains (positive delta):** always_on_exon=0.020(ref=0.743); polyA_signal=0.019(ref=0.054); stop_codon=0.016(ref=0.047); start_codon=0.015(ref=0.144)
+**Top losses (negative delta):** splice_donor=-0.033(ref=0.186); skipped_exon=-0.032(ref=0.385); 5UTR-=-0.024(ref=0.381); intron=-0.020(ref=0.701); promoter_Tissue_specific=-0.018(ref=0.202); enhancer_Tissue_specific=-0.012(ref=0.135)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** testis, adult, pool1|tissue|CAGE|none=-0.060(ref=0.728); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.037(ref=0.823); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.035(ref=0.816); CD4-positive, CD25-positive, alpha-beta regulatory T cell|primary cell|Histone ChIP-seq|H3K4me3=-0.033(ref=0.849); stomach|tissue|Histone ChIP-seq|H3K4me3=-0.033(ref=0.899); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.032(ref=0.735); esophagus squamous epithelium|tissue|Histone ChIP-seq|H3K4me3=-0.031(ref=0.889); coronary artery|tissue|Histone ChIP-seq|H3K4me3=-0.030(ref=0.872); lung|tissue|Histone ChIP-seq|H3K4me3=-0.029(ref=0.875); psoas muscle|tissue|Histone ChIP-seq|H3K4me3=-0.028(ref=0.865)
+**Top gains:** HeLa-S3|cell line|Histone ChIP-seq|H3K4me1=0.028(ref=0.655); CD14-positive monocyte|primary cell|Histone ChIP-seq|H3K27ac=0.027(ref=0.829); CD4-positive, CD25-positive, alpha-beta regulatory T cell|primary cell|Histone ChIP-seq|H3K27me3=0.026(ref=0.875); H9|cell line|Histone ChIP-seq|H3K4me1=0.025(ref=0.772); testis, adult, pool2|tissue|CAGE|none=0.025(ref=0.736); transverse colon|tissue|DNase-seq|none=0.025(ref=0.802); iPS-15b|cell line|Histone ChIP-seq|H3K4me1=0.025(ref=0.820); small intestine|tissue|DNase-seq|none=0.025(ref=0.682); MCF-7|cell line|Histone ChIP-seq|H3K4me1=0.024(ref=0.729); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=0.024(ref=0.541)
+**Top losses:** testis, adult, pool1|tissue|CAGE|none=-0.060(ref=0.728); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.037(ref=0.823); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.035(ref=0.816); CD4-positive, CD25-positive, alpha-beta regulatory T cell|primary cell|Histone ChIP-seq|H3K4me3=-0.033(ref=0.849); stomach|tissue|Histone ChIP-seq|H3K4me3=-0.033(ref=0.899); common myeloid progenitor, CD34-positive|primary cell|Histone ChIP-seq|H3K4me3=-0.032(ref=0.735); esophagus squamous epithelium|tissue|Histone ChIP-seq|H3K4me3=-0.031(ref=0.889); coronary artery|tissue|Histone ChIP-seq|H3K4me3=-0.030(ref=0.872); lung|tissue|Histone ChIP-seq|H3K4me3=-0.029(ref=0.875); psoas muscle|tissue|Histone ChIP-seq|H3K4me3=-0.028(ref=0.865)
+
+### MLM Sequence Context
+LLR=-1.661; MLM_Delta=-0.374; MLM_Prior=0.461; LogProb_Delta=-0.3; LogProb_Ref=0.5
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

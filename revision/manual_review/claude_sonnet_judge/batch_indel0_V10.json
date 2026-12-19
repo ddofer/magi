@@ -1,0 +1,1 @@
+[{"review_id": "V10", "concordance": "CONCORDANT", "signal_category": "WEAK", "reason": "ClinVar calls this 4bp coding deletion benign, and NT signals are correspondingly weak (modest ORF/exon probability drop, near-zero embedding cosine distance, slightly positive LogProb_Delta), showing no strong disruption signature consistent with the benign call."}]

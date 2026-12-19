@@ -1,0 +1,29 @@
+**Variant Type:** Deletion
+**Variant Size:** -2
+**Region:** gene,mRNA,mRNA_exon,coding_sequence
+
+### ClinVar Rationale
+DESC: Variant allele predicted to encode a truncated non-functional protein. | The c.2649_2650delAA pathogenic mutation, located in coding exon 9 of the BRCA1 gene, results from a deletion of two nucleotides at nucleotide positions 2649 to 2650, causing a translational frameshift with a predicted alternate stop codon (p.T884Ifs*18). This alteration is expected to result in loss of function by premature protein truncation or nonsense-mediated mRNA decay. As such, this alteration is interpreted as a disease-causing mutation. | This sequence change creates a premature translational stop signal (p.Thr884Ilefs*18) in the BRCA1 gene. It is expected to result in an absent or disrupted protein product. Loss-of-function variants in BRCA1 are known to be pathogenic (PMID: 20104584). This variant is not present in population databases (gnomAD no frequency). This premature translational stop signal has been observed in individual(s) with hereditary breast and/or ovarian cancer (PMID: 29446198). ClinVar contains an entry for this variant (Variation ID: 266288). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** skipped_exon=-0.114(ref=0.794); exon=-0.095(ref=0.898); ORF=-0.057(ref=0.891); protein_coding_gene=-0.054(ref=0.958); splice_donor=0.040(ref=0.100); 5UTR+=0.028(ref=0.026); intron=0.024(ref=0.740); enhancer_Tissue_specific=-0.023(ref=0.512); start_codon=0.019(ref=0.097); 5UTR-=0.018(ref=0.181)
+**Top gains (positive delta):** splice_donor=0.040(ref=0.100); 5UTR+=0.028(ref=0.026); intron=0.024(ref=0.740); start_codon=0.019(ref=0.097); 5UTR-=0.018(ref=0.181); always_on_exon=0.014(ref=0.221); splice_acceptor=0.012(ref=0.092); stop_codon=0.011(ref=0.134)
+**Top losses (negative delta):** skipped_exon=-0.114(ref=0.794); exon=-0.095(ref=0.898); ORF=-0.057(ref=0.891); protein_coding_gene=-0.054(ref=0.958); enhancer_Tissue_specific=-0.023(ref=0.512); enhancer_Tissue_invariant=-0.016(ref=0.117); polyA_signal=-0.014(ref=0.071)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** GM23248|cell line|DNase-seq|none=-0.243(ref=0.918); AG10803|cell line|DNase-seq|none=-0.217(ref=0.977); foreskin fibroblast|primary cell|DNase-seq|none=-0.204(ref=0.929); EH|cell line|DNase-seq|none=-0.201(ref=0.960); stromal cell of bone marrow|primary cell|DNase-seq|none=-0.184(ref=0.979); AG09319|cell line|DNase-seq|none=-0.178(ref=0.965); coronary artery|tissue|Histone ChIP-seq|H3K27ac=-0.168(ref=0.907); foreskin fibroblast|primary cell|DNase-seq|none=-0.166(ref=0.929); GM03348|cell line|DNase-seq|none=-0.159(ref=0.872); B lymphoblastoid cell line|cell line|CAGE|none=0.157(ref=0.630)
+**Top gains:** B lymphoblastoid cell line|cell line|CAGE|none=0.157(ref=0.630); Prostate Epithelial Cells (polarized),|primary cell|CAGE|none=0.157(ref=0.613); medial temporal gyrus - adult,|tissue|CAGE|none=0.154(ref=0.604); epitheloid carcinoma cell line|cell line|CAGE|none=0.151(ref=0.698); neuroblastoma cell line|cell line|CAGE|none=0.149(ref=0.618); small cell gastrointestinal carcinoma cell line|cell line|CAGE|none=0.148(ref=0.640); Burkitt's lymphoma cell line|cell line|CAGE|none=0.147(ref=0.655); bronchial squamous cell carcinoma cell line|cell line|CAGE|none=0.144(ref=0.632); neuroblastoma cell line|cell line|CAGE|none=0.143(ref=0.657); non T non B acute lymphoblastic leukemia (ALL) cell line|cell line|CAGE|none=0.138(ref=0.672)
+**Top losses:** GM23248|cell line|DNase-seq|none=-0.243(ref=0.918); AG10803|cell line|DNase-seq|none=-0.217(ref=0.977); foreskin fibroblast|primary cell|DNase-seq|none=-0.204(ref=0.929); EH|cell line|DNase-seq|none=-0.201(ref=0.960); stromal cell of bone marrow|primary cell|DNase-seq|none=-0.184(ref=0.979); AG09319|cell line|DNase-seq|none=-0.178(ref=0.965); coronary artery|tissue|Histone ChIP-seq|H3K27ac=-0.168(ref=0.907); foreskin fibroblast|primary cell|DNase-seq|none=-0.166(ref=0.929); GM03348|cell line|DNase-seq|none=-0.159(ref=0.872); fibroblast of skin of scalp|primary cell|DNase-seq|none=-0.154(ref=0.891)
+
+### MLM Sequence Context
+**Summary:** LogProb_Delta=-1.4; LogProb_Ref=0.7; EMB_cos=0.012; KL_max=0.709; KL_mean=0.319
+
+**Detailed Indel Metrics:**
+- Log-probability delta: -1.3960
+- Embedding cosine distance: 0.0115
+- Embedding L2 distance: 0.7259
+- KL divergence (max): 0.7092
+- KL divergence (mean): 0.3195
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

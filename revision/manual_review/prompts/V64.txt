@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This sequence change replaces asparagine, which is neutral and polar, with lysine, which is basic and polar, at codon 1476 of the SCN1A protein (p.Asn1476Lys). This variant is not present in population databases (gnomAD no frequency). This missense change has been observed in individual(s) with clinical features of Dravet syndrome (PMID: 21248271; Invitae). In at least one individual the variant was observed to be de novo. ClinVar contains an entry for this variant (Variation ID: 801794). Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) performed at Invitae indicates that this missense variant is expected to disrupt SCN1A protein function with a positive predictive value of 95%. For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** polyA_signal=0.038(ref=0.066); splice_donor=-0.033(ref=0.168); ORF=-0.026(ref=0.857); stop_codon=0.020(ref=0.079); start_codon=-0.018(ref=0.179); splice_acceptor=-0.012(ref=0.284); exon=-0.008(ref=0.839); intron=0.007(ref=0.776); skipped_exon=0.007(ref=0.402); 5UTR-=0.003(ref=0.137)
+**Top gains (positive delta):** polyA_signal=0.038(ref=0.066); stop_codon=0.020(ref=0.079)
+**Top losses (negative delta):** splice_donor=-0.033(ref=0.168); ORF=-0.026(ref=0.857); start_codon=-0.018(ref=0.179); splice_acceptor=-0.012(ref=0.284)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** globus pallidus, adult,|tissue|CAGE|none=-0.089(ref=0.776); mesendoderm|in vitro differentiated cells|Histone ChIP-seq|H3K27me3=-0.053(ref=0.713); heart right ventricle|tissue|Histone ChIP-seq|H3K9me3=-0.050(ref=0.788); liver|tissue|Histone ChIP-seq|H3K36me3=-0.047(ref=0.691); heart left ventricle|tissue|Histone ChIP-seq|H3K27me3=-0.047(ref=0.668); liver|tissue|Histone ChIP-seq|H3K9me3=-0.046(ref=0.631); lung|tissue|Histone ChIP-seq|H3K9me3=-0.046(ref=0.829); sigmoid colon|tissue|Histone ChIP-seq|H3K9me3=-0.041(ref=0.624); spleen|tissue|Histone ChIP-seq|H3K27me3=-0.039(ref=0.678); H9|cell line|Histone ChIP-seq|H3K4me1=-0.039(ref=0.643)
+**Top gains:** substantia nigra - adult,|tissue|CAGE|none=0.027(ref=0.601); cardiac muscle cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me3=0.023(ref=0.769); cardiac myoblast|in vitro differentiated cells|Histone ChIP-seq|H3K4me3=0.020(ref=0.828); H7|cell line|Histone ChIP-seq|H3K36me3=0.020(ref=0.668); occipital lobe, fetal,|tissue|CAGE|none=0.015(ref=0.710); middle frontal gyrus|tissue|DNase-seq|none=0.015(ref=0.792); SU-DHL-6|cell line|Histone ChIP-seq|H3K27ac=0.014(ref=0.770); spleen|tissue|RNA-seq|nan=0.014(ref=0.695); large intestine|tissue|Histone ChIP-seq|H3K4me3=0.014(ref=0.756); smooth muscle cell|in vitro differentiated cells|Histone ChIP-seq|H3K4me3=0.014(ref=0.741)
+**Top losses:** globus pallidus, adult,|tissue|CAGE|none=-0.089(ref=0.776); mesendoderm|in vitro differentiated cells|Histone ChIP-seq|H3K27me3=-0.053(ref=0.713); heart right ventricle|tissue|Histone ChIP-seq|H3K9me3=-0.050(ref=0.788); liver|tissue|Histone ChIP-seq|H3K36me3=-0.047(ref=0.691); heart left ventricle|tissue|Histone ChIP-seq|H3K27me3=-0.047(ref=0.668); liver|tissue|Histone ChIP-seq|H3K9me3=-0.046(ref=0.631); lung|tissue|Histone ChIP-seq|H3K9me3=-0.046(ref=0.829); sigmoid colon|tissue|Histone ChIP-seq|H3K9me3=-0.041(ref=0.624); spleen|tissue|Histone ChIP-seq|H3K27me3=-0.039(ref=0.678); H9|cell line|Histone ChIP-seq|H3K4me1=-0.039(ref=0.643)
+
+### MLM Sequence Context
+LLR=1.331; MLM_Delta=0.080; MLM_Prior=0.029; LogProb_Delta=1.7; LogProb_Ref=-1.5
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.

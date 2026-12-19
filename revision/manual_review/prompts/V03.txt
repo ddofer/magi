@@ -1,0 +1,20 @@
+**Region:** CODING
+
+### ClinVar Rationale
+DESC: This sequence change replaces arginine, which is basic and polar, with glutamine, which is neutral and polar, at codon 616 of the TRPV4 protein (p.Arg616Gln). This variant is not present in population databases (gnomAD no frequency). This missense change has been observed in individuals with autosomal dominant brachyolmia (PMID: 18587396, 24677493). It has also been observed to segregate with disease in related individuals. ClinVar contains an entry for this variant (Variation ID: 4992). Advanced modeling of protein sequence and biophysical properties (such as structural, functional, and spatial information, amino acid conservation, physicochemical variation, residue mobility, and thermodynamic stability) has been performed at Invitae for this missense variant, however the output from this modeling did not meet the statistical confidence thresholds required to predict the impact of this variant on TRPV4 protein function. Experimental studies have shown that this missense change affects TRPV4 function (PMID: 18587396, 21573172). For these reasons, this variant has been classified as Pathogenic.
+
+### BED Feature Signals (Genomic Annotations)
+**Top by magnitude:** splice_donor=-0.022(ref=0.154); polyA_signal=0.017(ref=0.081); stop_codon=0.013(ref=0.135); intron=0.009(ref=0.233); lncRNA=-0.006(ref=0.220); start_codon=0.004(ref=0.110); ORF=-0.003(ref=0.789); promoter_Tissue_invariant=-0.003(ref=0.067); always_on_exon=0.003(ref=0.659); splice_acceptor=0.002(ref=0.133)
+**Top gains (positive delta):** polyA_signal=0.017(ref=0.081); stop_codon=0.013(ref=0.135)
+**Top losses (negative delta):** splice_donor=-0.022(ref=0.154)
+
+### Epigenomic Track Signals (BW)
+**Top by magnitude:** optic nerve,|tissue|CAGE|none=0.086(ref=0.617); breast carcinoma cell line|cell line|CAGE|none=0.084(ref=0.628); epidermoid carcinoma cell line|cell line|CAGE|none=0.075(ref=0.628); rectal cancer cell line|cell line|CAGE|none=0.073(ref=0.656); squamous cell carcinoma cell line|cell line|CAGE|none=0.072(ref=0.658); endometrial carcinoma cell line|cell line|CAGE|none=0.066(ref=0.647); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=0.066(ref=0.613); malignant trichilemmal cyst cell line|cell line|CAGE|none=0.066(ref=0.543); glassy cell carcinoma cell line|cell line|CAGE|none=0.064(ref=0.606); tongue epidermis (fungiform papillae),|tissue|CAGE|none=0.064(ref=0.735)
+**Top gains:** optic nerve,|tissue|CAGE|none=0.086(ref=0.617); breast carcinoma cell line|cell line|CAGE|none=0.084(ref=0.628); epidermoid carcinoma cell line|cell line|CAGE|none=0.075(ref=0.628); rectal cancer cell line|cell line|CAGE|none=0.073(ref=0.656); squamous cell carcinoma cell line|cell line|CAGE|none=0.072(ref=0.658); endometrial carcinoma cell line|cell line|CAGE|none=0.066(ref=0.647); lung adenocarcinoma, papillary cell line|cell line|CAGE|none=0.066(ref=0.613); malignant trichilemmal cyst cell line|cell line|CAGE|none=0.066(ref=0.543); glassy cell carcinoma cell line|cell line|CAGE|none=0.064(ref=0.606); tongue epidermis (fungiform papillae),|tissue|CAGE|none=0.064(ref=0.735)
+**Top losses:** brain|tissue|RNA-seq|nan=-0.048(ref=0.838); brain|tissue|RNA-seq|nan=-0.048(ref=0.795); spleen|tissue|RNA-seq|nan=-0.047(ref=0.900); Neural stem cells,|primary cell|CAGE|none=-0.046(ref=0.614); spleen|tissue|RNA-seq|nan=-0.044(ref=0.908); brain|tissue|RNA-seq|nan=-0.044(ref=0.820); esophagus|tissue|RNA-seq|nan=-0.040(ref=0.826); spleen|tissue|RNA-seq|nan=-0.040(ref=0.910); stomach|tissue|RNA-seq|nan=-0.039(ref=0.824); liver|tissue|RNA-seq|nan=-0.037(ref=0.843)
+
+### MLM Sequence Context
+LLR=-1.917; MLM_Delta=-0.670; MLM_Prior=0.785; LogProb_Delta=-0.3; LogProb_Ref=0.9
+
+---
+Evaluate concordance between the NT signals and the ClinVar rationale. Return JSON only.
