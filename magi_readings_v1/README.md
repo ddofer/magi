@@ -13,7 +13,7 @@ Start with `out/README.md`. It describes the tables, how they were made, the fin
 
 Two things are not in the repository:
 
-- `out/variants.parquet` (135 MB): all 335,711 scored variants with every feature. It is over GitHub's 100 MB file limit, so it is on Hugging Face: https://huggingface.co/datasets/GrimSqueaker/magi-variant-readings
+- `out/variants.parquet` (135 MB): all 335,711 scored variants with every feature. It is over GitHub's 100 MB file limit, so it is on Hugging Face: https://huggingface.co/datasets/GrimSqueaker/magi-variant-readings. That copy leaves out the AlphaMissense, REVEL and CADD columns; get them from dbNSFP under their own terms.
 - The reader and judge inputs and raw outputs, one file per batch, and the input tables the scripts start from.
 
 The scripts show how the tables were made. They use file paths on the authors' cluster and do not run elsewhere unchanged.

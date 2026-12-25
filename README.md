@@ -23,6 +23,7 @@ LLM pipeline inputs/    # Inputs for the LLM rationale pipeline
 ```
 
 Large files (reference genomes, delta parquets, model checkpoints) are not tracked; see `.gitignore`.
+The full scored-variant table that goes with `magi_readings_v1/` is on Hugging Face: [GrimSqueaker/magi-variant-readings](https://huggingface.co/datasets/GrimSqueaker/magi-variant-readings).
 
 ## Usage
 
@@ -137,8 +138,6 @@ If you use MAGI, please cite:
   url     = {https://www.biorxiv.org/content/10.64898/2026.05.31.729117v1}
 }
 ```
-
-The full scored-variant table is on Hugging Face: [GrimSqueaker/magi-variant-readings](https://huggingface.co/datasets/GrimSqueaker/magi-variant-readings).
 
 Please also cite the NTv3 model ([InstaDeepAI on Hugging Face](https://huggingface.co/InstaDeepAI)).
 
