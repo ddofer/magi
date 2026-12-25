@@ -20,7 +20,7 @@ A reading says, in one or two sentences, what those changes and rules show for a
 
 | File | Rows | What it holds |
 |---|---|---|
-| `variants.parquet` | 335,711 | 164 MB; not in the repository. Every scored variant: position, gene, consequence, ClinVar class, the 21 element changes and their reference values, sequence scores, MAGI rule and tier, MAGI score, a code-written summary line (`magi_line`), and the reading where one exists. Coding SNVs also carry the protein change, AlphaMissense, REVEL, CADD and gnomAD frequency from dbNSFP. |
+| `variants.parquet` | 335,711 | 135 MB; on Hugging Face, not in the repository (https://huggingface.co/datasets/GrimSqueaker/magi-variant-readings). Every scored variant: position, gene, consequence, ClinVar class, the 21 element changes and their reference values, sequence scores, MAGI rule and tier, MAGI score, a code-written summary line (`magi_line`), and the reading where one exists. Coding SNVs also carry the protein change, phyloP and gnomAD frequency from dbNSFP. AlphaMissense, REVEL and CADD are in the cluster copy only: their licences do not allow redistribution. |
 | `magi_readings.tsv.gz` + `.tbi` | 335,122 | The same for human variants (GRCh38), sorted and tabix-indexed, 20 columns, for annotating a VCF. The 589 animal variants are in the parquet only. |
 | `readings.parquet` | 99,550 | The readings alone, with the model, prompt version and number check per row. |
 | `gene_patterns.parquet` | 9,309 | One line per gene per batch on what its variants have in common; 8,154 are filled. |

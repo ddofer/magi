@@ -138,6 +138,8 @@ If you use MAGI, please cite:
 }
 ```
 
+The full scored-variant table is on Hugging Face: [GrimSqueaker/magi-variant-readings](https://huggingface.co/datasets/GrimSqueaker/magi-variant-readings).
+
 Please also cite the NTv3 model ([InstaDeepAI on Hugging Face](https://huggingface.co/InstaDeepAI)).
 
 ## Data sources
