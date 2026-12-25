@@ -17,6 +17,7 @@ clinvar_pipeline/       # ClinVar cohort -> signals -> LLM concordance -> figure
 gradio_app/             # MAGI web app (Hugging Face Space; see its README)
 paper_figures/          # Print-quality regeneration of manuscript panels (see RUNBOOK.md)
 revision/               # Analyses and tables added in the NAR revision (see revision/README.md)
+magi_readings_v1/       # LLM readings of 99,550 scored variants, a VUS shortlist and a rule audit (see its README)
 data/                   # OMIA outputs and small analysis inputs
 LLM pipeline inputs/    # Inputs for the LLM rationale pipeline
 ```

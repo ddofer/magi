@@ -1,0 +1,9 @@
+field,same,kappa
+mechanism,0.976,0.96
+strength,0.985,0.97
+rule_check,0.96,0.94
+test,0.942,0.9
+damage,0.779,0.68
+damage within 1,0.999,
+damage 4-5 (yes/no),0.99,0.98
+flagged unusual (yes/no),0.989,0.83
